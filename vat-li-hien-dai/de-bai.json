@@ -1,0 +1,608 @@
+{
+ "ten": "Vật lí hiện đại",
+ "bai": {
+  "b-1-1": {
+   "q": "Tụ điện $C$ tích điện $Q$ được nối song song với một tụ giống hệt chưa tích điện bằng dây dẫn có điện trở $R$. Tính năng lượng của hệ trước và sau, nhiệt lượng toả ra trên dây. Kết quả có phụ thuộc $R$ không?",
+   "s": "Trước: $W_0=\\dfrac{Q^2}{2C}$. Sau khi cân bằng mỗi tụ có $Q/2$: $W=2\\cdot\\dfrac{(Q/2)^2}{2C}=\\dfrac{Q^2}{4C}=\\dfrac{W_0}{2}$.\nPhương trình mạch: $\\dfrac{q_1}{C}-\\dfrac{q_2}{C}=RI$, $q_1+q_2=Q$, $I=-\\dot q_1$, suy ra $I=\\dfrac{Q}{RC}e^{-2t/RC}$.\n$$Q_R=\\int_0^\\infty RI^2dt=\\frac{Q^2}{RC^2}\\cdot\\frac{RC}{4}=\\frac{Q^2}{4C}=\\frac{W_0}{2}$$\nĐúng một nửa năng lượng mất đi, không phụ thuộc $R$. Khi $R\\to0$ phải kể độ tự cảm: mạch dao động và năng lượng này bị bức xạ.",
+   "th": 10
+  },
+  "b-1-2": {
+   "q": "Cho trường $\\mathbf F=(y^2,\\;2xy+z^2,\\;2yz)$. (a) Tính $\\nabla\\cdot\\mathbf F$ và $\\nabla\\times\\mathbf F$. (b) Chứng minh $\\mathbf F$ là trường thế, tìm hàm thế $\\phi$ với $\\mathbf F=\\nabla\\phi$. (c) Tính $\\int\\mathbf F\\cdot d\\mathbf r$ từ $O(0, 0, 0)$ đến $M(1, 1, 1)$.",
+   "s": "(a) $\\nabla\\cdot\\mathbf F=0+2x+2y=2(x+y)$.\n$\\nabla\\times\\mathbf F=\\big(2z-2z,\\;0-0,\\;2y-2y\\big)=0$.\n(b) Rot bằng 0 trong toàn không gian nên $\\mathbf F$ là trường thế. $\\partial_x\\phi=y^2\\Rightarrow\\phi=xy^2+g(y,z)$. $\\partial_y\\phi=2xy+\\partial_yg=2xy+z^2\\Rightarrow g=yz^2+h(z)$. $\\partial_z\\phi=2yz+h'=2yz\\Rightarrow h=\\text{const}$.\nVậy $\\phi=xy^2+yz^2$ (sai khác hằng số).\n(c) Tích phân không phụ thuộc đường đi: $\\phi(M)-\\phi(O)=1+1=2$.",
+   "th": 10
+  },
+  "b-1-3": {
+   "q": "Quả cầu bán kính $R$ tích điện đều với tổng điện tích $Q$. (a) Dùng định lí Gauss tìm $E(r)$. (b) Tính năng lượng điện trường. (c) Nếu toàn bộ năng lượng nghỉ $m_ec^2$ của electron là năng lượng điện trường của một quả cầu như vậy thì $R$ bằng bao nhiêu?",
+   "s": "(a) $r<R$: $E\\cdot4\\pi r^2=\\dfrac{Q}{\\varepsilon_0}\\dfrac{r^3}{R^3}\\Rightarrow E=\\dfrac{Qr}{4\\pi\\varepsilon_0R^3}$. $r>R$: $E=\\dfrac{Q}{4\\pi\\varepsilon_0r^2}$.\n(b) $$W=\\frac{Q^2}{8\\pi\\varepsilon_0}\\left[\\int_0^R\\frac{r^4}{R^6}dr+\\int_R^\\infty\\frac{dr}{r^2}\\right]=\\frac{Q^2}{8\\pi\\varepsilon_0}\\cdot\\frac{6}{5R}=\\frac35\\,\\frac{Q^2}{4\\pi\\varepsilon_0R}$$\n(c) $m_ec^2=\\dfrac35\\dfrac{e^2}{4\\pi\\varepsilon_0R}\\Rightarrow R=\\dfrac35r_e\\approx1,7\\cdot10^{-15}$ m, với $r_e=\\dfrac{e^2}{4\\pi\\varepsilon_0m_ec^2}=2,8\\cdot10^{-15}$ m.\nThực nghiệm tán xạ cho thấy electron là hạt điểm tới kích thước nhỏ hơn nhiều, nên mô hình này không đúng.",
+   "th": 10
+  },
+  "b-1-4": {
+   "q": "Cho $V$ thoả mãn phương trình Laplace. Gọi $\\bar V(R)$ là giá trị trung bình của $V$ trên mặt cầu bán kính $R$ tâm $O$. Chứng minh $\\bar V(R)=V(O)$. Từ đó suy ra định lí Earnshaw.",
+   "s": "$\\bar V(R)=\\dfrac{1}{4\\pi}\\oint V(R,\\theta,\\varphi)\\,d\\Omega$. Đạo hàm theo $R$:\n$$\\frac{d\\bar V}{dR}=\\frac1{4\\pi}\\oint\\frac{\\partial V}{\\partial R}d\\Omega=\\frac1{4\\pi R^2}\\oint\\nabla V\\cdot d\\mathbf S=\\frac1{4\\pi R^2}\\int\\nabla^2V\\,d\\mathcal V=0$$\n$\\bar V$ không phụ thuộc $R$; cho $R\\to0$ được $\\bar V=V(O)$.\nEarnshaw: nếu điện tích $q$ cân bằng bền tại $O$ (nơi không có điện tích khác) thì thế năng $qV$ có cực tiểu thực sự tại $O$, tức $qV$ trên mặt cầu nhỏ quanh $O$ lớn hơn $qV(O)$ ở mọi điểm. Khi đó trung bình phải lớn hơn $qV(O)$, trái với kết quả trên.",
+   "th": 10
+  },
+  "b-1-5": {
+   "q": "Điện tích $q$ đặt cách mặt phẳng kim loại nối đất ($z=0$) một khoảng $d$. Tìm mật độ điện tích cảm ứng trên mặt kim loại và tổng điện tích cảm ứng.",
+   "s": "Ở miền $z>0$, với $\\rho^2=x^2+y^2$:\n$$V=\\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac1{\\sqrt{\\rho^2+(z-d)^2}}-\\frac1{\\sqrt{\\rho^2+(z+d)^2}}\\right]$$\n$\\left.\\dfrac{\\partial V}{\\partial z}\\right|_{z=0}=\\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{2d}{(\\rho^2+d^2)^{3/2}}$, nên\n$$\\sigma=-\\varepsilon_0\\left.\\frac{\\partial V}{\\partial z}\\right|_0=-\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$$\nTổng điện tích: $\\displaystyle\\int_0^\\infty\\sigma\\,2\\pi\\rho\\,d\\rho=-qd\\int_0^\\infty\\frac{\\rho\\,d\\rho}{(\\rho^2+d^2)^{3/2}}=-qd\\cdot\\frac1d=-q$, đúng bằng điện tích ảnh.",
+   "th": 10
+  },
+  "b-1-6": {
+   "q": "Hạt khối lượng $m$, tốc độ $v_1$ đi từ miền $U=0$ sang miền $U=U_0$ qua mặt $x=x_1$, góc với pháp tuyến là $\\theta_1$. Cho $U_0=\\frac12\\cdot\\frac12mv_1^2$ và $\\theta_1=30°$. (a) Tìm $v_2$, $\\theta_2$. (b) Kiểm tra bằng nguyên lí Fermat, coi hạt như sóng với \"chiết suất\" tỉ lệ với xung lượng. (c) Bước sóng de Broglie thay đổi bao nhiêu lần?",
+   "s": "(a) $\\frac12mv_2^2=\\frac12mv_1^2-U_0=\\frac14mv_1^2\\Rightarrow v_2=\\dfrac{v_1}{\\sqrt2}$. $\\sin\\theta_2=\\dfrac{v_1}{v_2}\\sin\\theta_1=\\sqrt2\\cdot\\dfrac12=\\dfrac{\\sqrt2}2\\Rightarrow\\theta_2=45°$.\n(b) $n\\propto p$ nên $\\dfrac{n_2}{n_1}=\\dfrac{p_2}{p_1}=\\dfrac1{\\sqrt2}$. Snell: $n_1\\sin\\theta_1=n_2\\sin\\theta_2\\Rightarrow\\sin\\theta_2=\\sqrt2\\sin30°$, cùng kết quả. Miền II là môi trường \"kém chiết quang\", tia lệch xa pháp tuyến.\n(c) $\\lambda=h/p\\Rightarrow\\dfrac{\\lambda_2}{\\lambda_1}=\\dfrac{p_1}{p_2}=\\sqrt2$: tăng $\\sqrt2$ lần.",
+   "th": 10
+  },
+  "b-1-7": {
+   "q": "Hạt khối lượng $m$ chuyển động trong trường xuyên tâm $U(r)$. Dùng toạ độ cực $(r,\\varphi)$ trong mặt phẳng quỹ đạo, viết hàm Lagrange và các phương trình Euler – Lagrange. Chỉ ra đại lượng bảo toàn và thế năng hiệu dụng.",
+   "s": "$L=\\frac12m(\\dot r^2+r^2\\dot\\varphi^2)-U(r)$.\nToạ độ $\\varphi$: $L$ không phụ thuộc $\\varphi$ (toạ độ cyclic) nên $p_\\varphi=\\dfrac{\\partial L}{\\partial\\dot\\varphi}=mr^2\\dot\\varphi=\\ell$ không đổi: bảo toàn mômen động lượng (định luật II Kepler).\nToạ độ $r$: $m\\ddot r-mr\\dot\\varphi^2+U'(r)=0$. Thay $\\dot\\varphi=\\ell/(mr^2)$:\n$$m\\ddot r=-\\frac{d}{dr}\\left[U(r)+\\frac{\\ell^2}{2mr^2}\\right]\\equiv-\\frac{dU_{hd}}{dr}$$\nChuyển động theo $r$ giống chuyển động một chiều trong thế năng hiệu dụng $U_{hd}=U+\\dfrac{\\ell^2}{2mr^2}$; số hạng sau là \"thế li tâm\".",
+   "th": 10
+  },
+  "b-1-8": {
+   "q": "(a) Chứng minh chồng chất hai sóng $A\\sin(kx-\\omega t)$ và $A\\sin(kx+\\omega t)$ là sóng dừng. (b) Dây đàn hai đầu cố định, dài $L$: tìm các tần số riêng. (c) Dây đàn ghi-ta dài 0,65 m, khối lượng trên đơn vị dài 0,40 g/m, phát âm cơ bản 330 Hz. Tính tốc độ sóng và lực căng dây.",
+   "s": "(a) $y=2A\\sin kx\\cos\\omega t$: mọi điểm dao động cùng pha hoặc ngược pha với biên độ $2A|\\sin kx|$ phụ thuộc vị trí; các nút tại $\\sin kx=0$. Đó là sóng dừng.\n(b) Đầu $x=0$ đã là nút. $\\sin kL=0\\Rightarrow k_n=\\dfrac{n\\pi}L$, $\\lambda_n=\\dfrac{2L}n$, $f_n=\\dfrac{nv}{2L}$, $n=1,\\,2,\\ldots$\n(c) $v=2Lf_1=2\\cdot0,65\\cdot330=429$ m/s; $T=\\mu v^2=4,0\\cdot10^{-4}\\cdot429^2\\approx74$ N.",
+   "th": 10
+  },
+  "b-1-9": {
+   "q": "Hai dây có cùng lực căng nối với nhau, dây thứ hai có khối lượng trên đơn vị dài gấp 4 lần dây thứ nhất. Sóng hình sin biên độ $A$ truyền từ dây thứ nhất tới chỗ nối. Tìm biên độ, pha của sóng phản xạ và sóng truyền qua, và tỉ lệ công suất của chúng.",
+   "s": "$v_2=\\sqrt{T/4\\mu_1}=v_1/2$.\n$A_R=\\dfrac{v_2-v_1}{v_2+v_1}A=-\\dfrac13A$ (đổi pha $\\pi$, vì sóng đi vào dây nặng hơn), $A_T=\\dfrac{2v_2}{v_1+v_2}A=\\dfrac23A$ (cùng pha).\n$P=\\frac12\\mu v\\omega^2A^2=\\frac12\\dfrac Tv\\omega^2A^2$:\n$$\\frac{P_R}{P_I}=\\frac19,\\qquad\\frac{P_T}{P_I}=\\frac{v_1}{v_2}\\cdot\\frac49=\\frac89$$\nTổng bằng 1: năng lượng được bảo toàn.",
+   "th": 10
+  },
+  "b-1-10": {
+   "q": "Quả cầu bán kính $R$ tích điện đều với mật độ khối $\\rho$. Giải phương trình Poisson trong toạ độ cầu để tìm điện thế ở trong và ngoài quả cầu.",
+   "s": "Bên trong: $\\dfrac1{r^2}(r^2V')'=-\\dfrac\\rho{\\varepsilon_0}\\Rightarrow r^2V'=-\\dfrac{\\rho r^3}{3\\varepsilon_0}+C_1$. $V'$ hữu hạn tại $r=0$ nên $C_1=0$, $V=-\\dfrac{\\rho r^2}{6\\varepsilon_0}+C_2$.\nBên ngoài: $(r^2V')'=0\\Rightarrow V=-\\dfrac{C_3}r+C_4$; $V\\to0$ ở vô cùng cho $C_4=0$.\nNối tại $r=R$ ($V$, $V'$ liên tục vì không có điện tích mặt): $V'$ cho $C_3=-\\dfrac{\\rho R^3}{3\\varepsilon_0}$; $V$ cho $C_2=\\dfrac{\\rho R^2}{6\\varepsilon_0}+\\dfrac{\\rho R^2}{3\\varepsilon_0}=\\dfrac{\\rho R^2}{2\\varepsilon_0}$.\n$$V=\\frac{\\rho}{6\\varepsilon_0}(3R^2-r^2)\\;(r\\le R),\\qquad V=\\frac{Q}{4\\pi\\varepsilon_0r}\\;(r\\ge R),\\qquad Q=\\tfrac43\\pi R^3\\rho$$\nĐiện thế ở tâm bằng 1,5 lần điện thế ở mặt cầu.",
+   "th": 10
+  },
+  "b-1-11": {
+   "q": "Tấm phẳng rộng vô hạn, dày $2a$ (từ $x=-a$ đến $x=a$), tích điện đều với mật độ $\\rho$. Tìm điện trường và điện thế (chọn $V(0)=0$) ở mọi điểm.",
+   "s": "Mặt Gauss hộp, đáy $S$ tại $\\pm x$.\n$|x|<a$: $2ES=\\dfrac{\\rho\\cdot2xS}{\\varepsilon_0}\\Rightarrow E=\\dfrac{\\rho x}{\\varepsilon_0}$. $|x|>a$: $E=\\pm\\dfrac{\\rho a}{\\varepsilon_0}$ (dấu theo dấu của $x$), không phụ thuộc khoảng cách, như mặt phẳng tích điện $\\sigma=2\\rho a$.\nĐiện thế từ $V=-\\int E\\,dx$, $V(0)=0$, liên tục tại $\\pm a$:\n$$V=-\\frac{\\rho x^2}{2\\varepsilon_0}\\;(|x|\\le a),\\qquad V=-\\frac{\\rho a}{\\varepsilon_0}\\left(|x|-\\frac a2\\right)\\;(|x|\\ge a)$$\nKiểm tra: bên trong $V''=-\\rho/\\varepsilon_0$ (Poisson), bên ngoài $V''=0$.",
+   "th": 10
+  },
+  "b-1-12": {
+   "q": "Môi trường có chiết suất chỉ phụ thuộc độ cao: $n^2(y)=n_0^2(1+ky)$, $k>0$. Tia sáng xuất phát từ gốc toạ độ theo phương ngang. (a) Dùng định luật khúc xạ cho các lớp mỏng, chứng minh $n\\cos\\alpha$ không đổi dọc theo tia ($\\alpha$ là góc với phương ngang). (b) Tìm phương trình của tia. (c) So sánh với quỹ đạo hạt ném ngang trong trường lực đều.",
+   "s": "(a) Chia thành các lớp nằm ngang, góc tới là $90°-\\alpha$. Snell giữa hai lớp liên tiếp: $n\\sin(90°-\\alpha)=n\\cos\\alpha=\\text{const}$.\n(b) Tại gốc $\\alpha=0$, $n=n_0$ nên $n\\cos\\alpha=n_0$. $\\tan\\alpha=\\sqrt{\\dfrac1{\\cos^2\\alpha}-1}=\\sqrt{\\dfrac{n^2}{n_0^2}-1}=\\sqrt{ky}$.\n$\\dfrac{dy}{dx}=\\sqrt{ky}\\Rightarrow\\dfrac{dy}{\\sqrt y}=\\sqrt k\\,dx\\Rightarrow2\\sqrt y=\\sqrt k\\,x$, tức\n$$y=\\frac k4x^2$$\nTia là parabol, cong về phía chiết suất lớn.\n(c) Hạt ném ngang với $v_0$, lực $\\mathbf F=mg\\hat{\\mathbf y}$ (hướng lên để so sánh), $U=-mgy$: $p^2=2m(E-U)=m^2v_0^2\\left(1+\\dfrac{2gy}{v_0^2}\\right)$, cùng dạng $n^2(y)$ với $k=\\dfrac{2g}{v_0^2}$. Quỹ đạo $y=\\dfrac{g}{2v_0^2}x^2=\\dfrac k4x^2$, đúng như tia sáng (Maupertuis tương ứng Fermat, $p\\leftrightarrow n$).",
+   "th": 10
+  },
+  "b-1-13": {
+   "q": "Hạt được ném thẳng đứng lên trong trọng trường đều và rơi trở lại chỗ cũ sau thời gian $T$. Xét họ chuyển động khả dĩ $y_a(t)=at(T-t)$ cùng bắt đầu và kết thúc tại $y=0$. Tính tác dụng $S(a)$ và chứng minh $S$ cực tiểu đúng với chuyển động thực.",
+   "s": "$L=\\frac12m\\dot y^2-mgy$, $\\dot y_a=a(T-2t)$.\n$$S(a)=\\frac{ma^2}2\\cdot\\frac{T^3}3-mga\\cdot\\frac{T^3}6=\\frac{mT^3}6(a^2-ga)$$\n$\\dfrac{dS}{da}=0\\Rightarrow a=\\dfrac g2$, tức $y=\\dfrac g2t(T-t)$: đúng là chuyển động ném lên với vận tốc đầu $gT/2$. $\\dfrac{d^2S}{da^2}=\\dfrac{mT^3}3>0$ nên đây là cực tiểu.",
+   "th": 10
+  },
+  "b-1-14": {
+   "q": "Sóng hình sin $y=A\\cos(kx-\\omega t)$ truyền trên dây có lực căng $T$, mật độ dài $\\mu$. (a) Tính mật độ năng lượng (động năng và thế năng) và giá trị trung bình theo thời gian. (b) Tính công suất trung bình truyền qua một điểm.",
+   "s": "(a) $u_K=\\frac12\\mu\\omega^2A^2\\sin^2(kx-\\omega t)$, $u_U=\\frac12Tk^2A^2\\sin^2(kx-\\omega t)$. Vì $Tk^2=T\\omega^2/v^2=\\mu\\omega^2$ nên hai phần bằng nhau tại mọi điểm và mọi lúc. Trung bình $\\langle u\\rangle=\\frac12\\mu\\omega^2A^2$.\n(b) Phần dây bên trái truyền cho phần bên phải công suất $P=-T\\partial_xy\\,\\partial_ty=Tk\\omega A^2\\sin^2(kx-\\omega t)$.\n$$\\langle P\\rangle=\\tfrac12Tk\\omega A^2=\\tfrac12\\mu v\\omega^2A^2=\\langle u\\rangle v$$\nNăng lượng truyền đi với tốc độ của sóng.",
+   "th": 10
+  },
+  "b-1-15": {
+   "q": "(a) Máy bay bay với tốc độ gấp đôi tốc độ âm (Mach 2). Tính nửa góc ở đỉnh của nón Mach. (b) Máy bay bay ngang ở độ cao $h=8$ km. Người dưới đất nghe tiếng nổ siêu thanh khi máy bay đã vượt qua đỉnh đầu bao xa?",
+   "s": "(a) $\\sin\\alpha=\\dfrac v{v_s}=\\dfrac12\\Rightarrow\\alpha=30°$.\n(b) Khi mặt nón quét tới người nghe, đường nối người với máy bay hợp với đường bay góc $\\alpha$. Khoảng cách ngang $d=\\dfrac h{\\tan\\alpha}=8\\sqrt3\\approx13,9$ km.",
+   "th": 10
+  },
+  "b-1-16": {
+   "q": "Ống sáo dài $L=0,50$ m, một đầu kín một đầu hở; tốc độ âm 340 m/s. Tìm các tần số cộng hưởng.",
+   "s": "$L=(2n-1)\\dfrac\\lambda4\\Rightarrow f_n=(2n-1)\\dfrac v{4L}=(2n-1)\\cdot170$ Hz $=170,\\;510,\\;850,\\ldots$ Hz. Chỉ có các hoạ âm bậc lẻ.",
+   "th": 10
+  },
+  "b-1-17": {
+   "q": "Kiểm chứng định lí Gauss – Ostrogradsky cho trường $\\mathbf F=(xy,\\,yz,\\,zx)$ và hình lập phương $0\\le x,y,z\\le1$.",
+   "s": "$\\nabla\\cdot\\mathbf F=y+z+x$, $\\displaystyle\\int_{\\mathcal V}(x+y+z)d\\mathcal V=3\\cdot\\frac12=\\frac32$.\nThông lượng: mặt $x=1$ có $F_x=y$, $\\displaystyle\\int_0^1\\!\\!\\int_0^1y\\,dy\\,dz=\\frac12$; mặt $x=0$ có $F_x=0$. Cặp mặt $y=0,1$ cho $\\frac12$ (vì $F_y=z$ tại $y=1$), cặp $z=0,1$ cho $\\frac12$ ($F_z=x$ tại $z=1$). Tổng $\\frac32$, bằng tích phân khối.",
+   "th": 10
+  },
+  "b-1-18": {
+   "q": "Kiểm chứng định lí Stokes cho trường $\\mathbf A=(-y^3,\\,x^3,\\,0)$ và đường tròn bán kính $R$ tâm $O$ trong mặt phẳng $xy$.",
+   "s": "Thông lượng rot: $(\\nabla\\times\\mathbf A)_z=3x^2+3y^2=3s^2$, $\\displaystyle\\int_0^R3s^2\\cdot2\\pi s\\,ds=\\frac{3\\pi R^4}2$.\nLưu số: $d\\boldsymbol\\ell=R(-\\sin\\varphi,\\cos\\varphi,0)d\\varphi$, $\\displaystyle\\oint\\mathbf A\\cdot d\\boldsymbol\\ell=R^4\\int_0^{2\\pi}(\\sin^4\\varphi+\\cos^4\\varphi)d\\varphi=R^4\\cdot2\\cdot\\frac{3\\pi}4=\\frac{3\\pi R^4}2$.\nHai vế bằng nhau.",
+   "th": 10
+  },
+  "b-1-19": {
+   "q": "Chồng chất hai sóng cùng biên độ, tần số gần nhau: $y=A\\cos(k_1x-\\omega_1t)+A\\cos(k_2x-\\omega_2t)$. (a) Chứng minh $y$ là một sóng mang có tần số trung bình được điều biến bởi một đường bao. (b) Đường bao chuyển động với tốc độ nào? (c) Hai âm thoa 440 Hz và 444 Hz phát đồng thời. Người nghe thấy gì?",
+   "s": "(a) Đặt $\\bar k=\\frac{k_1+k_2}2$, $\\bar\\omega=\\frac{\\omega_1+\\omega_2}2$, $\\Delta k=k_1-k_2$, $\\Delta\\omega=\\omega_1-\\omega_2$:\n$$y=2A\\cos\\left(\\frac{\\Delta k}2x-\\frac{\\Delta\\omega}2t\\right)\\cos(\\bar kx-\\bar\\omega t)$$\nThừa số thứ hai là sóng mang, thừa số thứ nhất biến đổi chậm là đường bao.\n(b) $\\Delta k\\,x-\\Delta\\omega\\,t=\\text{const}\\Rightarrow$ tốc độ $\\dfrac{\\Delta\\omega}{\\Delta k}\\to\\dfrac{d\\omega}{dk}=v_g$: vận tốc nhóm. Sóng mang chuyển động với vận tốc pha $\\bar\\omega/\\bar k$.\n(c) Nghe âm 442 Hz có cường độ thay đổi tuần hoàn với tần số $|f_1-f_2|=4$ Hz (phách). Người chỉnh đàn dùng phách để so tần số.",
+   "th": 10
+  },
+  "b-1-20": {
+   "q": "Điện thế trong một vùng không gian có dạng $V=k(x^2-y^2)$, $k>0$. (a) Kiểm tra $V$ thoả mãn phương trình Laplace. (b) Tìm điện trường, vẽ phác các đường đẳng thế và đường sức. (c) Điểm gốc toạ độ có phải là vị trí cân bằng bền của một điện tích dương không?",
+   "s": "(a) $\\nabla^2V=2k-2k=0$.\n(b) $\\mathbf E=(-2kx,\\,2ky,\\,0)$. Đường đẳng thế là các hypebol $x^2-y^2=\\text{const}$. Đường sức: $\\dfrac{dy}{dx}=-\\dfrac yx\\Rightarrow xy=\\text{const}$, họ hypebol vuông góc với đường đẳng thế.\n(c) Không. Gốc là điểm yên ngựa: điện tích dương bị đẩy về gốc theo phương $x$ (thế năng tăng khi ra xa) nhưng bị đẩy ra xa theo phương $y$. Minh hoạ định lí Earnshaw. (Bẫy ion Paul khắc phục bằng cách cho điện thế đổi dấu tuần hoàn.)",
+   "th": 10
+  },
+  "b-1-21": {
+   "q": "Viết mật độ điện tích khối $\\rho(\\mathbf r)$ của: (a) mặt cầu bán kính $R$ tích điện đều với mật độ mặt $\\sigma$; (b) dây thẳng dài vô hạn trên trục $z$ với mật độ dài $\\lambda$. Kiểm tra bằng cách tính tổng điện tích (trên một đơn vị dài trong trường hợp (b)).",
+   "s": "(a) $\\rho=\\sigma\\,\\delta(r-R)$. Kiểm tra: $\\displaystyle\\int\\rho\\,d\\mathcal V=\\int_0^\\infty\\sigma\\delta(r-R)4\\pi r^2dr=4\\pi R^2\\sigma$.\n(b) $\\rho=\\lambda\\,\\delta(x)\\delta(y)=\\lambda\\dfrac{\\delta(s)}{2\\pi s}$. Kiểm tra trên một đơn vị dài: $\\iint\\lambda\\delta(x)\\delta(y)dx\\,dy=\\lambda$.",
+   "th": 10
+  },
+  "b-1-22": {
+   "q": "Hàm Lagrange của hạt tích điện. Chứng minh rằng $L=\\frac12m\\dot{\\mathbf r}^2-qV(\\mathbf r,t)+q\\dot{\\mathbf r}\\cdot\\mathbf A(\\mathbf r,t)$ cho phương trình chuyển động $m\\ddot{\\mathbf r}=q(\\mathbf E+\\mathbf v\\times\\mathbf B)$, với $\\mathbf E=-\\nabla V-\\partial_t\\mathbf A$, $\\mathbf B=\\nabla\\times\\mathbf A$. Xung lượng suy rộng có bằng $m\\mathbf v$ không?",
+   "s": "$p_x=\\dfrac{\\partial L}{\\partial\\dot x}=m\\dot x+qA_x$: khác $m\\dot x$ (\"xung lượng chính tắc\" $\\mathbf p=m\\mathbf v+q\\mathbf A$).\nEuler – Lagrange: $m\\ddot x+q\\dfrac{dA_x}{dt}=-q\\dfrac{\\partial V}{\\partial x}+q\\left(\\dot x\\dfrac{\\partial A_x}{\\partial x}+\\dot y\\dfrac{\\partial A_y}{\\partial x}+\\dot z\\dfrac{\\partial A_z}{\\partial x}\\right)$.\nThay $\\dfrac{dA_x}{dt}=\\partial_tA_x+\\dot x\\partial_xA_x+\\dot y\\partial_yA_x+\\dot z\\partial_zA_x$, chuyển vế và nhóm:\n$$m\\ddot x=q\\left(-\\frac{\\partial V}{\\partial x}-\\frac{\\partial A_x}{\\partial t}\\right)+q\\left[\\dot y\\left(\\frac{\\partial A_y}{\\partial x}-\\frac{\\partial A_x}{\\partial y}\\right)-\\dot z\\left(\\frac{\\partial A_x}{\\partial z}-\\frac{\\partial A_z}{\\partial x}\\right)\\right]=q[E_x+\\dot yB_z-\\dot zB_y]$$\nĐó là thành phần $x$ của lực Lorentz; hai thành phần kia làm tương tự.",
+   "th": 10
+  },
+  "b-1-23": {
+   "q": "Dùng kí hiệu chỉ số, chứng minh: (a) $\\nabla\\times(\\nabla\\phi)=0$ và $\\nabla\\cdot(\\nabla\\times\\mathbf A)=0$; (b) $\\nabla\\cdot(\\mathbf A\\times\\mathbf B)=\\mathbf B\\cdot(\\nabla\\times\\mathbf A)-\\mathbf A\\cdot(\\nabla\\times\\mathbf B)$; (c) $\\mathbf A\\times(\\mathbf B\\times\\mathbf C)=\\mathbf B(\\mathbf A\\cdot\\mathbf C)-\\mathbf C(\\mathbf A\\cdot\\mathbf B)$.",
+   "s": "(a) $[\\nabla\\times\\nabla\\phi]_i=\\varepsilon_{ijk}\\partial_j\\partial_k\\phi$. Đổi tên $j\\leftrightarrow k$: $\\varepsilon_{ikj}\\partial_k\\partial_j\\phi=-\\varepsilon_{ijk}\\partial_j\\partial_k\\phi$, nên biểu thức bằng số đối của chính nó, tức bằng 0. Tương tự $\\nabla\\cdot(\\nabla\\times\\mathbf A)=\\varepsilon_{ijk}\\partial_i\\partial_jA_k=0$.\n(b) $\\partial_i(\\varepsilon_{ijk}A_jB_k)=\\varepsilon_{ijk}(\\partial_iA_j)B_k+\\varepsilon_{ijk}A_j\\partial_iB_k$. Số hạng đầu: $\\varepsilon_{ijk}=\\varepsilon_{kij}$ nên bằng $B_k\\varepsilon_{kij}\\partial_iA_j=\\mathbf B\\cdot(\\nabla\\times\\mathbf A)$. Số hạng sau: $\\varepsilon_{ijk}=-\\varepsilon_{jik}$ nên bằng $-A_j\\varepsilon_{jik}\\partial_iB_k=-\\mathbf A\\cdot(\\nabla\\times\\mathbf B)$.\n(c) $[\\mathbf A\\times(\\mathbf B\\times\\mathbf C)]_i=\\varepsilon_{ijk}A_j\\varepsilon_{klm}B_lC_m=(\\delta_{il}\\delta_{jm}-\\delta_{im}\\delta_{jl})A_jB_lC_m=B_i(A_jC_j)-C_i(A_jB_j)$.",
+   "th": 10
+  },
+  "b-1-24": {
+   "q": "Tính $\\nabla\\cdot\\mathbf F$ và $\\nabla\\times\\mathbf F$ của các trường: (a) $\\mathbf F=\\mathbf r$; (b) $\\mathbf F=\\boldsymbol\\omega\\times\\mathbf r$ với $\\boldsymbol\\omega$ không đổi; (c) $\\mathbf F=\\mathbf r/r^n$. Với giá trị nào của $n$ thì trường (c) không có nguồn ở $r\\ne0$?",
+   "s": "(a) $\\nabla\\cdot\\mathbf r=1+1+1=3$; $\\nabla\\times\\mathbf r=0$.\n(b) Chọn $\\boldsymbol\\omega=\\omega\\hat{\\mathbf z}$: $\\mathbf F=(-\\omega y,\\omega x,0)$. $\\nabla\\cdot\\mathbf F=0$, $\\nabla\\times\\mathbf F=(0,0,2\\omega)=2\\boldsymbol\\omega$.\n(c) Với $f=r^{-n}$, $\\nabla f=-nr^{-n-2}\\mathbf r$:\n$$\\nabla\\cdot\\mathbf F=\\frac3{r^n}-n\\frac{\\mathbf r\\cdot\\mathbf r}{r^{n+2}}=\\frac{3-n}{r^n}$$\n$\\nabla\\times\\mathbf F=\\nabla f\\times\\mathbf r=0$ vì $\\nabla f\\parallel\\mathbf r$.\nKhông có nguồn ở $r\\ne0$ khi $n=3$: trường $\\mathbf r/r^3$, tức định luật nghịch đảo bình phương.",
+   "th": 10
+  },
+  "b-1-25": {
+   "q": "Tính: (a) $\\displaystyle\\int_{-\\infty}^\\infty(x^2+3x+1)\\,\\delta(2x-4)\\,dx$; (b) $\\displaystyle\\int_{\\mathcal V}(r^2+\\mathbf r\\cdot\\mathbf a)\\,\\delta^3(\\mathbf r-\\mathbf b)\\,d\\mathcal V$, $\\mathcal V$ là quả cầu bán kính $R$ tâm $O$.",
+   "s": "(a) $\\delta(2x-4)=\\frac12\\delta(x-2)$ nên tích phân bằng $\\frac12(4+6+1)=\\dfrac{11}2$.\n(b) Nếu $b<R$ thì điểm $\\mathbf b$ nằm trong $\\mathcal V$: kết quả $b^2+\\mathbf a\\cdot\\mathbf b$. Nếu $b>R$: bằng 0.",
+   "th": 10
+  },
+  "b-1-26": {
+   "q": "Điện tích $q$ đặt cách tâm quả cầu kim loại nối đất bán kính $R$ một khoảng $d>R$. Biết điện tích ảnh là $q'=-qR/d$ đặt cách tâm $R^2/d$ trên đường nối tâm với $q$. Tính lực hút giữa quả cầu và điện tích.",
+   "s": "Trước hết kiểm tra ảnh cho $V=0$ trên mặt cầu, ví dụ tại điểm gần $q$ nhất: $\\dfrac q{d-R}+\\dfrac{-qR/d}{R-R^2/d}=\\dfrac q{d-R}-\\dfrac q{d-R}=0$.\nTheo định lí duy nhất nghiệm, trường bên ngoài quả cầu là trường của $q$ và $q'$. Lực hút:\n$$F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q\\cdot qR/d}{(d-R^2/d)^2}=\\frac{q^2Rd}{4\\pi\\varepsilon_0(d^2-R^2)^2}$$\nKiểm tra: khi $d-R=h\\ll R$ thì $F\\to\\dfrac{q^2}{16\\pi\\varepsilon_0h^2}$, trùng với mặt phẳng kim loại.",
+   "th": 10
+  },
+  "b-1-27": {
+   "q": "Trong bài toán bậc thế (hạt từ miền $U=0$ sang miền $U=U_0>0$), tìm điều kiện của $\\theta_1$ để hạt bị phản xạ toàn phần tại $x=x_1$.",
+   "s": "$v_1\\sin\\theta_1=v_2\\sin\\theta_2$ với $v_2=\\sqrt{v_1^2-2U_0/m}<v_1$. Phản xạ toàn phần khi $\\sin\\theta_2$ đòi hỏi lớn hơn 1: $v_1\\sin\\theta_1>v_2$, tức\n$$\\sin^2\\theta_1>1-\\frac{2U_0}{mv_1^2}$$\nTương đương $\\frac12mv_1^2\\cos^2\\theta_1<U_0$: động năng theo phương $x$ không đủ vượt bậc.\nNếu $U_0\\ge\\frac12mv_1^2$ thì hạt bị phản xạ với mọi góc tới.",
+   "th": 10
+  },
+  "b-1-28": {
+   "q": "Chứng minh định luật phản xạ ánh sáng từ nguyên lí Fermat. Chỉ ra một trường hợp đường đi của ánh sáng ứng với thời gian cực đại.",
+   "s": "Gương là trục $x$; $A(0,a)$, $B(\\ell,b)$, điểm phản xạ $M(x,0)$. Thời gian $t=\\dfrac1c\\left[\\sqrt{x^2+a^2}+\\sqrt{(\\ell-x)^2+b^2}\\right]$.\n$$\\frac{dt}{dx}=\\frac1c\\left[\\frac{x}{\\sqrt{x^2+a^2}}-\\frac{\\ell-x}{\\sqrt{(\\ell-x)^2+b^2}}\\right]=\\frac1c(\\sin i-\\sin i')=0\\Rightarrow i=i'$$\nĐạo hàm bậc hai dương nên với gương phẳng đây là cực tiểu.\nTrường hợp cực đại: xét elip nhận $A$, $B$ làm tiêu điểm, tiếp xúc gương tại điểm tới $M$. Mọi điểm trên elip có cùng $AM+MB$. Gương lõm có độ cong lớn hơn độ cong của elip tại $M$ thì nằm bên trong elip, nên các đường qua điểm lân cận trên gương đều ngắn hơn: đường thực có thời gian cực đại.",
+   "th": 10
+  },
+  "b-1-29": {
+   "q": "Viết hàm Lagrange và phương trình chuyển động của con lắc đơn chiều dài $\\ell$, toạ độ suy rộng là góc lệch $\\varphi$.",
+   "s": "$L=T-U=\\frac12m\\ell^2\\dot\\varphi^2+mg\\ell\\cos\\varphi$.\n$\\dfrac{\\partial L}{\\partial\\dot\\varphi}=m\\ell^2\\dot\\varphi$, $\\dfrac{\\partial L}{\\partial\\varphi}=-mg\\ell\\sin\\varphi$. Euler – Lagrange:\n$$\\ddot\\varphi+\\frac g\\ell\\sin\\varphi=0$$\nGóc nhỏ: $\\ddot\\varphi+\\frac g\\ell\\varphi=0$, dao động điều hoà với $\\omega=\\sqrt{g/\\ell}$. Lực căng dây không cần xuất hiện.",
+   "th": 10
+  },
+  "b-1-30": {
+   "q": "Hệ thức tán sắc của sóng trên mặt nước sâu là $\\omega=\\sqrt{gk}$. Tính vận tốc pha và vận tốc nhóm. Trả lời câu hỏi tương tự cho hạt tương đối tính với $E^2=p^2c^2+m^2c^4$, tính tích hai vận tốc.",
+   "s": "Sóng nước: $v_{pha}=\\dfrac\\omega k=\\sqrt{\\dfrac gk}$, $v_{nhóm}=\\dfrac{d\\omega}{dk}=\\dfrac12\\sqrt{\\dfrac gk}=\\dfrac12v_{pha}$.\nHạt: $E=\\hbar\\omega$, $p=\\hbar k$. Vi phân $2E\\,dE=2pc^2dp\\Rightarrow v_{nhóm}=\\dfrac{dE}{dp}=\\dfrac{pc^2}E=v$, đúng bằng vận tốc hạt. $v_{pha}=\\dfrac Ep=\\dfrac{c^2}v>c$.\nTích $v_{pha}v_{nhóm}=c^2$. Vận tốc pha lớn hơn $c$ không mang tín hiệu nên không trái thuyết tương đối.",
+   "th": 10
+  },
+  "b-1-31": {
+   "q": "Tốc độ âm trong không khí ở 0 °C là 331 m/s. Tính tốc độ âm ở 30 °C, và trong khí heli ở 0 °C ($\\gamma_a=5/3$, $M=0,004$ kg/mol).",
+   "s": "Ở 30 °C: $v=331\\sqrt{\\dfrac{303}{273}}\\approx349$ m/s.\nHeli ở 0 °C: $v=\\sqrt{\\dfrac{\\frac53\\cdot8,314\\cdot273}{0,004}}\\approx973$ m/s.",
+   "th": 10
+  },
+  "b-1-32": {
+   "q": "Trong hệ $K'$ chuyển động với vận tốc $V$ (phép biến đổi Galilei), phương trình sóng trở thành $\\left(1-\\frac{V^2}{v^2}\\right)\\frac{\\partial^2y}{\\partial x'^2}+\\frac{2V}{v^2}\\frac{\\partial^2y}{\\partial x'\\partial t'}-\\frac1{v^2}\\frac{\\partial^2y}{\\partial t'^2}=0$. Chứng minh $y=f(x'+Vt'-vt')$ là nghiệm. Tìm tốc độ sóng trong $K'$ theo hai chiều.",
+   "s": "$\\partial_{x'}^2y=f''$, $\\partial_{x'}\\partial_{t'}y=(V-v)f''$, $\\partial_{t'}^2y=(V-v)^2f''$. Thay vào:\n$$f''\\cdot\\frac1{v^2}\\left[v^2-V^2+2V(V-v)-(V-v)^2\\right]=\\frac{f''}{v^2}\\left[v^2-V^2+2V^2-2Vv-V^2+2Vv-v^2\\right]=0$$\nVậy $f$ là nghiệm: sóng theo chiều dương có dạng $f(x'-(v-V)t')$, tốc độ $v-V$. Tương tự $g(x'+(v+V)t')$ là nghiệm: tốc độ $v+V$ theo chiều âm. Phù hợp với cộng vận tốc cổ điển.",
+   "th": 10
+  },
+  "b-1-33": {
+   "q": "Với hai dây nối nhau bất kì (tốc độ sóng $v_1$, $v_2$, cùng lực căng), tính tỉ số công suất phản xạ, truyền qua so với công suất tới theo $v_1$, $v_2$.",
+   "s": "$P=\\frac12\\mu v\\omega^2A^2=\\dfrac{T\\omega^2A^2}{2v}$.\n$$\\frac{P_R}{P_I}=\\left(\\frac{A_R}{A_I}\\right)^2=\\left(\\frac{v_2-v_1}{v_2+v_1}\\right)^2,\\qquad\\frac{P_T}{P_I}=\\frac{v_1}{v_2}\\left(\\frac{2v_2}{v_1+v_2}\\right)^2=\\frac{4v_1v_2}{(v_1+v_2)^2}$$\nTổng: $\\dfrac{(v_2-v_1)^2+4v_1v_2}{(v_1+v_2)^2}=1$.",
+   "th": 10
+  },
+  "b-1-34": {
+   "q": "Hình trụ dài vô hạn bán kính $R$ tích điện đều với mật độ khối $\\rho$. Tìm điện trường trong và ngoài hình trụ.",
+   "s": "Đối xứng trụ: $\\mathbf E=E(s)\\hat{\\mathbf s}$. Mặt Gauss trụ bán kính $s$, dài $h$: $E\\cdot2\\pi sh=Q_{trong}/\\varepsilon_0$.\n$s<R$: $Q_{trong}=\\rho\\pi s^2h\\Rightarrow E=\\dfrac{\\rho s}{2\\varepsilon_0}$.\n$s>R$: $Q_{trong}=\\rho\\pi R^2h\\Rightarrow E=\\dfrac{\\rho R^2}{2\\varepsilon_0s}$, như dây thẳng có $\\lambda=\\rho\\pi R^2$.\nTại $s=R$ hai biểu thức bằng nhau: $E$ liên tục, hướng xuyên tâm.",
+   "th": 10
+  },
+  "b-1-35": {
+   "q": "Kiểm tra định lí Stokes cho trường $\\mathbf A=(-y,x,0)$, với $L$ là đường tròn bán kính $R$ tâm $O$ trong mặt phẳng $xy$.",
+   "s": "$\\nabla\\times\\mathbf A=(0,0,1+1)=2\\hat{\\mathbf z}$, thông lượng $2\\cdot\\pi R^2=2\\pi R^2$.\nLưu số: $\\mathbf A=R(-\\sin\\varphi,\\cos\\varphi,0)$, $d\\boldsymbol\\ell=R(-\\sin\\varphi,\\cos\\varphi,0)d\\varphi$, $\\oint\\mathbf A\\cdot d\\boldsymbol\\ell=R^2\\int_0^{2\\pi}d\\varphi=2\\pi R^2$. Hai vế bằng nhau.",
+   "th": 10
+  },
+  "b-1-36": {
+   "q": "Hộp Einstein: hộp kín khối lượng $M$, dài $L$, thành trái phát xung ánh sáng năng lượng $E$ về thành phải. Cho $M=1$ kg, $L=1$ m, $E=1$ J. Hộp dịch chuyển bao nhiêu?",
+   "s": "Xung lượng ánh sáng $E/c$ nên hộp giật lùi với tốc độ $V=\\dfrac E{Mc}$ trong thời gian $\\Delta t\\approx\\dfrac Lc$:\n$$\\Delta x=\\frac{EL}{Mc^2}=\\frac1{9\\cdot10^{16}}\\approx1,1\\cdot10^{-17}\\text{ m}$$\nNhỏ hơn kích thước hạt nhân cỡ 100 lần, không đo trực tiếp được.",
+   "th": 10
+  },
+  "b-1-37": {
+   "q": "Tính bước sóng de Broglie của electron được gia tốc từ trạng thái nghỉ qua hiệu điện thế 100 V. So sánh với khoảng cách giữa các nguyên tử trong tinh thể.",
+   "s": "$p=\\sqrt{2m_eeU}=\\sqrt{2\\cdot9,11\\cdot10^{-31}\\cdot1,6\\cdot10^{-17}}\\approx5,40\\cdot10^{-24}$ kg·m/s.\n$$\\lambda=\\frac h{\\sqrt{2m_eeU}}=\\frac{6,63\\cdot10^{-34}}{5,40\\cdot10^{-24}}\\approx0,123\\text{ nm}$$\nCùng cỡ khoảng cách nguyên tử (0,1 đến 0,3 nm) nên electron bị nhiễu xạ mạnh trên tinh thể (thí nghiệm Davisson – Germer).",
+   "th": 10
+  },
+  "b-1-38": {
+   "q": "Dùng các công thức trong toạ độ cầu và trụ, tính $\\nabla^2(1/r)$ với $r\\ne0$, $\\nabla^2(\\ln s)$ với $s\\ne0$, và $\\nabla^2(r^n)$.",
+   "s": "$\\nabla^2\\dfrac1r=\\dfrac1{r^2}\\dfrac d{dr}\\left(r^2\\cdot\\dfrac{-1}{r^2}\\right)=0$.\n$\\nabla^2\\ln s=\\dfrac1s\\dfrac d{ds}\\left(s\\cdot\\dfrac1s\\right)=0$.\n$\\nabla^2r^n=\\dfrac1{r^2}\\dfrac d{dr}\\left(r^2\\cdot nr^{n-1}\\right)=\\dfrac{n(n+1)r^n}{r^2}=n(n+1)r^{n-2}$.\nKiểm tra: $n=-1$ cho 0, khớp kết quả đầu. Tại $r=0$ phải viết $\\nabla^2\\frac1r=-4\\pi\\delta^3(\\mathbf r)$.",
+   "th": 10
+  },
+  "b-1-39": {
+   "q": "Lưỡng cực điện $\\mathbf p$. Tính độ lớn điện trường tại điểm cách lưỡng cực $r$ (a) trên trục, (b) trên mặt phẳng trung trực. Chiều của điện trường trong mỗi trường hợp?",
+   "s": "$E_r=-\\dfrac{\\partial V}{\\partial r}=\\dfrac{2p\\cos\\theta}{4\\pi\\varepsilon_0r^3}$, $E_\\theta=-\\dfrac1r\\dfrac{\\partial V}{\\partial\\theta}=\\dfrac{p\\sin\\theta}{4\\pi\\varepsilon_0r^3}$.\n(a) $\\theta=0$: $E=\\dfrac{2p}{4\\pi\\varepsilon_0r^3}$, cùng chiều $\\mathbf p$ (cả ở $\\theta=180°$).\n(b) $\\theta=90°$: $E=\\dfrac p{4\\pi\\varepsilon_0r^3}$ theo $\\hat{\\boldsymbol\\theta}=-\\hat{\\mathbf z}$, ngược chiều $\\mathbf p$. Cùng khoảng cách, trường trên trục lớn gấp đôi.",
+   "th": 10
+  },
+  "b-1-40": {
+   "q": "Máy Atwood với $m_1=3$ kg, $m_2=2$ kg. Tính gia tốc và lực căng dây ($g=9,8$ m/s²).",
+   "s": "$L=\\frac12(m_1+m_2)\\dot x^2+(m_1-m_2)gx\\Rightarrow a=\\dfrac{m_1-m_2}{m_1+m_2}g=\\dfrac15\\cdot9,8=1,96$ m/s².\nVật $m_2$ đi lên: $T-m_2g=m_2a\\Rightarrow T=2(9,8+1,96)\\approx23,5$ N. Kiểm tra với $m_1$: $3(9,8-1,96)=23,5$ N.",
+   "th": 10
+  },
+  "b-1-41": {
+   "q": "Hạt trượt không ma sát trên thanh nằm ngang quay đều quanh trục thẳng đứng với $\\omega=2$ rad/s, ban đầu đứng yên đối với thanh ở khoảng cách $r_0=0,1$ m. Sau bao lâu hạt cách trục 1 m?",
+   "s": "Euler – Lagrange: $\\ddot r=\\omega^2r$, với $r(0)=r_0$, $\\dot r(0)=0$: $r=r_0\\cosh\\omega t$.\n$\\cosh\\omega t=10\\Rightarrow t=\\dfrac1\\omega\\operatorname{arcosh}10=\\dfrac12\\ln(10+\\sqrt{99})\\approx\\dfrac{2,993}2\\approx1,50$ s.",
+   "th": 10
+  },
+  "b-1-42": {
+   "q": "Nguồn âm đứng yên phát tần số 1000 Hz, tốc độ âm 340 m/s. Tính tần số người quan sát nghe được khi (a) người chạy lại gần nguồn với tốc độ 20 m/s; (b) người đứng yên, nguồn chạy lại gần với tốc độ 20 m/s.",
+   "s": "(a) $f=1000\\cdot\\dfrac{340+20}{340}\\approx1059$ Hz.\n(b) $f=1000\\cdot\\dfrac{340}{340-20}\\approx1063$ Hz.\nHai kết quả khác nhau dù vận tốc tương đối như nhau, vì với âm có một HQC ưu tiên là không khí. Với ánh sáng thì không như vậy.",
+   "th": 10
+  },
+  "b-1-43": {
+   "q": "Viên đạn bay với tốc độ 680 m/s trong không khí ($v=340$ m/s). Tính nửa góc ở đỉnh của nón Mach.",
+   "s": "$\\sin\\alpha=\\dfrac{340}{680}=\\dfrac12\\Rightarrow\\alpha=30°$.",
+   "th": 10
+  },
+  "b-1-44": {
+   "q": "Ống dài 0,50 m hở cả hai đầu. Tính tần số âm cơ bản ($v=340$ m/s).",
+   "s": "$f_1=\\dfrac v{2L}=\\dfrac{340}{2\\cdot0,50}=340$ Hz. Gấp đôi ống cùng chiều dài có một đầu kín, và có đủ các hoạ âm.",
+   "th": 10
+  },
+  "b-1-45": {
+   "q": "Lực căng của dây đàn tăng gấp đôi thì tần số âm cơ bản thay đổi thế nào?",
+   "s": "$f_1=\\dfrac1{2L}\\sqrt{\\dfrac T\\mu}\\propto\\sqrt T$, nên tần số tăng $\\sqrt2\\approx1,41$ lần.",
+   "th": 10
+  },
+  "b-1-46": {
+   "q": "Kiểm chứng định lí Gauss – Ostrogradsky cho trường $\\mathbf F=\\mathbf r$ và quả cầu bán kính $R$.",
+   "s": "Tích phân khối: $\\displaystyle\\int\\nabla\\cdot\\mathbf r\\,d\\mathcal V=3\\cdot\\frac43\\pi R^3=4\\pi R^3$. Thông lượng: trên mặt cầu $\\mathbf F\\cdot\\hat{\\mathbf n}=R$ nên $\\oint\\mathbf F\\cdot d\\mathbf S=R\\cdot4\\pi R^2=4\\pi R^3$. Hai vế bằng nhau.",
+   "th": 10
+  },
+  "b-1-47": {
+   "q": "Dây đàn được chỉnh theo âm thoa 440 Hz; khi gảy đồng thời nghe thấy 3 phách mỗi giây, khi tăng nhẹ lực căng dây thì số phách giảm. Tần số ban đầu của dây là bao nhiêu?",
+   "s": "$|f-440|=3\\Rightarrow f=437$ hoặc $443$ Hz. Tăng lực căng thì $f$ tăng; số phách giảm nghĩa là $f$ tiến gần tới 440 Hz từ phía dưới. Vậy $f=437$ Hz.",
+   "th": 10
+  },
+  "b-1-48": {
+   "q": "Tính lưu số của $\\mathbf A=\\hat{\\boldsymbol\\varphi}/s$ theo đường tròn bán kính $R$ quanh trục $z$ và thông lượng của $\\nabla\\times\\mathbf A$ qua hình tròn đó (tính ở $s\\ne0$). Giải thích sự khác nhau.",
+   "s": "Lưu số: $\\oint\\dfrac1R\\,R\\,d\\varphi=2\\pi$, không phụ thuộc $R$.\nRot với $s\\ne0$: $(\\nabla\\times\\mathbf A)_z=\\dfrac1s\\dfrac\\partial{\\partial s}\\left(s\\cdot\\dfrac1s\\right)=0$, nên nếu bỏ qua trục thì \"thông lượng\" bằng 0, có vẻ trái định lí Stokes.\nLí do: $\\mathbf A$ không xác định tại $s=0$ nên không được áp dụng Stokes một cách ngây thơ. Lưu số bằng $2\\pi$ với mọi $R$ dù nhỏ, nên toàn bộ \"xoáy\" tập trung trên trục:\n$$\\nabla\\times\\mathbf A=2\\pi\\,\\delta(x)\\delta(y)\\,\\hat{\\mathbf z}$$\nTương tự $\\nabla\\cdot(\\hat{\\mathbf r}/r^2)=4\\pi\\delta^3(\\mathbf r)$, và giống từ trường bên ngoài dây dẫn thẳng.",
+   "th": 10
+  },
+  "b-2-1": {
+   "q": "Tàu vũ trụ có chiều dài riêng 100 m bay qua Trái Đất với tốc độ $0,6c$. (a) Người trên Trái Đất đo được chiều dài của tàu là bao nhiêu? (b) Hai đồng hồ ở mũi và đuôi tàu đã đồng bộ trong HQC của tàu. Tại cùng một thời điểm của Trái Đất, người trên Trái Đất thấy hai đồng hồ đó chỉ lệch nhau bao nhiêu? Đồng hồ nào chỉ giờ muộn hơn?",
+   "s": "(a) $\\gamma=\\dfrac1{\\sqrt{1-0,36}}=1,25$; $L=L_0/\\gamma=80$ m.\n(b) Trong $K'$ gắn với tàu, đuôi ở $x'=0$, mũi ở $x'=L_0$. Với $\\Delta t=0$: $0=\\gamma(\\Delta t'+VL_0/c^2)$ nên\n$$\\Delta t'=t'_{mũi}-t'_{đuôi}=-\\frac{VL_0}{c^2}=-\\frac{0,6\\cdot100}{3\\cdot10^8}=-0,20\\ \\mu s$$\nĐồng hồ ở đuôi chỉ thời điểm lớn hơn (đi trước) 0,20 µs. Quy tắc: trong HQC mà tàu chuyển động, đồng hồ phía trước chỉ thời điểm nhỏ hơn đồng hồ phía sau một lượng $L_0V/c^2$.",
+   "th": 10
+  },
+  "b-2-2": {
+   "q": "Trong $K$, biến cố 1 xảy ra tại $x_1=0$, $t_1=0$; biến cố 2 tại $x_2=3$ km, $t_2=5$ µs. (a) Tìm khoảng giữa hai biến cố. (b) Có HQC nào trong đó hai biến cố đồng thời không? (c) Có HQC nào trong đó hai biến cố xảy ra cùng một chỗ không?",
+   "s": "(a) $c\\Delta t=1,5$ km. $I=-c^2\\Delta t^2+\\Delta x^2=-2,25+9=6,75$ km² $>0$: khoảng kiểu không gian.\n(b) Có. $\\Delta t'=\\gamma(\\Delta t-V\\Delta x/c^2)=0$ khi $V=\\dfrac{c^2\\Delta t}{\\Delta x}=c\\cdot\\dfrac{1,5}3=0,5c$ theo chiều dương trục $x$. Khi đó khoảng cách giữa hai biến cố là $\\sqrt I\\approx2,6$ km.\n(c) Không, vì cần $V=\\Delta x/\\Delta t=2c>c$. Hai biến cố không thể có quan hệ nhân quả.",
+   "th": 10
+  },
+  "b-2-3": {
+   "q": "Chứng minh hệ thức $1-\\dfrac{u'^2}{c^2}=\\dfrac{(1-V^2/c^2)(1-u^2/c^2)}{(1-Vu_x/c^2)^2}$.",
+   "s": "Từ $u'_x=\\dfrac{u_x-V}D$, $u'_{y,z}=\\dfrac{u_{y,z}}{\\gamma D}$:\n$$c^2D^2\\left(1-\\frac{u'^2}{c^2}\\right)=c^2D^2-(u_x-V)^2-\\left(1-\\frac{V^2}{c^2}\\right)(u_y^2+u_z^2)$$\nKhai triển: $c^2D^2-(u_x-V)^2=c^2-2Vu_x+\\dfrac{V^2u_x^2}{c^2}-u_x^2+2Vu_x-V^2=(c^2-u_x^2)\\left(1-\\dfrac{V^2}{c^2}\\right)$.\nVế phải thành $\\left(1-\\dfrac{V^2}{c^2}\\right)(c^2-u_x^2-u_y^2-u_z^2)=c^2\\left(1-\\dfrac{V^2}{c^2}\\right)\\left(1-\\dfrac{u^2}{c^2}\\right)$. Chia cho $c^2D^2$ được điều phải chứng minh.\nHệ quả: $\\gamma_{u'}=\\gamma\\gamma_u\\left(1-\\dfrac{Vu_x}{c^2}\\right)$.",
+   "th": 10
+  },
+  "b-2-4": {
+   "q": "Trong thí nghiệm Lewis – Tolman: trong $K$ quả cầu 1 có vận tốc $(0,\\pm u)$; quả cầu 2 đứng yên theo phương $x'$ trong $K'$ với vận tốc $(0,\\mp u)$. Chứng minh rằng với định nghĩa $\\mathbf p=\\gamma_um\\mathbf u$, thành phần $p_y$ của hệ được bảo toàn trong $K$ với mọi giá trị của $u$.",
+   "s": "Quả cầu 1: $|p_{1y}|=\\gamma_umu$.\nQuả cầu 2 trong $K$ có vận tốc $(V,\\mp u/\\gamma)$. Áp dụng hệ thức bài 2.3 cho phép biến đổi ngược với $u'_x=0$: $\\gamma_{u_2}=\\gamma\\gamma_u$. Vậy\n$$|p_{2y}|=\\gamma\\gamma_um\\cdot\\frac u\\gamma=\\gamma_umu=|p_{1y}|$$\nHai thành phần ngược dấu nên trước va chạm $p_{1y}+p_{2y}=0$; sau va chạm cả hai đổi chiều, tổng vẫn bằng 0. Bảo toàn với mọi $u$.",
+   "th": 10
+  },
+  "b-2-5": {
+   "q": "Electron được gia tốc từ trạng thái nghỉ qua hiệu điện thế $U=1$ MV ($m_ec^2=0,511$ MeV). Tính năng lượng toàn phần, $\\gamma$, tốc độ và xung lượng của electron. So sánh với kết quả tính theo cơ học cổ điển.",
+   "s": "$K=1$ MeV; $E=1,511$ MeV; $\\gamma=\\dfrac{1,511}{0,511}=2,957$; $\\beta=\\sqrt{1-1/\\gamma^2}=0,941$.\n$pc=\\sqrt{1,511^2-0,511^2}=1,422$ MeV, tức $p=1,422$ MeV/$c=7,60\\cdot10^{-22}$ kg·m/s.\nCổ điển: $v=\\sqrt{2K/m_e}=c\\sqrt{2\\cdot1/0,511}=1,98c$: vô lí. Với electron, cơ học cổ điển chỉ dùng được khi $K\\ll0,5$ MeV.",
+   "th": 10
+  },
+  "b-2-6": {
+   "q": "Tia sáng trong $K'$ truyền theo phương hợp với trục $x'$ góc $\\theta'$. (a) Tìm góc $\\theta$ trong $K$ (hiện tượng tinh sai). (b) Một nguồn phát sáng đẳng hướng trong HQC riêng $K'$. Chứng minh rằng trong $K$ một nửa số photon tập trung trong hình nón có nửa góc ở đỉnh $\\theta_{1/2}$ với $\\sin\\theta_{1/2}=1/\\gamma$.",
+   "s": "(a) $\\cos\\theta=\\dfrac{u_x}c=\\dfrac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$, $\\sin\\theta=\\dfrac{\\sin\\theta'}{\\gamma(1+\\beta\\cos\\theta')}$.\n(b) Trong $K'$ một nửa số photon bay vào bán cầu $\\theta'<90°$. Biên $\\theta'=90°$ ứng với $\\cos\\theta_{1/2}=\\beta$, $\\sin\\theta_{1/2}=\\dfrac1\\gamma$.\nKhi $\\gamma\\gg1$, $\\theta_{1/2}\\approx1/\\gamma$: bức xạ dồn về phía trước (hiệu ứng \"đèn pha\").",
+   "th": 10
+  },
+  "b-2-7": {
+   "q": "Anh $A$ ở lại Trái Đất, em $B$ bay đến một ngôi sao cách 4 năm ánh sáng với tốc độ $0,8c$ rồi quay về ngay. Mỗi người gửi cho người kia một tín hiệu sáng vào mỗi dịp sinh nhật (theo đồng hồ của mình). (a) Khi gặp lại, mỗi người già thêm bao nhiêu tuổi? (b) Mỗi người nhận được bao nhiêu tín hiệu, vào những khoảng thời gian nào?",
+   "s": "(a) $A$: $2\\cdot4/0,8=10$ năm. $B$: $\\gamma=5/3$, thời gian riêng $10/\\gamma=6$ năm.\n(b) Hệ số Doppler khi ra xa $\\sqrt{0,2/1,8}=1/3$; khi lại gần: 3.\n$B$ nhận từ $A$: lượt đi 3 năm nhận với tần suất 1/3 mỗi năm, được 1 tín hiệu; lượt về 3 năm với tần suất 3, được 9 tín hiệu. Tổng 10: $A$ già thêm 10 tuổi.\n$A$ nhận từ $B$: $B$ quay đầu lúc $t=5$ năm (theo $A$) ở cách 4 năm ánh sáng, ánh sáng lúc đó tới $A$ ở $t=9$ năm. Trong 9 năm đầu $A$ nhận $9\\cdot\\frac13=3$ tín hiệu; năm cuối nhận 3 tín hiệu. Tổng 6: $B$ già thêm 6 tuổi.\nKết quả của hai người phù hợp nhau. Bất đối xứng ở chỗ $B$ thấy thay đổi ngay khi quay đầu (giữa chuyến), còn $A$ thấy thay đổi muộn, sau 9 năm.",
+   "th": 10
+  },
+  "b-2-8": {
+   "q": "Dùng bảo toàn xung lượng bốn chiều, chứng minh công thức Compton cho photon năng lượng $E$ tán xạ trên electron đứng yên, ra theo góc $\\theta$ với năng lượng $E'$: $\\dfrac1{E'}-\\dfrac1E=\\dfrac{1-\\cos\\theta}{m_ec^2}$.",
+   "s": "Gọi $k,k'$ là xung lượng bốn chiều của photon trước và sau, $P,P'$ của electron. $P'=k+P-k'$, bình phương:\n$$-m_e^2c^2=k^2+k'^2+P^2+2k\\cdot P-2k\\cdot k'-2P\\cdot k'$$\nVới $k^2=k'^2=0$, $P^2=-m_e^2c^2$, $k\\cdot P=-m_eE$, $P\\cdot k'=-m_eE'$, $k\\cdot k'=-\\dfrac{EE'}{c^2}(1-\\cos\\theta)$, ta được\n$$m_e(E-E')=\\frac{EE'}{c^2}(1-\\cos\\theta)$$\nChia hai vế cho $m_eEE'$ được điều phải chứng minh. Với $E=hc/\\lambda$: $\\lambda'-\\lambda=\\dfrac h{m_ec}(1-\\cos\\theta)$.",
+   "th": 10
+  },
+  "b-2-9": {
+   "q": "Tìm động năng ngưỡng của proton bắn vào proton đứng yên để xảy ra phản ứng $p+p\\to p+p+\\pi^0$ ($m_pc^2=938,3$ MeV, $m_\\pi c^2=135,0$ MeV).",
+   "s": "$s=2m_p^2c^4+2m_pc^2E=(2m_p+m_\\pi)^2c^4$, suy ra\n$$E=\\frac{(2m_p+m_\\pi)^2-2m_p^2}{2m_p}c^2,\\qquad K=E-m_pc^2=m_\\pi c^2\\left(2+\\frac{m_\\pi}{2m_p}\\right)\\approx280\\text{ MeV}$$\nNgưỡng lớn hơn nhiều năng lượng nghỉ của pion (135 MeV) vì phần lớn động năng phải dùng cho chuyển động của khối tâm.",
+   "th": 10
+  },
+  "b-2-10": {
+   "q": "Hạt khối lượng $m$ chịu lực không đổi $F$ dọc trục $x$ (trong HQC $K$), bắt đầu chuyển động từ trạng thái nghỉ ở gốc toạ độ. (a) Tìm $u(t)$, $x(t)$, chứng minh đường thế giới là hypebol. (b) Tìm thời gian riêng $\\tau(t)$. (c) Một nhà du hành chịu gia tốc riêng $g=9,8$ m/s² trong 10 năm theo đồng hồ của mình. Người đó đi được bao xa đối với Trái Đất?",
+   "s": "(a) $\\gamma_umu=Ft\\Rightarrow u=\\dfrac{Ft/m}{\\sqrt{1+(Ft/mc)^2}}$. Tích phân:\n$$x=\\frac{mc^2}F\\left[\\sqrt{1+\\left(\\frac{Ft}{mc}\\right)^2}-1\\right]\\Rightarrow\\left(x+\\frac{mc^2}F\\right)^2-(ct)^2=\\left(\\frac{mc^2}F\\right)^2$$\nĐó là hypebol.\n(b) $d\\tau=\\dfrac{dt}{\\gamma_u}=\\dfrac{dt}{\\sqrt{1+(Ft/mc)^2}}\\Rightarrow\\tau=\\dfrac{mc}F\\operatorname{arsinh}\\dfrac{Ft}{mc}$, tức $t=\\dfrac{mc}F\\sinh\\dfrac{F\\tau}{mc}$ và $x=\\dfrac{mc^2}F\\left(\\cosh\\dfrac{F\\tau}{mc}-1\\right)$.\n(c) Lực dọc không đổi trong $K$ tương ứng gia tốc riêng không đổi $g=F/m$ vì $F_\\parallel$ không đổi khi đổi HQC. Với $\\tau=10$ năm: $g\\tau/c\\approx10,3$, $c^2/g\\approx0,97$ năm ánh sáng, $x\\approx0,97(\\cosh10,3-1)\\approx1,5\\cdot10^4$ năm ánh sáng.",
+   "th": 10
+  },
+  "b-2-11": {
+   "q": "Tàu hoả dài riêng 300 m chạy với tốc độ $0,6c$. Hai tia sét đánh vào đầu và đuôi tàu, đồng thời trong HQC của tàu. Trong HQC mặt đất, hai tia sét cách nhau bao lâu, tia nào đánh trước?",
+   "s": "Đuôi ở $x'=0$, đầu ở $x'=L_0$, $\\Delta t'=0$. Từ $t=\\gamma(t'+Vx'/c^2)$:\n$$t_{đầu}-t_{đuôi}=\\frac{\\gamma VL_0}{c^2}=\\frac{1,25\\cdot0,6\\cdot300}{3\\cdot10^8}=0,75\\ \\mu s$$\nTia sét ở đuôi đánh trước.",
+   "th": 10
+  },
+  "b-2-12": {
+   "q": "Tàu vũ trụ chuyển động thẳng ra xa Trái Đất với tốc độ $0,6c$, phát tín hiệu vô tuyến tần số 100 MHz. (a) Trái Đất thu được tần số nào? (b) Khi tàu quay về với cùng tốc độ? (c) Trái Đất phát tín hiệu 100 MHz tới tàu và tàu phản xạ lại khi đang ra xa; tần số tín hiệu phản xạ về Trái Đất là bao nhiêu?",
+   "s": "(a) $f=f_0\\sqrt{\\dfrac{1-\\beta}{1+\\beta}}=100\\sqrt{\\dfrac{0,4}{1,6}}=50$ MHz.\n(b) $100\\cdot2=200$ MHz.\n(c) Tàu nhận 50 MHz và phát lại 50 MHz (trong HQC của tàu); Trái Đất nhận $50\\cdot\\frac12=25$ MHz.",
+   "th": 10
+  },
+  "b-2-13": {
+   "q": "Tên lửa photon có khối lượng ban đầu $M_i$, đứng yên, phụt photon ra phía sau cho đến khi đạt tốc độ $v$ với khối lượng còn lại $M_f$. Chứng minh $\\dfrac{M_i}{M_f}=\\sqrt{\\dfrac{1+\\beta}{1-\\beta}}$. Áp dụng cho $\\beta=0,8$.",
+   "s": "Bảo toàn: $M_ic^2=\\gamma M_fc^2+E_\\gamma$; $0=\\gamma M_fv-\\dfrac{E_\\gamma}c$.\nThế $E_\\gamma=\\gamma M_f\\beta c^2$: $M_i=\\gamma M_f(1+\\beta)$, nên\n$$\\frac{M_i}{M_f}=\\gamma(1+\\beta)=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$$\nVới $\\beta=0,8$: tỉ số bằng 3, hai phần ba khối lượng ban đầu biến thành bức xạ. Kết quả không phụ thuộc phụt nhanh hay chậm, chỉ cần photon bay đúng về phía sau.",
+   "th": 10
+  },
+  "b-2-14": {
+   "q": "Nguyên tử khối lượng $M$ (ở trạng thái cơ bản), đứng yên ở trạng thái kích thích có năng lượng kích thích $\\Delta E$, phát photon và trở về trạng thái cơ bản. Tính năng lượng photon. Vì sao photon phát ra không bị nguyên tử giống hệt hấp thụ cộng hưởng?",
+   "s": "Bảo toàn xung lượng bốn chiều: $P'=P^*-k$, bình phương: $M^2c^2=M^{*2}c^2-2M^*E_\\gamma$, nên\n$$E_\\gamma=\\frac{M^{*2}-M^2}{2M^*}c^2=\\Delta E\\left(1-\\frac{\\Delta E}{2M^*c^2}\\right)$$\nPhoton có năng lượng nhỏ hơn $\\Delta E$ một lượng bằng động năng giật lùi của nguyên tử. Để bị hấp thụ, photon lại phải cung cấp thêm động năng giật lùi cho nguyên tử hấp thụ, tức cần năng lượng lớn hơn $\\Delta E$. Với tia gamma hạt nhân ($\\Delta E\\sim10$ keV, $Mc^2\\sim50$ GeV) độ lệch $\\Delta E^2/Mc^2\\sim10^{-3}$ eV lớn hơn nhiều độ rộng vạch, nên không có hấp thụ cộng hưởng. Mössbauer (1958) khắc phục bằng cách cho cả tinh thể nhận xung lượng giật lùi.",
+   "th": 10
+  },
+  "b-2-15": {
+   "q": "Hạt khối lượng $m$, năng lượng $E=\\gamma mc^2$, va chạm đàn hồi với hạt giống hệt đứng yên; sau va chạm hai hạt bay ra đối xứng qua phương ban đầu. Tìm góc $\\varphi$ giữa hai phương bay ra. So sánh với cơ học cổ điển.",
+   "s": "Mỗi hạt có năng lượng $\\frac12(E+mc^2)$, xung lượng $p'$ hợp với phương đầu góc $\\alpha=\\varphi/2$. $p^2c^2=E^2-m^2c^4$; $p'^2c^2=\\frac14(E+mc^2)^2-m^2c^4$.\n$$\\cos^2\\alpha=\\frac{p^2}{4p'^2}=\\frac{E^2-m^2c^4}{(E+mc^2)^2-4m^2c^4}=\\frac{(E-mc^2)(E+mc^2)}{(E-mc^2)(E+3mc^2)}=\\frac{\\gamma+1}{\\gamma+3}$$\n$$\\cos\\varphi=2\\cos^2\\alpha-1=\\frac{\\gamma-1}{\\gamma+3}>0\\Rightarrow\\varphi<90°$$\nKhi $\\gamma\\to1$: $\\varphi\\to90°$ (kết quả cổ điển). Với $\\gamma=3$: $\\cos\\varphi=1/3$, $\\varphi\\approx70,5°$.",
+   "th": 10
+  },
+  "b-2-16": {
+   "q": "(a) Chứng minh rằng năng lượng của hạt 2 đo trong HQC nghỉ của hạt 1 là $E_{2/1}=-p_{1\\mu}p_2^\\mu/m_1$. (b) Hai hạt chuyển động ngược chiều nhau, mỗi hạt có tốc độ $0,6c$ trong phòng thí nghiệm. Tìm tốc độ của hạt này đối với hạt kia bằng cách dùng bất biến trên.",
+   "s": "(a) $p_1\\cdot p_2$ là bất biến. Trong HQC nghỉ của hạt 1, $p_1^\\mu=(m_1c,\\mathbf0)$: $p_1\\cdot p_2=-m_1c\\cdot\\dfrac{E_{2/1}}c=-m_1E_{2/1}$.\n(b) Phòng thí nghiệm: $p_1=m\\gamma(c,v)$, $p_2=m\\gamma(c,-v)$, $-p_1\\cdot p_2=m^2\\gamma^2(c^2+v^2)$. Hệ số Lorentz tương đối\n$$\\gamma_{td}=\\gamma^2(1+\\beta^2)=1,25^2\\cdot1,36=2,125\\Rightarrow\\beta_{td}=\\sqrt{1-\\frac1{2,125^2}}=0,882$$\nKiểm tra bằng cộng vận tốc: $\\dfrac{1,2}{1,36}=0,882$.",
+   "th": 10
+  },
+  "b-2-17": {
+   "q": "Phi hành gia trên tàu $A$ thấy tàu $B$ lao tới với tốc độ $0,8c$. Tàu $B$ bắn về phía $A$ một tên lửa với tốc độ $0,5c$ đối với $B$. (a) Phi hành gia trên $A$ thấy tên lửa có tốc độ bao nhiêu? (b) Theo cơ học Newton thì sao?",
+   "s": "(a) Chọn chiều dương từ $B$ về $A$: $u=\\dfrac{0,8+0,5}{1+0,8\\cdot0,5}c=\\dfrac{1,3}{1,4}c\\approx0,929c$.\n(b) $1,3c$, lớn hơn tốc độ ánh sáng.",
+   "th": 10
+  },
+  "b-2-18": {
+   "q": "Pion $\\pi^+$ có năng lượng $E_\\pi=1$ GeV phân rã trong khi bay: $\\pi^+\\to\\mu^++\\nu_\\mu$ ($m_\\pi c^2=139,6$ MeV, $m_\\mu c^2=105,7$ MeV). Tìm khoảng giá trị năng lượng của muon trong phòng thí nghiệm.",
+   "s": "HQC nghỉ của pion: $E^*=\\dfrac{m_\\pi^2+m_\\mu^2}{2m_\\pi}c^2=109,8$ MeV, $p^*c=\\sqrt{E^{*2}-m_\\mu^2c^4}=29,8$ MeV.\nPion: $\\gamma=\\dfrac{1000}{139,6}=7,16$, $\\gamma\\beta=\\sqrt{\\gamma^2-1}=7,09$.\n$E_\\mu=\\gamma E^*+\\gamma\\beta p^*c\\cos\\theta^*$, muon bay đẳng hướng trong HQC nghỉ nên $\\cos\\theta^*$ từ $-1$ đến 1:\n$$E_{min}=\\gamma E^*-\\gamma\\beta p^*c\\approx575\\text{ MeV},\\qquad E_{max}=\\gamma E^*+\\gamma\\beta p^*c\\approx998\\text{ MeV}$$",
+   "th": 10
+  },
+  "b-2-19": {
+   "q": "Tín hiệu nhanh hơn ánh sáng và quan hệ nhân quả. Giả sử có tín hiệu truyền với tốc độ $u>c$. $A$ đứng yên ở gốc toạ độ của $K$ phát tín hiệu lúc $t=0$ tới $B$ đứng yên tại $x=L$. (a) Chứng minh rằng trong HQC $K'$ chuyển động với vận tốc $V$ thoả mãn $c^2/u<V<c$, tín hiệu được nhận trước khi được phát. (b) Giải thích vì sao điều đó dẫn tới mâu thuẫn nhân quả.",
+   "s": "(a) Trong $K'$:\n$$\\Delta t'=\\gamma\\left(\\frac Lu-\\frac{VL}{c^2}\\right)=\\gamma L\\left(\\frac1u-\\frac V{c^2}\\right)<0\\quad\\text{khi }V>\\frac{c^2}u$$\nVì $u>c$ nên $c^2/u<c$: luôn có HQC như vậy.\n(b) Giả sử một người $C$ chuyển động cùng $K'$ đi ngang qua $B$ đúng lúc $B$ nhận tín hiệu và nhận lại tin từ $B$. $C$ dùng cùng loại tín hiệu (tốc độ $u$ trong HQC của $C$) gửi ngược về vị trí $A$. Tính tương tự cho thấy có thể chọn tham số để tín hiệu trả lời tới $A$ trước $t=0$. Khi đó $A$ nhận được trả lời trước khi gửi câu hỏi và có thể quyết định không gửi nữa: mâu thuẫn logic. Vậy tín hiệu, năng lượng, thông tin không thể truyền nhanh hơn $c$. Vận tốc pha hay vận tốc biểu kiến lớn hơn $c$ không mang tín hiệu nên không trái điều này.",
+   "th": 10
+  },
+  "b-2-20": {
+   "q": "Đoàn tàu có chiều dài riêng $L_0=200$ m chạy với tốc độ $0,6c$ qua đường hầm có chiều dài riêng 160 m. Trong HQC mặt đất, lúc $t=0$ đuôi tàu ở cửa vào $x=0$. Lập bảng toạ độ $(x,ct)$ và $(x',ct')$ trong HQC tàu của bốn biến cố: $E_1$ đầu tàu tới cửa ra; $E_2$ đuôi tàu ở cửa vào; $E_3$ đầu tàu ở cửa vào; $E_4$ đuôi tàu tới cửa ra. Trong HQC nào tàu nằm trọn trong hầm?",
+   "s": "$\\gamma=1,25$: trong HQC đất tàu dài đúng 160 m, bằng hầm. Dùng $x'=\\gamma(x-\\beta ct)$, $ct'=\\gamma(ct-\\beta x)$ (đơn vị m):\n$E_2$: $x=0$, $ct=0$; $x'=0$, $ct'=0$.\n$E_1$: $x=160$, $ct=0$; $x'=200$, $ct'=-120$.\n$E_3$: $x=0$, $ct=-266,7$; $x'=200$, $ct'=-333,3$.\n$E_4$: $x=160$, $ct=266,7$; $x'=0$, $ct'=213,3$.\nHQC mặt đất: $E_1$, $E_2$ đồng thời, tại $t=0$ tàu vừa khít trong hầm. HQC tàu: hầm chỉ dài $160/1,25=128$ m, $E_1$ xảy ra trước $E_2$ ($ct'=-120$ m so với 0): đầu tàu đã ra khỏi hầm trước khi đuôi vào hầm, tàu không bao giờ nằm trọn trong hầm.\nHai biến cố $E_1$, $E_2$ cách nhau khoảng kiểu không gian ($I=160^2>0$) nên thứ tự của chúng phụ thuộc HQC, không có mâu thuẫn.",
+   "th": 10
+  },
+  "b-2-21": {
+   "q": "Positron có động năng 1 MeV huỷ cặp với electron đứng yên, tạo ra hai photon bay dọc theo phương chuyển động của positron (một photon bay về phía trước, một về phía sau). Tìm năng lượng của hai photon ($m_ec^2=0,511$ MeV).",
+   "s": "$E=1,511$ MeV, $pc=\\sqrt{1,511^2-0,511^2}=1,422$ MeV.\nNăng lượng: $E_1+E_2=1,511+0,511=2,022$ MeV. Xung lượng: $E_1-E_2=pc=1,422$ MeV.\n$$E_1=\\frac{2,022+1,422}2=1,722\\text{ MeV},\\qquad E_2=\\frac{2,022-1,422}2=0,300\\text{ MeV}$$\nKiểm tra bằng bất biến: $\\sqrt s=\\sqrt{2m^2c^4+2mc^2E}=1,437$ MeV và $4E_1E_2=2,066=s$.",
+   "th": 10
+  },
+  "b-2-22": {
+   "q": "Ước lượng hiệu ứng thuyết tương đối hẹp trong thí nghiệm Hafele – Keating. Máy bay bay dọc xích đạo với tốc độ 250 m/s đối với mặt đất trong 40 giờ. Mặt đất ở xích đạo chuyển động với tốc độ 465 m/s trong HQC quán tính gắn với tâm Trái Đất. So sánh đồng hồ trên máy bay với đồng hồ mặt đất (chỉ tính hiệu ứng chuyển động) khi máy bay bay (a) về phía đông, (b) về phía tây.",
+   "s": "Trong HQC quán tính gắn với tâm Trái Đất, đồng hồ tốc độ $u$ chậm đi phần $u^2/(2c^2)$. Độ lệch sau thời gian $t=1,44\\cdot10^5$ s: $\\Delta\\tau=-\\dfrac{u_{mb}^2-u_{đất}^2}{2c^2}t$.\n(a) Phía đông: $u_{mb}=465+250=715$ m/s, $\\Delta\\tau\\approx-\\dfrac{715^2-465^2}{2\\cdot9\\cdot10^{16}}\\cdot1,44\\cdot10^5\\approx-236$ ns (đồng hồ máy bay chậm hơn).\n(b) Phía tây: $u_{mb}=215$ m/s, $\\Delta\\tau\\approx+136$ ns (nhanh hơn).\nBất đối xứng đông – tây chỉ hiểu được khi tính trong HQC quán tính, không phải HQC gắn với mặt đất quay. Thực nghiệm còn cộng thêm hiệu ứng hấp dẫn do độ cao, cỡ $+150$ ns.",
+   "th": 10
+  },
+  "b-2-23": {
+   "q": "Đồng hồ gắn ở mép một đĩa quay đều với vận tốc góc $\\omega$, bán kính $R$. (a) Sau một vòng quay (theo đồng hồ ở tâm), đồng hồ ở mép chậm hơn bao nhiêu? (b) Đồng hồ ở mép có cảm thấy gia tốc. Kết quả (a) có mâu thuẫn với việc chỉ dùng thuyết tương đối hẹp không?",
+   "s": "(a) Đồng hồ ở tâm đứng yên trong HQC quán tính, đồng hồ mép có tốc độ $\\omega R$. Sau $T=2\\pi/\\omega$:\n$$\\Delta\\tau=T\\left(1-\\sqrt{1-\\frac{\\omega^2R^2}{c^2}}\\right)\\approx\\frac{\\pi\\omega R^2}{c^2}$$\n(b) Không mâu thuẫn. Thời gian riêng được tính dọc theo đường thế giới trong một HQC quán tính; đồng hồ không cần có gia tốc bằng 0, chỉ cần nhịp của nó phụ thuộc vận tốc tức thời (\"giả thiết đồng hồ\"). Thí nghiệm với muon trong vòng tích trữ (gia tốc hướng tâm cỡ $10^{18}g$) xác nhận giả thiết này.",
+   "th": 10
+  },
+  "b-2-24": {
+   "q": "Tìm động năng ngưỡng của proton bắn vào proton đứng yên để xảy ra phản ứng $p+p\\to d+\\pi^+$ ($m_pc^2=938,3$ MeV, $m_dc^2=1875,6$ MeV, $m_\\pi c^2=139,6$ MeV). So sánh với năng lượng nghỉ của pion.",
+   "s": "$2m_p^2+2m_pE/c^2=(m_d+m_\\pi)^2$:\n$$E_{ng}=\\frac{(m_d+m_\\pi)^2-2m_p^2}{2m_p}c^2=\\frac{2015,2^2-2\\cdot938,3^2}{2\\cdot938,3}\\approx1225,7\\text{ MeV}$$\n$K\\approx287$ MeV, gấp khoảng hai lần năng lượng nghỉ của pion. Gần bằng ngưỡng của $p+p\\to p+p+\\pi^0$ (280 MeV): $\\pi^+$ nặng hơn $\\pi^0$ khoảng 4,6 MeV nhưng năng lượng liên kết 2,2 MeV của đơteri bù lại một phần.",
+   "th": 10
+  },
+  "b-2-25": {
+   "q": "Quả cầu thứ nhất va chạm đàn hồi không xuyên tâm với quả cầu giống hệt đứng yên. Chứng minh rằng (theo cơ học Newton) sau va chạm hai quả cầu chuyển động theo hai phương vuông góc. Trong thuyết tương đối, góc đó nhỏ hơn hay lớn hơn 90°?",
+   "s": "Newton: $\\mathbf p=\\mathbf p_1+\\mathbf p_2$ và $p^2=p_1^2+p_2^2$ (bảo toàn động năng). Bình phương phương trình đầu: $2\\mathbf p_1\\cdot\\mathbf p_2=0$. Va chạm không xuyên tâm nên cả hai khác 0, suy ra hai phương vuông góc.\nTương đối: $p^2c^2=K^2+2Kmc^2$ cho mỗi hạt và $K=K_1+K_2$:\n$$2p_1p_2c^2\\cos\\varphi=p^2c^2-p_1^2c^2-p_2^2c^2=K^2-K_1^2-K_2^2=2K_1K_2>0$$\nVậy $\\cos\\varphi>0$: góc nhỏ hơn 90°.",
+   "th": 10
+  },
+  "b-2-26": {
+   "q": "Muon có thời gian sống riêng 2,2 µs, chuyển động với tốc độ $0,995c$. Tính quãng đường trung bình muon đi được trước khi phân rã.",
+   "s": "$\\gamma=\\dfrac1{\\sqrt{1-0,995^2}}\\approx10,0$. $\\ell=\\gamma v\\tau_0=10,0\\cdot0,995\\cdot3\\cdot10^8\\cdot2,2\\cdot10^{-6}\\approx6,6$ km. Nếu không có giãn thời gian chỉ được khoảng 660 m.",
+   "th": 10
+  },
+  "b-2-27": {
+   "q": "Tên lửa bay với tốc độ $0,8c$ đối với Trái Đất, phóng một tàu thăm dò với tốc độ $0,6c$ đối với tên lửa. Tìm tốc độ của tàu thăm dò đối với Trái Đất khi nó được phóng (a) về phía trước, (b) về phía sau.",
+   "s": "(a) $u=\\dfrac{0,8+0,6}{1+0,48}c=\\dfrac{1,4}{1,48}c\\approx0,946c$.\n(b) $u=\\dfrac{0,8-0,6}{1-0,48}c=\\dfrac{0,2}{0,52}c\\approx0,385c$, vẫn cùng chiều với tên lửa.",
+   "th": 10
+  },
+  "b-2-28": {
+   "q": "Thanh dài 1 m nằm trong mặt phẳng $x'y'$, hợp với trục $x'$ góc 30° trong HQC riêng $K'$. $K'$ chuyển động với tốc độ $0,8c$ dọc trục $x$. Tìm chiều dài của thanh và góc hợp với trục $x$ trong $K$.",
+   "s": "$L_x=\\dfrac{\\cos30°}\\gamma=0,866\\cdot0,6=0,520$ m; $L_y=\\sin30°=0,5$ m.\n$L=\\sqrt{0,520^2+0,5^2}\\approx0,721$ m; $\\tan\\theta=\\dfrac{0,5}{0,520}\\Rightarrow\\theta\\approx43,9°$.",
+   "th": 10
+  },
+  "b-2-29": {
+   "q": "Vạch $H_\\alpha$ (656,3 nm) trong phổ của một thiên hà được quan sát ở bước sóng 700,0 nm. Tìm tốc độ ra xa của thiên hà.",
+   "s": "Đặt $r=\\left(\\dfrac{700,0}{656,3}\\right)^2=1,1376$. $\\beta=\\dfrac{r-1}{r+1}=\\dfrac{0,1376}{2,1376}\\approx0,0644$, $v\\approx1,93\\cdot10^4$ km/s.",
+   "th": 10
+  },
+  "b-2-30": {
+   "q": "Tính năng lượng cần thiết để gia tốc vật 1 kg từ trạng thái nghỉ đến tốc độ $0,9c$.",
+   "s": "$\\gamma=\\dfrac1{\\sqrt{1-0,81}}=2,294$; $K=1,294\\cdot1\\cdot9\\cdot10^{16}\\approx1,16\\cdot10^{17}$ J.",
+   "th": 10
+  },
+  "b-2-31": {
+   "q": "Proton ($m_pc^2=938,3$ MeV) có xung lượng 1 GeV/$c$. Tính năng lượng toàn phần, động năng và tốc độ.",
+   "s": "$E=\\sqrt{1^2+0,9383^2}=1,371$ GeV; $K=1,371-0,938=0,433$ GeV; $v=\\dfrac{pc}Ec=\\dfrac1{1,371}c=0,729c$.",
+   "th": 10
+  },
+  "b-2-32": {
+   "q": "Kaon $K^0$ (497,6 MeV/$c^2$) đứng yên phân rã thành $\\pi^+$ và $\\pi^-$ (139,6 MeV/$c^2$). Tính năng lượng, xung lượng và tốc độ của mỗi pion.",
+   "s": "$E=\\dfrac{497,6}2=248,8$ MeV; $p=\\sqrt{248,8^2-139,6^2}=205,9$ MeV/$c$; $v=\\dfrac{205,9}{248,8}c=0,828c$. Hai pion bay ngược chiều nhau.",
+   "th": 10
+  },
+  "b-2-33": {
+   "q": "Hai hạt cùng khối lượng $m$, chuyển động ngược chiều với tốc độ $0,6c$, va chạm và dính vào nhau. Tìm khối lượng và vận tốc của hạt tạo thành.",
+   "s": "Xung lượng tổng bằng 0 nên hạt tạo thành đứng yên. $Mc^2=2\\gamma mc^2\\Rightarrow M=2\\cdot1,25m=2,5m$. Lớn hơn $2m$: động năng đã chuyển thành năng lượng nghỉ.",
+   "th": 10
+  },
+  "b-2-34": {
+   "q": "Chứng minh rằng một photon tự do không thể biến thành cặp electron – positron. Tìm năng lượng ngưỡng của photon để tạo cặp khi va chạm với hạt nhân khối lượng $M$ đứng yên.",
+   "s": "Giả sử được. Cặp $e^+e^-$ có khối lượng hệ $\\ge2m_e>0$ nên có HQC khối tâm, trong đó tổng xung lượng bằng 0. Nhưng photon có $p=E/c\\ne0$ trong mọi HQC. Mâu thuẫn. (Theo bất biến: $k^2=0$ còn $(p_++p_-)^2\\le-4m_e^2c^2$.)\nVới hạt nhân: trước va chạm $s=(E+Mc^2)^2-E^2=M^2c^4+2EMc^2$; ở ngưỡng $s=(M+2m_e)^2c^4$. Suy ra $2EM=4m_eMc^2+4m_e^2c^2$, tức\n$$E=2m_ec^2\\left(1+\\frac{m_e}M\\right)$$\nHạt nhân nặng ($M\\gg m_e$): $E\\approx2m_ec^2=1,02$ MeV.",
+   "th": 10
+  },
+  "b-2-35": {
+   "q": "Hạt khối lượng $M$ đứng yên phân rã thành hai hạt khối lượng $m_1$, $m_2$. Tìm năng lượng của hạt thứ nhất.",
+   "s": "$P_2=P-P_1$, bình phương: $-m_2^2c^2=-M^2c^2-m_1^2c^2-2P\\cdot P_1$, với $P\\cdot P_1=-Mc\\cdot\\dfrac{E_1}c=-ME_1$:\n$$E_1=\\frac{M^2+m_1^2-m_2^2}{2M}c^2$$\nĐổi chỉ số được $E_2$; kiểm tra $E_1+E_2=Mc^2$. Nên thuộc công thức này, nhiều bài phân rã chỉ là thay số.",
+   "th": 10
+  },
+  "b-2-36": {
+   "q": "Chứng minh rằng $\\partial_\\mu=\\partial/\\partial x^\\mu$ biến đổi như vectơ hiệp biến; từ đó chứng minh $\\Box=\\partial_\\mu\\partial^\\mu$ là toán tử bất biến.",
+   "s": "$\\bar x^\\mu=\\Lambda^\\mu{}_\\nu x^\\nu$ nên $x^\\nu=(\\Lambda^{-1})^\\nu{}_\\mu\\bar x^\\mu$. Quy tắc hàm hợp:\n$$\\bar\\partial_\\mu=\\frac{\\partial x^\\nu}{\\partial\\bar x^\\mu}\\frac\\partial{\\partial x^\\nu}=(\\Lambda^{-1})^\\nu{}_\\mu\\,\\partial_\\nu$$\nĐó là luật biến đổi của vectơ hiệp biến: với $a_\\mu=g_{\\mu\\nu}a^\\nu$, từ $\\Lambda^Tg\\Lambda=g$ ta có $\\bar a_\\mu=(\\Lambda^{-1})^\\nu{}_\\mu a_\\nu$.\nNâng chỉ số: $\\partial^\\mu=g^{\\mu\\nu}\\partial_\\nu$ biến đổi như vectơ phản biến $\\bar\\partial^\\mu=\\Lambda^\\mu{}_\\lambda\\partial^\\lambda$. Do đó $\\bar\\partial_\\mu\\bar\\partial^\\mu=(\\Lambda^{-1})^\\nu{}_\\mu\\Lambda^\\mu{}_\\lambda\\partial_\\nu\\partial^\\lambda=\\delta^\\nu_\\lambda\\partial_\\nu\\partial^\\lambda=\\partial_\\nu\\partial^\\nu$.\nVậy $\\Box=\\nabla^2-\\dfrac1{c^2}\\dfrac{\\partial^2}{\\partial t^2}$ bất biến: phương trình sóng $\\Box\\psi=0$ có cùng dạng trong mọi HQC quán tính.",
+   "th": 10
+  },
+  "b-2-37": {
+   "q": "Chứng minh rằng tổng của hai vectơ kiểu thời gian hướng về tương lai là vectơ kiểu thời gian hướng về tương lai. Suy ra khối lượng của một hệ hạt không nhỏ hơn tổng khối lượng các hạt.",
+   "s": "Chọn HQC có $a^\\mu=(a^0,\\mathbf0)$, $a^0>0$; $b^\\mu=(b^0,\\mathbf b)$, $b^0>|\\mathbf b|$. Tổng $(a^0+b^0,\\mathbf b)$ có thành phần thời gian dương và $a^0+b^0>b^0>|\\mathbf b|$, nên là kiểu thời gian hướng tương lai. Tính chất này không phụ thuộc HQC.\nVới xung lượng bốn chiều, đặt $a^0=m_1c$, $b^0=E_2/c\\ge m_2c$. Khối lượng $M$ của hệ:\n$$M^2c^2=(a^0+b^0)^2-\\mathbf b^2=m_1^2c^2+m_2^2c^2+2m_1E_2\\ge(m_1+m_2)^2c^2$$\nVậy $M\\ge m_1+m_2$, dấu bằng khi hai hạt đứng yên đối với nhau. Hệ nhiều hạt: thêm dần từng hạt (quy nạp).",
+   "th": 10
+  },
+  "b-2-38": {
+   "q": "Dùng độ nhanh, tính kết quả cộng liên tiếp ba vận tốc $0,5c$ cùng chiều.",
+   "s": "$\\beta=\\tanh\\phi$, độ nhanh cộng được. $e^{2\\phi_1}=\\dfrac{1+0,5}{1-0,5}=3$ nên $e^{2\\phi}=3^3=27$:\n$$\\beta=\\frac{27-1}{27+1}=\\frac{13}{14}\\approx0,929$$\nKiểm tra: $0,5\\oplus0,5=0,8$; $0,8\\oplus0,5=1,3/1,4=0,929$.",
+   "th": 10
+  },
+  "b-2-39": {
+   "q": "Tàu vũ trụ bay đến ngôi sao cách 10 năm ánh sáng với tốc độ $0,99c$. Tính thời gian chuyến bay theo đồng hồ Trái Đất và theo đồng hồ trên tàu.",
+   "s": "$t=\\dfrac{10}{0,99}\\approx10,1$ năm. $\\gamma=\\dfrac1{\\sqrt{1-0,9801}}=7,09$; $\\tau=\\dfrac{10,1}{7,09}\\approx1,42$ năm.",
+   "th": 10
+  },
+  "b-2-40": {
+   "q": "Thang dài riêng 11 m, kho dài riêng 10 m. Tìm tốc độ tối thiểu để thang lọt vào kho trong HQC của kho.",
+   "s": "$\\dfrac{11}\\gamma\\le10\\Rightarrow\\gamma\\ge1,1\\Rightarrow\\beta\\ge\\sqrt{1-\\dfrac1{1,21}}\\approx0,417$. Vậy $v\\ge0,417c$.",
+   "th": 10
+  },
+  "b-2-41": {
+   "q": "(a) Tính $\\Delta f/f$ trong thí nghiệm Pound – Rebka ($h=22,5$ m). (b) Một đồng hồ đặt trên đỉnh Everest (8848 m) chạy nhanh hơn đồng hồ ở mực nước biển bao nhiêu trong một ngày?",
+   "s": "(a) $\\dfrac{\\Delta f}f=\\dfrac{gh}{c^2}=\\dfrac{9,8\\cdot22,5}{9\\cdot10^{16}}\\approx2,45\\cdot10^{-15}$.\n(b) $\\Delta t=\\dfrac{gh}{c^2}t=\\dfrac{9,8\\cdot8848}{9\\cdot10^{16}}\\cdot86400\\approx8,3\\cdot10^{-8}$ s, khoảng 83 ns.",
+   "th": 10
+  },
+  "b-2-42": {
+   "q": "Tính bán kính Schwarzschild của Trái Đất ($5,97\\cdot10^{24}$ kg) và Mặt Trời ($1,99\\cdot10^{30}$ kg).",
+   "s": "Trái Đất: $r_s=\\dfrac{2\\cdot6,67\\cdot10^{-11}\\cdot5,97\\cdot10^{24}}{9\\cdot10^{16}}\\approx8,9$ mm. Mặt Trời: $r_s=\\dfrac{2\\cdot6,67\\cdot10^{-11}\\cdot1,99\\cdot10^{30}}{9\\cdot10^{16}}\\approx2,95$ km.",
+   "th": 10
+  },
+  "b-2-43": {
+   "q": "Trong $K$, biến cố xảy ra tại $x=1$ km, $t=5$ µs. Tìm toạ độ của biến cố trong $K'$ chuyển động với $V=0,8c$ ($c=3\\cdot10^8$ m/s).",
+   "s": "$\\gamma=5/3$; $Vt=0,8\\cdot1500=1200$ m; $Vx/c^2=0,8\\cdot\\dfrac{1000}{3\\cdot10^8}=2,667$ µs.\n$x'=\\frac53(1000-1200)\\approx-333$ m; $t'=\\frac53(5-2,667)\\approx3,89$ µs.\nKiểm tra: $-(ct)^2+x^2=-1500^2+1000^2=-1,25\\cdot10^6$ m²; $-(1166,7)^2+333,3^2=-1,25\\cdot10^6$ m².",
+   "th": 10
+  },
+  "b-2-44": {
+   "q": "Quasar có dịch chuyển đỏ $z=3$. Nếu dịch chuyển đỏ chỉ do hiệu ứng Doppler thì tốc độ ra xa là bao nhiêu?",
+   "s": "$(1+z)^2=16=\\dfrac{1+\\beta}{1-\\beta}\\Rightarrow\\beta=\\dfrac{15}{17}\\approx0,882$.",
+   "th": 10
+  },
+  "b-2-45": {
+   "q": "Tên lửa photon phải biến bao nhiêu phần khối lượng thành bức xạ để đạt tốc độ (a) $0,6c$; (b) $0,99c$?",
+   "s": "(a) $\\sqrt{1,6/0,4}=2$: biến một nửa khối lượng. (b) $\\sqrt{1,99/0,01}=14,1$: biến $1-\\dfrac1{14,1}\\approx93\\%$ khối lượng.",
+   "th": 10
+  },
+  "b-2-46": {
+   "q": "Trong va chạm đàn hồi đối xứng của hai hạt giống nhau (một hạt ban đầu đứng yên), tìm góc giữa hai phương bay ra khi $\\gamma=2$.",
+   "s": "$\\cos\\varphi=\\dfrac{2-1}{2+3}=\\dfrac15\\Rightarrow\\varphi\\approx78,5°$.",
+   "th": 10
+  },
+  "b-2-47": {
+   "q": "Hai hạt chuyển động ngược chiều, mỗi hạt có tốc độ $0,9c$ trong phòng thí nghiệm. Tìm tốc độ tương đối của chúng.",
+   "s": "$u=\\dfrac{0,9+0,9}{1+0,81}c=\\dfrac{1,8}{1,81}c\\approx0,994c$.",
+   "th": 10
+  },
+  "b-2-48": {
+   "q": "(a) Muốn tạo hạt $Z^0$ (91,19 GeV/$c^2$) bằng positron bắn vào electron đứng yên thì positron cần năng lượng tối thiểu bao nhiêu? (b) Với máy va chạm $e^+e^-$ đối đầu thì mỗi chùm cần năng lượng bao nhiêu?",
+   "s": "(a) $s=2m_e^2c^4+2m_ec^2E\\approx2m_ec^2E=(M_Zc^2)^2$:\n$$E\\approx\\frac{(M_Zc^2)^2}{2m_ec^2}=\\frac{91,19^2}{2\\cdot0,511\\cdot10^{-3}}\\approx8,1\\cdot10^6\\text{ GeV}$$\n(b) $2E=M_Zc^2\\Rightarrow E=45,6$ GeV. Chênh nhau hơn năm bậc: lí do dùng máy va chạm chùm đối đầu.",
+   "th": 10
+  },
+  "b-2-49": {
+   "q": "Trong phòng thí nghiệm có hai biến cố: $A$ tại $(x,ct)=(0, 0)$ và $B$ tại $(x,ct)=(5\\text{ m},3\\text{ m})$. Tìm khoảng bất biến. Có HQC nào trong đó $B$ xảy ra trước $A$ không? Nếu có, cho một ví dụ về vận tốc của HQC đó.",
+   "s": "$I=25-9=16$ m² $>0$: kiểu không gian, thứ tự thời gian phụ thuộc HQC.\n$c\\Delta t'=\\gamma(3-5\\beta)<0\\Rightarrow\\beta>0,6$: mọi HQC có $V>0,6c$ theo chiều dương trục $x$. Ví dụ $V=0,8c$: $c\\Delta t'=\\frac53(3-4)=-\\dfrac53$ m.",
+   "th": 10
+  },
+  "b-2-50": {
+   "q": "Hai tàu vũ trụ bay ngược chiều nhau, mỗi tàu có tốc độ $0,6c$ đối với Trái Đất. Tàu thứ nhất phóng về phía trước một tàu thăm dò với tốc độ $0,6c$ đối với nó. Tìm tốc độ của tàu thăm dò đối với Trái Đất và đối với tàu thứ hai.",
+   "s": "Đối với Trái Đất: $\\dfrac{0,6+0,6}{1+0,36}c=\\dfrac{1,2}{1,36}c\\approx0,882c$.\nĐối với tàu thứ hai (chuyển động ngược chiều $0,6c$): $\\dfrac{0,882+0,6}{1+0,882\\cdot0,6}c=\\dfrac{1,482}{1,529}c\\approx0,969c$.",
+   "th": 10
+  },
+  "b-2-51": {
+   "q": "Pion có động năng 500 MeV phân rã thành muon và neutrino. Tìm năng lượng lớn nhất và nhỏ nhất của muon trong phòng thí nghiệm ($m_\\pi c^2=139,6$; $m_\\mu c^2=105,7$ MeV).",
+   "s": "$\\gamma=1+\\dfrac{500}{139,6}=4,58$; $\\gamma\\beta=\\sqrt{\\gamma^2-1}=4,47$. Trong HQC nghỉ $E^*=109,8$ MeV, $p^*c=29,8$ MeV.\n$E_{min}=4,58\\cdot109,8-4,47\\cdot29,8\\approx370$ MeV; $E_{max}=4,58\\cdot109,8+4,47\\cdot29,8\\approx636$ MeV.",
+   "th": 10
+  },
+  "b-2-52": {
+   "q": "Trong bài toán đoàn tàu và đường hầm (tàu dài riêng 200 m, hầm dài riêng 160 m, tốc độ $0,6c$), tính khoảng thời gian (trong mỗi HQC) từ lúc đầu tàu vào hầm đến lúc đuôi tàu ra khỏi hầm.",
+   "s": "HQC mặt đất: tàu dài 160 m, đi quãng đường $160+160=320$ m: $\\Delta t=\\dfrac{320}{1,8\\cdot10^8}\\approx1,78$ µs.\nHQC tàu: hầm dài 128 m chạy qua tàu 200 m: $\\Delta t'=\\dfrac{128+200}{1,8\\cdot10^8}\\approx1,82$ µs.\nKiểm tra với bảng ở bài 2.20: $c\\Delta t=266,7+266,7=533,3$ m; $c\\Delta t'=213,3+333,3=546,7$ m.",
+   "th": 10
+  },
+  "b-2-53": {
+   "q": "Positron có động năng 2 MeV huỷ cặp với electron đứng yên; hai photon bay dọc phương chuyển động. Tìm năng lượng mỗi photon.",
+   "s": "$E=2,511$ MeV; $pc=\\sqrt{2,511^2-0,511^2}=2,458$ MeV. $E_1+E_2=3,022$ MeV; $E_1-E_2=2,458$ MeV.\n$E_1\\approx2,740$ MeV (phía trước), $E_2\\approx0,282$ MeV (phía sau).\nKiểm tra: $4E_1E_2=s=2m^2c^4+2mc^2E=3,09$ MeV².",
+   "th": 10
+  },
+  "b-2-54": {
+   "q": "Một máy li tâm có bán kính 0,1 m quay $10^4$ vòng/phút. Đồng hồ ở mép chậm đi bao nhiêu phần so với đồng hồ ở tâm?",
+   "s": "$\\omega=\\dfrac{2\\pi\\cdot10^4}{60}=1047$ rad/s; $u=\\omega R=104,7$ m/s.\n$1-\\sqrt{1-\\dfrac{u^2}{c^2}}\\approx\\dfrac{u^2}{2c^2}=\\dfrac{104,7^2}{2\\cdot9\\cdot10^{16}}\\approx6,1\\cdot10^{-14}$.",
+   "th": 10
+  },
+  "de-1-1": {
+   "q": "Cho trường $\\mathbf F=(2xy,\\;x^2+3z^2,\\;6yz)$. (a) Chứng minh $\\mathbf F$ là trường thế và tìm $\\phi$ với $\\mathbf F=\\nabla\\phi$. (b) Tính $\\int\\mathbf F\\cdot d\\mathbf r$ từ $O(0, 0, 0)$ đến $M(1, 2, 1)$. (c) Tính thông lượng của $\\mathbf F$ qua mặt kín của hình lập phương $0\\le x,y,z\\le1$.",
+   "s": "0.5 điểm: $\\nabla\\times\\mathbf F=(6z-6z,\\,0-0,\\,2x-2x)=0$ nên là trường thế.\n0.75 điểm: $\\partial_x\\phi=2xy\\Rightarrow\\phi=x^2y+g(y,z)$; $\\partial_yg=3z^2\\Rightarrow g=3yz^2+h(z)$; $h'=0$. $\\phi=x^2y+3yz^2$.\n0.25 điểm: $\\phi(M)-\\phi(O)=2+6=8$.\n0.5 điểm: $\\nabla\\cdot\\mathbf F=2y+0+6y=8y$; theo Gauss – Ostrogradsky thông lượng $=\\int_0^18y\\,dy=4$.",
+   "th": 2
+  },
+  "de-1-2": {
+   "q": "Vỏ cầu dày, bán kính trong $a$, bán kính ngoài $b$, tích điện đều với mật độ khối $\\rho$. (a) Tìm điện trường trong ba miền. (b) Tìm điện thế tại tâm (chọn $V=0$ ở vô cùng). (c) Áp dụng $b=2a$.",
+   "s": "0.25 điểm: $r<a$: không có điện tích bên trong, $E=0$.\n0.5 điểm: $a<r<b$: $E=\\dfrac{\\rho(r^3-a^3)}{3\\varepsilon_0r^2}$.\n0.25 điểm: $r>b$: $E=\\dfrac{\\rho(b^3-a^3)}{3\\varepsilon_0r^2}$.\n0.75 điểm: $V(0)=V(a)=\\displaystyle\\int_a^bE\\,dr+\\int_b^\\infty E\\,dr=\\frac\\rho{3\\varepsilon_0}\\left[\\frac{b^2-a^2}2+\\frac{a^3}b-a^2\\right]+\\frac{\\rho(b^3-a^3)}{3\\varepsilon_0b}=\\frac{\\rho(b^2-a^2)}{2\\varepsilon_0}$.\n0.25 điểm: $b=2a$: $V(0)=\\dfrac{3\\rho a^2}{2\\varepsilon_0}$.",
+   "th": 2
+  },
+  "de-1-3": {
+   "q": "Vật $m_1$ trượt không ma sát trên mặt bàn nằm ngang, nối bằng dây nhẹ không dãn luồn qua lỗ nhỏ trên bàn với vật $m_2$ treo thẳng đứng. Dùng toạ độ cực $(r,\\varphi)$ của $m_1$, gốc ở lỗ. (a) Viết hàm Lagrange và các phương trình chuyển động. (b) Tìm đại lượng bảo toàn $\\ell$ và bán kính quỹ đạo tròn $r_0$ theo $\\ell$. (c) Tìm tần số góc của dao động nhỏ theo $r$ quanh quỹ đạo tròn.",
+   "s": "0.5 điểm: $L=\\frac12(m_1+m_2)\\dot r^2+\\frac12m_1r^2\\dot\\varphi^2-m_2gr$ (vật treo hạ xuống khi $r$ giảm nên thế năng là $+m_2gr$).\n0.5 điểm: $\\varphi$ cyclic: $m_1r^2\\dot\\varphi=\\ell$. Theo $r$: $(m_1+m_2)\\ddot r=m_1r\\dot\\varphi^2-m_2g=\\dfrac{\\ell^2}{m_1r^3}-m_2g$.\n0.25 điểm: Quỹ đạo tròn $\\ddot r=0$: $r_0^3=\\dfrac{\\ell^2}{m_1m_2g}$.\n0.5 điểm: Đặt $r=r_0+\\xi$, khai triển bậc nhất: $(m_1+m_2)\\ddot\\xi=-\\dfrac{3\\ell^2}{m_1r_0^4}\\xi$.\n0.25 điểm: Thay $\\ell^2=m_1m_2gr_0^3$: $\\omega=\\sqrt{\\dfrac{3m_2g}{(m_1+m_2)r_0}}$.",
+   "th": 2
+  },
+  "de-1-4": {
+   "q": "Tàu vũ trụ dài riêng 90 m bay với tốc độ $0,8c$ đối với Trái Đất. Từ đuôi tàu, đồng thời phát một chớp sáng và phóng một viên đạn tốc độ $0,5c$ (đối với tàu) về phía mũi. (a) Trong HQC tàu và HQC Trái Đất, chớp sáng mất bao lâu để tới mũi? (b) Tốc độ viên đạn đối với Trái Đất? (c) Trong HQC Trái Đất, viên đạn mất bao lâu để tới mũi?",
+   "s": "0.25 điểm: HQC tàu: $\\Delta t'=\\dfrac{90}c=0,30$ µs.\n0.5 điểm: $\\gamma=\\frac53$; $\\Delta t=\\gamma\\left(\\Delta t'+\\dfrac{V\\Delta x'}{c^2}\\right)=\\frac53(0,30+0,8\\cdot0,30)=0,90$ µs.\n0.5 điểm: $u=\\dfrac{0,5+0,8}{1+0,4}c=\\dfrac{1,3}{1,4}c\\approx0,929c$.\n0.25 điểm: Đạn trong HQC tàu: $\\Delta t'=\\dfrac{90}{0,5c}=0,60$ µs.\n0.5 điểm: $\\Delta t=\\frac53(0,60+0,24)=1,40$ µs. Kiểm tra: tàu dài 54 m, $\\dfrac{54}{(0,9286-0,8)c}=1,40$ µs.",
+   "th": 2
+  },
+  "de-1-5": {
+   "q": "Photon bắn vào proton đứng yên, tạo phản ứng $\\gamma+p\\to p+\\pi^0$ ($m_pc^2=938,3$ MeV; $m_\\pi c^2=135,0$ MeV). (a) Tìm năng lượng ngưỡng của photon. (b) Tìm vận tốc HQC khối tâm khi photon có năng lượng ngưỡng. (c) Giải thích vì sao ngưỡng lớn hơn $m_\\pi c^2$.",
+   "s": "0.5 điểm: Trước va chạm: $s=(E+m_pc^2)^2-E^2=m_p^2c^4+2Em_pc^2$.\n0.5 điểm: Ở ngưỡng các hạt sau đứng yên trong HQC khối tâm: $s=(m_p+m_\\pi)^2c^4$. Suy ra $E=m_\\pi c^2\\left(1+\\dfrac{m_\\pi}{2m_p}\\right)$.\n0.25 điểm: Thay số: $E\\approx144,7$ MeV.\n0.5 điểm: $\\dfrac{V_{kt}}c=\\dfrac{p_{hệ}c}{E_{hệ}}=\\dfrac E{E+m_pc^2}=\\dfrac{144,7}{1083,0}\\approx0,134$.\n0.25 điểm: Xung lượng photon phải được bảo toàn, nên các hạt sau có động năng của chuyển động khối tâm; phần này không dùng để tạo pion được.",
+   "th": 2
+  },
+  "de-1-0": {
+   "ca": true,
+   "th": 10,
+   "q": "Bài 1 (2 điểm). Cho trường $\\mathbf F=(2xy,\\;x^2+3z^2,\\;6yz)$. (a) Chứng minh $\\mathbf F$ là trường thế và tìm $\\phi$ với $\\mathbf F=\\nabla\\phi$. (b) Tính $\\int\\mathbf F\\cdot d\\mathbf r$ từ $O(0, 0, 0)$ đến $M(1, 2, 1)$. (c) Tính thông lượng của $\\mathbf F$ qua mặt kín của hình lập phương $0\\le x,y,z\\le1$.\n\nBài 2 (2 điểm). Vỏ cầu dày, bán kính trong $a$, bán kính ngoài $b$, tích điện đều với mật độ khối $\\rho$. (a) Tìm điện trường trong ba miền. (b) Tìm điện thế tại tâm (chọn $V=0$ ở vô cùng). (c) Áp dụng $b=2a$.\n\nBài 3 (2 điểm). Vật $m_1$ trượt không ma sát trên mặt bàn nằm ngang, nối bằng dây nhẹ không dãn luồn qua lỗ nhỏ trên bàn với vật $m_2$ treo thẳng đứng. Dùng toạ độ cực $(r,\\varphi)$ của $m_1$, gốc ở lỗ. (a) Viết hàm Lagrange và các phương trình chuyển động. (b) Tìm đại lượng bảo toàn $\\ell$ và bán kính quỹ đạo tròn $r_0$ theo $\\ell$. (c) Tìm tần số góc của dao động nhỏ theo $r$ quanh quỹ đạo tròn.\n\nBài 4 (2 điểm). Tàu vũ trụ dài riêng 90 m bay với tốc độ $0,8c$ đối với Trái Đất. Từ đuôi tàu, đồng thời phát một chớp sáng và phóng một viên đạn tốc độ $0,5c$ (đối với tàu) về phía mũi. (a) Trong HQC tàu và HQC Trái Đất, chớp sáng mất bao lâu để tới mũi? (b) Tốc độ viên đạn đối với Trái Đất? (c) Trong HQC Trái Đất, viên đạn mất bao lâu để tới mũi?\n\nBài 5 (2 điểm). Photon bắn vào proton đứng yên, tạo phản ứng $\\gamma+p\\to p+\\pi^0$ ($m_pc^2=938,3$ MeV; $m_\\pi c^2=135,0$ MeV). (a) Tìm năng lượng ngưỡng của photon. (b) Tìm vận tốc HQC khối tâm khi photon có năng lượng ngưỡng. (c) Giải thích vì sao ngưỡng lớn hơn $m_\\pi c^2$.",
+   "s": "Bài 1:\n0.5 điểm: $\\nabla\\times\\mathbf F=(6z-6z,\\,0-0,\\,2x-2x)=0$ nên là trường thế.\n0.75 điểm: $\\partial_x\\phi=2xy\\Rightarrow\\phi=x^2y+g(y,z)$; $\\partial_yg=3z^2\\Rightarrow g=3yz^2+h(z)$; $h'=0$. $\\phi=x^2y+3yz^2$.\n0.25 điểm: $\\phi(M)-\\phi(O)=2+6=8$.\n0.5 điểm: $\\nabla\\cdot\\mathbf F=2y+0+6y=8y$; theo Gauss – Ostrogradsky thông lượng $=\\int_0^18y\\,dy=4$.\n\nBài 2:\n0.25 điểm: $r<a$: không có điện tích bên trong, $E=0$.\n0.5 điểm: $a<r<b$: $E=\\dfrac{\\rho(r^3-a^3)}{3\\varepsilon_0r^2}$.\n0.25 điểm: $r>b$: $E=\\dfrac{\\rho(b^3-a^3)}{3\\varepsilon_0r^2}$.\n0.75 điểm: $V(0)=V(a)=\\displaystyle\\int_a^bE\\,dr+\\int_b^\\infty E\\,dr=\\frac\\rho{3\\varepsilon_0}\\left[\\frac{b^2-a^2}2+\\frac{a^3}b-a^2\\right]+\\frac{\\rho(b^3-a^3)}{3\\varepsilon_0b}=\\frac{\\rho(b^2-a^2)}{2\\varepsilon_0}$.\n0.25 điểm: $b=2a$: $V(0)=\\dfrac{3\\rho a^2}{2\\varepsilon_0}$.\n\nBài 3:\n0.5 điểm: $L=\\frac12(m_1+m_2)\\dot r^2+\\frac12m_1r^2\\dot\\varphi^2-m_2gr$ (vật treo hạ xuống khi $r$ giảm nên thế năng là $+m_2gr$).\n0.5 điểm: $\\varphi$ cyclic: $m_1r^2\\dot\\varphi=\\ell$. Theo $r$: $(m_1+m_2)\\ddot r=m_1r\\dot\\varphi^2-m_2g=\\dfrac{\\ell^2}{m_1r^3}-m_2g$.\n0.25 điểm: Quỹ đạo tròn $\\ddot r=0$: $r_0^3=\\dfrac{\\ell^2}{m_1m_2g}$.\n0.5 điểm: Đặt $r=r_0+\\xi$, khai triển bậc nhất: $(m_1+m_2)\\ddot\\xi=-\\dfrac{3\\ell^2}{m_1r_0^4}\\xi$.\n0.25 điểm: Thay $\\ell^2=m_1m_2gr_0^3$: $\\omega=\\sqrt{\\dfrac{3m_2g}{(m_1+m_2)r_0}}$.\n\nBài 4:\n0.25 điểm: HQC tàu: $\\Delta t'=\\dfrac{90}c=0,30$ µs.\n0.5 điểm: $\\gamma=\\frac53$; $\\Delta t=\\gamma\\left(\\Delta t'+\\dfrac{V\\Delta x'}{c^2}\\right)=\\frac53(0,30+0,8\\cdot0,30)=0,90$ µs.\n0.5 điểm: $u=\\dfrac{0,5+0,8}{1+0,4}c=\\dfrac{1,3}{1,4}c\\approx0,929c$.\n0.25 điểm: Đạn trong HQC tàu: $\\Delta t'=\\dfrac{90}{0,5c}=0,60$ µs.\n0.5 điểm: $\\Delta t=\\frac53(0,60+0,24)=1,40$ µs. Kiểm tra: tàu dài 54 m, $\\dfrac{54}{(0,9286-0,8)c}=1,40$ µs.\n\nBài 5:\n0.5 điểm: Trước va chạm: $s=(E+m_pc^2)^2-E^2=m_p^2c^4+2Em_pc^2$.\n0.5 điểm: Ở ngưỡng các hạt sau đứng yên trong HQC khối tâm: $s=(m_p+m_\\pi)^2c^4$. Suy ra $E=m_\\pi c^2\\left(1+\\dfrac{m_\\pi}{2m_p}\\right)$.\n0.25 điểm: Thay số: $E\\approx144,7$ MeV.\n0.5 điểm: $\\dfrac{V_{kt}}c=\\dfrac{p_{hệ}c}{E_{hệ}}=\\dfrac E{E+m_pc^2}=\\dfrac{144,7}{1083,0}\\approx0,134$.\n0.25 điểm: Xung lượng photon phải được bảo toàn, nên các hạt sau có động năng của chuyển động khối tâm; phần này không dùng để tạo pion được."
+  },
+  "de-2-1": {
+   "q": "Cho trường $\\mathbf A=(2x-y,\\;-yz^2,\\;-y^2z)$ và bán cầu $S$: $x^2+y^2+z^2=R^2$, $z\\ge0$, có biên là đường tròn $L$ trong mặt phẳng $z=0$. (a) Tính $\\nabla\\cdot\\mathbf A$ và $\\nabla\\times\\mathbf A$. (b) Kiểm chứng định lí Stokes cho $S$ và $L$.",
+   "s": "0.25 điểm: $\\nabla\\cdot\\mathbf A=2-z^2-y^2$.\n0.5 điểm: $\\nabla\\times\\mathbf A=(-2yz+2yz,\\;0,\\;0+1)=(0, 0, 1)$.\n0.5 điểm: Thông lượng của $\\hat{\\mathbf z}$ qua bán cầu bằng diện tích hình chiếu trên mặt $xy$: $\\pi R^2$.\n0.5 điểm: Trên $L$: $z=0$, $x=R\\cos\\varphi$, $y=R\\sin\\varphi$: $\\oint(2x-y)dx=\\displaystyle\\int_0^{2\\pi}(2R\\cos\\varphi-R\\sin\\varphi)(-R\\sin\\varphi)d\\varphi$.\n0.25 điểm: $=0+\\pi R^2$. Hai vế bằng nhau.",
+   "th": 2
+  },
+  "de-2-2": {
+   "q": "Hai dây nối với nhau, cùng lực căng $T=100$ N, $\\mu_1=0,010$ kg/m, $\\mu_2=9\\mu_1$. Sóng hình sin tần số 50 Hz, biên độ $A$ truyền từ dây 1 sang dây 2. (a) Tính tốc độ và bước sóng trên mỗi dây. (b) Viết các điều kiện ở chỗ nối, từ đó tìm biên độ và pha của sóng phản xạ, truyền qua. (c) Tính tỉ lệ công suất phản xạ và truyền qua.",
+   "s": "0.5 điểm: $v_1=\\sqrt{100/0,010}=100$ m/s, $v_2=v_1/3=33,3$ m/s; $\\lambda_1=2,0$ m, $\\lambda_2=0,667$ m (tần số không đổi).\n0.5 điểm: Tại $x=0$: $y$ liên tục cho $A_I+A_R=A_T$; $\\partial_xy$ liên tục cho $k_1(A_I-A_R)=k_2A_T$, với $k=\\omega/v$.\n0.5 điểm: $A_R=\\dfrac{v_2-v_1}{v_2+v_1}A=-\\dfrac A2$ (đổi pha $\\pi$); $A_T=\\dfrac{2v_2}{v_1+v_2}A=\\dfrac A2$ (cùng pha).\n0.5 điểm: $\\dfrac{P_R}{P_I}=\\dfrac14$; $\\dfrac{P_T}{P_I}=\\dfrac{v_1}{v_2}\\cdot\\dfrac14=\\dfrac34$. Tổng bằng 1.",
+   "th": 2
+  },
+  "de-2-3": {
+   "q": "Electron có động năng 100 eV đi từ miền I ($U=0$) vào miền II ($U=-300$ eV) qua một mặt phân cách phẳng, góc tới $30°$ so với pháp tuyến. (a) Tính góc khúc xạ. (b) Tính bước sóng de Broglie trong hai miền. (c) Coi như sóng, \"chiết suất\" của miền II đối với miền I bằng bao nhiêu? Electron đi từ II sang I (cùng năng lượng toàn phần) thì góc tới nào gây phản xạ toàn phần? ($hc=1240$ eV·nm, $m_ec^2=511$ keV)",
+   "s": "0.5 điểm: $K_2=100+300=400$ eV nên $\\dfrac{v_2}{v_1}=\\sqrt{\\dfrac{K_2}{K_1}}=2$.\n0.5 điểm: Lực vuông góc với mặt phân cách nên $v_1\\sin\\theta_1=v_2\\sin\\theta_2$: $\\sin\\theta_2=\\frac14$, $\\theta_2\\approx14,5°$.\n0.5 điểm: $\\lambda=\\dfrac{hc}{\\sqrt{2m_ec^2K}}$: $\\lambda_1=\\dfrac{1240}{\\sqrt{2\\cdot511000\\cdot100}}\\approx0,123$ nm; $\\lambda_2=\\lambda_1/2\\approx0,061$ nm.\n0.5 điểm: $\\dfrac{n_2}{n_1}=\\dfrac{p_2}{p_1}=2$. Phản xạ toàn phần từ II sang I khi $\\sin\\theta>\\dfrac12$, tức $\\theta>30°$.",
+   "th": 2
+  },
+  "de-2-4": {
+   "q": "Tàu vũ trụ rời Trái Đất đến một ngôi sao cách 3 năm ánh sáng rồi quay về ngay với cùng tốc độ. Tàu phát sóng tần số riêng 300 MHz; khi tàu ra xa Trái Đất thu được 150 MHz. (a) Tìm tốc độ tàu. (b) Trái Đất thu tần số nào khi tàu quay về? (c) Chuyến đi khứ hồi kéo dài bao lâu theo đồng hồ Trái Đất và đồng hồ tàu? (d) Tàu gửi mỗi năm một thông điệp (theo đồng hồ tàu). Trái Đất nhận chúng theo nhịp nào, trong những khoảng thời gian nào?",
+   "s": "0.5 điểm: $\\sqrt{\\dfrac{1-\\beta}{1+\\beta}}=\\dfrac12\\Rightarrow\\dfrac{1-\\beta}{1+\\beta}=\\dfrac14\\Rightarrow\\beta=0,6$.\n0.25 điểm: Khi quay về hệ số Doppler là 2: 600 MHz.\n0.5 điểm: Trái Đất: $\\dfrac{2\\cdot3}{0,6}=10$ năm. Tàu: $\\gamma=1,25$, $10/1,25=8$ năm.\n0.5 điểm: Tàu quay đầu lúc $t=5$ năm, tín hiệu lúc đó tới Trái Đất ở $t=5+3=8$ năm. 8 năm đầu nhận với nhịp $\\frac12$ mỗi năm: 4 thông điệp.\n0.25 điểm: 2 năm cuối nhận với nhịp 2 mỗi năm: 4 thông điệp. Tổng 8, đúng số năm trôi qua trên tàu.",
+   "th": 2
+  },
+  "de-2-5": {
+   "q": "Hạt khối lượng $m$ có động năng $2mc^2$ va chạm với hạt giống hệt đứng yên và dính vào nhau. (a) Tìm khối lượng $M$ và vận tốc của hạt tạo thành. (b) Bao nhiêu động năng đã chuyển thành năng lượng nghỉ? (c) Hạt $M$ sau đó phân rã thành hai photon bay dọc phương chuyển động. Tìm năng lượng mỗi photon trong phòng thí nghiệm.",
+   "s": "0.5 điểm: $E_1=3mc^2$, $p_1c=\\sqrt{9-1}\\,mc^2=2\\sqrt2\\,mc^2$. $E_{hệ}=4mc^2$.\n0.5 điểm: $Mc^2=\\sqrt{16-8}\\,mc^2$, $M=2\\sqrt2\\,m\\approx2,83m$; $V=\\dfrac{2\\sqrt2}4c\\approx0,707c$.\n0.25 điểm: Năng lượng nghỉ tăng $(2\\sqrt2-2)mc^2\\approx0,83mc^2$, đúng bằng phần động năng mất đi.\n0.5 điểm: $E_a+E_b=4mc^2$; $E_a-E_b=p_1c=2\\sqrt2\\,mc^2$.\n0.25 điểm: $E_a=(2+\\sqrt2)mc^2\\approx3,41mc^2$ (phía trước); $E_b=(2-\\sqrt2)mc^2\\approx0,59mc^2$ (phía sau).",
+   "th": 2
+  },
+  "de-2-0": {
+   "ca": true,
+   "th": 10,
+   "q": "Bài 1 (2 điểm). Cho trường $\\mathbf A=(2x-y,\\;-yz^2,\\;-y^2z)$ và bán cầu $S$: $x^2+y^2+z^2=R^2$, $z\\ge0$, có biên là đường tròn $L$ trong mặt phẳng $z=0$. (a) Tính $\\nabla\\cdot\\mathbf A$ và $\\nabla\\times\\mathbf A$. (b) Kiểm chứng định lí Stokes cho $S$ và $L$.\n\nBài 2 (2 điểm). Hai dây nối với nhau, cùng lực căng $T=100$ N, $\\mu_1=0,010$ kg/m, $\\mu_2=9\\mu_1$. Sóng hình sin tần số 50 Hz, biên độ $A$ truyền từ dây 1 sang dây 2. (a) Tính tốc độ và bước sóng trên mỗi dây. (b) Viết các điều kiện ở chỗ nối, từ đó tìm biên độ và pha của sóng phản xạ, truyền qua. (c) Tính tỉ lệ công suất phản xạ và truyền qua.\n\nBài 3 (2 điểm). Electron có động năng 100 eV đi từ miền I ($U=0$) vào miền II ($U=-300$ eV) qua một mặt phân cách phẳng, góc tới $30°$ so với pháp tuyến. (a) Tính góc khúc xạ. (b) Tính bước sóng de Broglie trong hai miền. (c) Coi như sóng, \"chiết suất\" của miền II đối với miền I bằng bao nhiêu? Electron đi từ II sang I (cùng năng lượng toàn phần) thì góc tới nào gây phản xạ toàn phần? ($hc=1240$ eV·nm, $m_ec^2=511$ keV)\n\nBài 4 (2 điểm). Tàu vũ trụ rời Trái Đất đến một ngôi sao cách 3 năm ánh sáng rồi quay về ngay với cùng tốc độ. Tàu phát sóng tần số riêng 300 MHz; khi tàu ra xa Trái Đất thu được 150 MHz. (a) Tìm tốc độ tàu. (b) Trái Đất thu tần số nào khi tàu quay về? (c) Chuyến đi khứ hồi kéo dài bao lâu theo đồng hồ Trái Đất và đồng hồ tàu? (d) Tàu gửi mỗi năm một thông điệp (theo đồng hồ tàu). Trái Đất nhận chúng theo nhịp nào, trong những khoảng thời gian nào?\n\nBài 5 (2 điểm). Hạt khối lượng $m$ có động năng $2mc^2$ va chạm với hạt giống hệt đứng yên và dính vào nhau. (a) Tìm khối lượng $M$ và vận tốc của hạt tạo thành. (b) Bao nhiêu động năng đã chuyển thành năng lượng nghỉ? (c) Hạt $M$ sau đó phân rã thành hai photon bay dọc phương chuyển động. Tìm năng lượng mỗi photon trong phòng thí nghiệm.",
+   "s": "Bài 1:\n0.25 điểm: $\\nabla\\cdot\\mathbf A=2-z^2-y^2$.\n0.5 điểm: $\\nabla\\times\\mathbf A=(-2yz+2yz,\\;0,\\;0+1)=(0, 0, 1)$.\n0.5 điểm: Thông lượng của $\\hat{\\mathbf z}$ qua bán cầu bằng diện tích hình chiếu trên mặt $xy$: $\\pi R^2$.\n0.5 điểm: Trên $L$: $z=0$, $x=R\\cos\\varphi$, $y=R\\sin\\varphi$: $\\oint(2x-y)dx=\\displaystyle\\int_0^{2\\pi}(2R\\cos\\varphi-R\\sin\\varphi)(-R\\sin\\varphi)d\\varphi$.\n0.25 điểm: $=0+\\pi R^2$. Hai vế bằng nhau.\n\nBài 2:\n0.5 điểm: $v_1=\\sqrt{100/0,010}=100$ m/s, $v_2=v_1/3=33,3$ m/s; $\\lambda_1=2,0$ m, $\\lambda_2=0,667$ m (tần số không đổi).\n0.5 điểm: Tại $x=0$: $y$ liên tục cho $A_I+A_R=A_T$; $\\partial_xy$ liên tục cho $k_1(A_I-A_R)=k_2A_T$, với $k=\\omega/v$.\n0.5 điểm: $A_R=\\dfrac{v_2-v_1}{v_2+v_1}A=-\\dfrac A2$ (đổi pha $\\pi$); $A_T=\\dfrac{2v_2}{v_1+v_2}A=\\dfrac A2$ (cùng pha).\n0.5 điểm: $\\dfrac{P_R}{P_I}=\\dfrac14$; $\\dfrac{P_T}{P_I}=\\dfrac{v_1}{v_2}\\cdot\\dfrac14=\\dfrac34$. Tổng bằng 1.\n\nBài 3:\n0.5 điểm: $K_2=100+300=400$ eV nên $\\dfrac{v_2}{v_1}=\\sqrt{\\dfrac{K_2}{K_1}}=2$.\n0.5 điểm: Lực vuông góc với mặt phân cách nên $v_1\\sin\\theta_1=v_2\\sin\\theta_2$: $\\sin\\theta_2=\\frac14$, $\\theta_2\\approx14,5°$.\n0.5 điểm: $\\lambda=\\dfrac{hc}{\\sqrt{2m_ec^2K}}$: $\\lambda_1=\\dfrac{1240}{\\sqrt{2\\cdot511000\\cdot100}}\\approx0,123$ nm; $\\lambda_2=\\lambda_1/2\\approx0,061$ nm.\n0.5 điểm: $\\dfrac{n_2}{n_1}=\\dfrac{p_2}{p_1}=2$. Phản xạ toàn phần từ II sang I khi $\\sin\\theta>\\dfrac12$, tức $\\theta>30°$.\n\nBài 4:\n0.5 điểm: $\\sqrt{\\dfrac{1-\\beta}{1+\\beta}}=\\dfrac12\\Rightarrow\\dfrac{1-\\beta}{1+\\beta}=\\dfrac14\\Rightarrow\\beta=0,6$.\n0.25 điểm: Khi quay về hệ số Doppler là 2: 600 MHz.\n0.5 điểm: Trái Đất: $\\dfrac{2\\cdot3}{0,6}=10$ năm. Tàu: $\\gamma=1,25$, $10/1,25=8$ năm.\n0.5 điểm: Tàu quay đầu lúc $t=5$ năm, tín hiệu lúc đó tới Trái Đất ở $t=5+3=8$ năm. 8 năm đầu nhận với nhịp $\\frac12$ mỗi năm: 4 thông điệp.\n0.25 điểm: 2 năm cuối nhận với nhịp 2 mỗi năm: 4 thông điệp. Tổng 8, đúng số năm trôi qua trên tàu.\n\nBài 5:\n0.5 điểm: $E_1=3mc^2$, $p_1c=\\sqrt{9-1}\\,mc^2=2\\sqrt2\\,mc^2$. $E_{hệ}=4mc^2$.\n0.5 điểm: $Mc^2=\\sqrt{16-8}\\,mc^2$, $M=2\\sqrt2\\,m\\approx2,83m$; $V=\\dfrac{2\\sqrt2}4c\\approx0,707c$.\n0.25 điểm: Năng lượng nghỉ tăng $(2\\sqrt2-2)mc^2\\approx0,83mc^2$, đúng bằng phần động năng mất đi.\n0.5 điểm: $E_a+E_b=4mc^2$; $E_a-E_b=p_1c=2\\sqrt2\\,mc^2$.\n0.25 điểm: $E_a=(2+\\sqrt2)mc^2\\approx3,41mc^2$ (phía trước); $E_b=(2-\\sqrt2)mc^2\\approx0,59mc^2$ (phía sau)."
+  },
+  "de-3-1": {
+   "q": "Electron ở ngoài một mặt kim loại phẳng rộng nối đất, cách mặt $d=1,0$ nm. (a) Dùng phương pháp ảnh điện tính lực hút lên electron. (b) Tính công cần để đưa electron từ đó ra vô cùng (theo J và eV). (c) Giải thích vì sao công này chỉ bằng một nửa công tách hai điện tích điểm $\\pm e$ cách nhau $2d$. ($ke^2=2,31\\cdot10^{-28}$ J·m)",
+   "s": "0.5 điểm: Ảnh $+e$ ở độ sâu $d$ trong kim loại, khoảng cách $2d$: $F=\\dfrac{ke^2}{4d^2}$.\n0.25 điểm: Thay số: $F\\approx5,8\\cdot10^{-11}$ N.\n0.5 điểm: $W=\\displaystyle\\int_d^\\infty\\frac{ke^2}{4z^2}dz=\\frac{ke^2}{4d}$.\n0.25 điểm: $W\\approx5,8\\cdot10^{-20}$ J $\\approx0,36$ eV.\n0.5 điểm: Hai điện tích điểm: $\\dfrac{ke^2}{2d}$. Điện trường thực chỉ tồn tại ở nửa không gian ngoài kim loại nên năng lượng trường bằng một nửa; cũng có thể nói ảnh dịch chuyển theo mà không tốn công.",
+   "th": 2
+  },
+  "de-3-2": {
+   "q": "Hạt nhỏ khối lượng $m$ trượt không ma sát trên vòng tròn cứng bán kính $R$ đặt thẳng đứng, vòng quay đều với vận tốc góc $\\omega$ quanh đường kính thẳng đứng. Gọi $\\theta$ là góc lệch của hạt so với điểm thấp nhất. (a) Viết hàm Lagrange và phương trình chuyển động. (b) Tìm các vị trí cân bằng, điều kiện tồn tại. (c) Tính góc cân bằng khác 0 khi $R=0,20$ m, $\\omega=10$ rad/s, $g=9,8$ m/s².",
+   "s": "0.5 điểm: $L=\\frac12mR^2(\\dot\\theta^2+\\omega^2\\sin^2\\theta)+mgR\\cos\\theta$.\n0.5 điểm: Euler – Lagrange: $\\ddot\\theta=\\sin\\theta\\left(\\omega^2\\cos\\theta-\\dfrac gR\\right)$.\n0.25 điểm: Cân bằng $\\ddot\\theta=0$: $\\theta=0$, $\\theta=\\pi$.\n0.5 điểm: Hoặc $\\cos\\theta_0=\\dfrac g{\\omega^2R}$, chỉ tồn tại khi $\\omega^2>g/R$.\n0.25 điểm: $\\cos\\theta_0=\\dfrac{9,8}{100\\cdot0,20}=0,49\\Rightarrow\\theta_0\\approx60,7°$.",
+   "th": 2
+  },
+  "de-3-3": {
+   "q": "(a) Xe cứu thương phát âm tần số $f_0$ chạy thẳng đều. Người đứng yên bên đường nghe 880 Hz khi xe lại gần và 770 Hz khi xe ra xa; tốc độ âm 340 m/s. Tìm tốc độ xe và $f_0$. (b) Sóng mao dẫn trên mặt nước có hệ thức tán sắc $\\omega^2=\\dfrac\\sigma\\rho k^3$. Tìm tỉ số vận tốc nhóm và vận tốc pha.",
+   "s": "0.5 điểm: $880=f_0\\dfrac{340}{340-v_s}$, $770=f_0\\dfrac{340}{340+v_s}$.\n0.5 điểm: Chia vế: $\\dfrac{340+v_s}{340-v_s}=\\dfrac87\\Rightarrow v_s=\\dfrac{340}{15}\\approx22,7$ m/s.\n0.25 điểm: $f_0=880\\left(1-\\dfrac1{15}\\right)\\approx821$ Hz.\n0.25 điểm: $v_{pha}=\\dfrac\\omega k=\\sqrt{\\dfrac{\\sigma k}\\rho}$.\n0.5 điểm: $v_{nhóm}=\\dfrac{d\\omega}{dk}=\\dfrac32\\sqrt{\\dfrac{\\sigma k}\\rho}$, tỉ số $\\dfrac32$: vận tốc nhóm lớn hơn vận tốc pha.",
+   "th": 2
+  },
+  "de-3-4": {
+   "q": "Trong $K$, biến cố 1 xảy ra tại $x=0$, $t=0$; biến cố 2 tại $x=900$ m, $t=1,0$ µs. (a) Tính khoảng bất biến và phân loại. (b) Tìm vận tốc của HQC trong đó hai biến cố đồng thời, và khoảng cách giữa chúng trong HQC đó. (c) Tìm toạ độ biến cố 2 trong $K'$ có $V=0,6c$. Biến cố 1 có thể là nguyên nhân của biến cố 2 không?",
+   "s": "0.5 điểm: $c\\Delta t=300$ m; $I=900^2-300^2=7,2\\cdot10^5$ m² $>0$: kiểu không gian.\n0.5 điểm: Đồng thời khi $\\dfrac Vc=\\dfrac{c\\Delta t}{\\Delta x}=\\dfrac13$, tức $V=10^8$ m/s; khoảng cách $\\sqrt I\\approx849$ m.\n0.5 điểm: $x'=1,25(900-180)=900$ m; $ct'=1,25(300-540)=-300$ m, $t'=-1,0$ µs.\n0.25 điểm: Kiểm tra: $900^2-300^2$ không đổi.\n0.25 điểm: Không: thứ tự thời gian đảo ngược trong $K'$, muốn nối hai biến cố cần tín hiệu nhanh gấp 3 lần $c$.",
+   "th": 2
+  },
+  "de-3-5": {
+   "q": "Hạt $\\Lambda$ (1115,7 MeV/$c^2$) phân rã $\\Lambda\\to p+\\pi^-$ ($m_pc^2=938,3$ MeV; $m_\\pi c^2=139,6$ MeV). (a) $\\Lambda$ đứng yên: tính năng lượng và xung lượng của pion, động năng của mỗi hạt. (b) $\\Lambda$ bay với $\\gamma=2$: tìm năng lượng lớn nhất và nhỏ nhất của pion trong phòng thí nghiệm.",
+   "s": "0.5 điểm: $E_\\pi=\\dfrac{M^2+m_\\pi^2-m_p^2}{2M}c^2\\approx172,0$ MeV.\n0.25 điểm: $p^*c=\\sqrt{172,0^2-139,6^2}\\approx100,5$ MeV (proton có cùng độ lớn xung lượng, ngược chiều).\n0.5 điểm: $K_\\pi\\approx32,4$ MeV; $K_p=1115,7-172,0-938,3\\approx5,4$ MeV. Tổng 37,8 MeV bằng độ hụt khối.\n0.25 điểm: $\\gamma\\beta=\\sqrt3$; $E=\\gamma E^*+\\gamma\\beta p^*c\\cos\\theta^*$.\n0.5 điểm: $E_{max}\\approx344,1+174,1=518$ MeV; $E_{min}\\approx344,1-174,1=170$ MeV.",
+   "th": 2
+  },
+  "de-3-0": {
+   "ca": true,
+   "th": 10,
+   "q": "Bài 1 (2 điểm). Electron ở ngoài một mặt kim loại phẳng rộng nối đất, cách mặt $d=1,0$ nm. (a) Dùng phương pháp ảnh điện tính lực hút lên electron. (b) Tính công cần để đưa electron từ đó ra vô cùng (theo J và eV). (c) Giải thích vì sao công này chỉ bằng một nửa công tách hai điện tích điểm $\\pm e$ cách nhau $2d$. ($ke^2=2,31\\cdot10^{-28}$ J·m)\n\nBài 2 (2 điểm). Hạt nhỏ khối lượng $m$ trượt không ma sát trên vòng tròn cứng bán kính $R$ đặt thẳng đứng, vòng quay đều với vận tốc góc $\\omega$ quanh đường kính thẳng đứng. Gọi $\\theta$ là góc lệch của hạt so với điểm thấp nhất. (a) Viết hàm Lagrange và phương trình chuyển động. (b) Tìm các vị trí cân bằng, điều kiện tồn tại. (c) Tính góc cân bằng khác 0 khi $R=0,20$ m, $\\omega=10$ rad/s, $g=9,8$ m/s².\n\nBài 3 (2 điểm). (a) Xe cứu thương phát âm tần số $f_0$ chạy thẳng đều. Người đứng yên bên đường nghe 880 Hz khi xe lại gần và 770 Hz khi xe ra xa; tốc độ âm 340 m/s. Tìm tốc độ xe và $f_0$. (b) Sóng mao dẫn trên mặt nước có hệ thức tán sắc $\\omega^2=\\dfrac\\sigma\\rho k^3$. Tìm tỉ số vận tốc nhóm và vận tốc pha.\n\nBài 4 (2 điểm). Trong $K$, biến cố 1 xảy ra tại $x=0$, $t=0$; biến cố 2 tại $x=900$ m, $t=1,0$ µs. (a) Tính khoảng bất biến và phân loại. (b) Tìm vận tốc của HQC trong đó hai biến cố đồng thời, và khoảng cách giữa chúng trong HQC đó. (c) Tìm toạ độ biến cố 2 trong $K'$ có $V=0,6c$. Biến cố 1 có thể là nguyên nhân của biến cố 2 không?\n\nBài 5 (2 điểm). Hạt $\\Lambda$ (1115,7 MeV/$c^2$) phân rã $\\Lambda\\to p+\\pi^-$ ($m_pc^2=938,3$ MeV; $m_\\pi c^2=139,6$ MeV). (a) $\\Lambda$ đứng yên: tính năng lượng và xung lượng của pion, động năng của mỗi hạt. (b) $\\Lambda$ bay với $\\gamma=2$: tìm năng lượng lớn nhất và nhỏ nhất của pion trong phòng thí nghiệm.",
+   "s": "Bài 1:\n0.5 điểm: Ảnh $+e$ ở độ sâu $d$ trong kim loại, khoảng cách $2d$: $F=\\dfrac{ke^2}{4d^2}$.\n0.25 điểm: Thay số: $F\\approx5,8\\cdot10^{-11}$ N.\n0.5 điểm: $W=\\displaystyle\\int_d^\\infty\\frac{ke^2}{4z^2}dz=\\frac{ke^2}{4d}$.\n0.25 điểm: $W\\approx5,8\\cdot10^{-20}$ J $\\approx0,36$ eV.\n0.5 điểm: Hai điện tích điểm: $\\dfrac{ke^2}{2d}$. Điện trường thực chỉ tồn tại ở nửa không gian ngoài kim loại nên năng lượng trường bằng một nửa; cũng có thể nói ảnh dịch chuyển theo mà không tốn công.\n\nBài 2:\n0.5 điểm: $L=\\frac12mR^2(\\dot\\theta^2+\\omega^2\\sin^2\\theta)+mgR\\cos\\theta$.\n0.5 điểm: Euler – Lagrange: $\\ddot\\theta=\\sin\\theta\\left(\\omega^2\\cos\\theta-\\dfrac gR\\right)$.\n0.25 điểm: Cân bằng $\\ddot\\theta=0$: $\\theta=0$, $\\theta=\\pi$.\n0.5 điểm: Hoặc $\\cos\\theta_0=\\dfrac g{\\omega^2R}$, chỉ tồn tại khi $\\omega^2>g/R$.\n0.25 điểm: $\\cos\\theta_0=\\dfrac{9,8}{100\\cdot0,20}=0,49\\Rightarrow\\theta_0\\approx60,7°$.\n\nBài 3:\n0.5 điểm: $880=f_0\\dfrac{340}{340-v_s}$, $770=f_0\\dfrac{340}{340+v_s}$.\n0.5 điểm: Chia vế: $\\dfrac{340+v_s}{340-v_s}=\\dfrac87\\Rightarrow v_s=\\dfrac{340}{15}\\approx22,7$ m/s.\n0.25 điểm: $f_0=880\\left(1-\\dfrac1{15}\\right)\\approx821$ Hz.\n0.25 điểm: $v_{pha}=\\dfrac\\omega k=\\sqrt{\\dfrac{\\sigma k}\\rho}$.\n0.5 điểm: $v_{nhóm}=\\dfrac{d\\omega}{dk}=\\dfrac32\\sqrt{\\dfrac{\\sigma k}\\rho}$, tỉ số $\\dfrac32$: vận tốc nhóm lớn hơn vận tốc pha.\n\nBài 4:\n0.5 điểm: $c\\Delta t=300$ m; $I=900^2-300^2=7,2\\cdot10^5$ m² $>0$: kiểu không gian.\n0.5 điểm: Đồng thời khi $\\dfrac Vc=\\dfrac{c\\Delta t}{\\Delta x}=\\dfrac13$, tức $V=10^8$ m/s; khoảng cách $\\sqrt I\\approx849$ m.\n0.5 điểm: $x'=1,25(900-180)=900$ m; $ct'=1,25(300-540)=-300$ m, $t'=-1,0$ µs.\n0.25 điểm: Kiểm tra: $900^2-300^2$ không đổi.\n0.25 điểm: Không: thứ tự thời gian đảo ngược trong $K'$, muốn nối hai biến cố cần tín hiệu nhanh gấp 3 lần $c$.\n\nBài 5:\n0.5 điểm: $E_\\pi=\\dfrac{M^2+m_\\pi^2-m_p^2}{2M}c^2\\approx172,0$ MeV.\n0.25 điểm: $p^*c=\\sqrt{172,0^2-139,6^2}\\approx100,5$ MeV (proton có cùng độ lớn xung lượng, ngược chiều).\n0.5 điểm: $K_\\pi\\approx32,4$ MeV; $K_p=1115,7-172,0-938,3\\approx5,4$ MeV. Tổng 37,8 MeV bằng độ hụt khối.\n0.25 điểm: $\\gamma\\beta=\\sqrt3$; $E=\\gamma E^*+\\gamma\\beta p^*c\\cos\\theta^*$.\n0.5 điểm: $E_{max}\\approx344,1+174,1=518$ MeV; $E_{min}\\approx344,1-174,1=170$ MeV."
+  }
+ }
+}
