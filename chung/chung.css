@@ -11,6 +11,7 @@ p{margin:.55em 0}a{color:inherit;text-underline-offset:3px}ul{margin:.4em 0;padd
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ke)}
 header .in{display:flex;align-items:center;gap:28px}
 .ve{display:flex;align-items:center;gap:8px;min-height:46px;text-decoration:none;color:var(--soft);white-space:nowrap}.ve:hover{color:var(--ink)}.ve svg{width:20px;height:20px;fill:currentColor}
+footer{padding-block:0 48px}footer .btn{display:inline-flex;align-items:center}
 .ten{font-weight:600;color:var(--tim);text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:4px;flex:1}
 nav a{display:flex;align-items:center;min-height:56px;white-space:nowrap;text-decoration:none;color:var(--soft)}
@@ -100,7 +101,7 @@ details{border-top:1px solid var(--ke)}aside .so{margin-bottom:20px}summary{curs
 .ex{padding-top:28px}.ex+.ex{margin-top:36px;border-top:2px solid var(--tim)}.ex h2{margin-bottom:10px}.ex h3{margin:20px 0 8px}
 @media(max-width:960px){#con,.ve span{display:none}.lo,.bai,.ct{grid-template-columns:minmax(0,1fr)}.dau .in{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.bai aside{position:static;max-height:none;padding-inline:4px}.jump{position:static;display:flex;flex-wrap:wrap;gap:6px}.jump a{border:1.5px solid var(--ke)}.ct{gap:28px}.gd{max-width:480px}}
 @media(max-width:700px){
- .ten,.ve span,#con{display:none}.ve{padding-inline:10px 4px}header .in{gap:0}#nen{padding:8px;min-width:38px}
+ .ten,.ve span,#con{display:none}.ve{padding-inline:10px 6px;color:var(--tim)}.ve svg{width:22px;height:22px}header .in{gap:0}#nen{padding:8px;min-width:38px}
  .dau .in{display:block;min-height:0;padding-block:22px 96px}.dau h1{font-size:19.5vw;position:relative;z-index:1}.dau h1 small{font-size:17px;margin-top:18px;max-width:10.5em;min-height:5.6em}.hinh{position:absolute;width:225px;right:-26px;bottom:52px;margin:0}
  .dau h1.chon{font-size:14.5vw}
  .lam{grid-template-columns:minmax(0,1fr);margin-top:-84px;padding:20px;border-radius:18px}.lam .row{margin-top:8px;gap:2px}
@@ -111,4 +112,4 @@ details{border-top:1px solid var(--ke)}aside .so{margin-bottom:20px}summary{curs
  .stmt{font-size:19.5px}.phach{grid-template-columns:minmax(0,1fr)}.phach>div+div{border:0;border-top:1.5px solid var(--tim)}.diem{text-align:start;padding-block:0;font-size:52px}.diem small{display:inline}
  .thanh{gap:8px}.thanh span{display:none}.thanh button,.thanh .btn{flex:1 1 auto;padding-inline:10px;font-size:15px}.stick{top:54px}.clock{font-size:26px}}
 @media(max-width:380px){nav a{font-size:13.5px}nav a span{padding:6px}}
-@media print{header,.thanh,aside,.to-giay,.row,.chk{display:none}.bai{display:block}}
+@media print{header,footer,.thanh,aside,.to-giay,.row,.chk{display:none}.bai{display:block}}
