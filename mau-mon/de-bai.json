@@ -1,0 +1,21 @@
+{
+ "ten": "Môn mẫu",
+ "bai": {
+  "b-1-1": {
+   "q": "Bài mẫu: vật chuyển động đều với tốc độ $5$ m/s trong $4$ s. Tính quãng đường.",
+   "s": "$s=vt=5\\cdot4=20$ m.",
+   "th": 10
+  },
+  "de-1-1": {
+   "q": "Câu mẫu: tính quãng đường khi $v=10$ m/s, $t=3$ s.",
+   "s": "4 điểm: Viết $s=vt$.\n6 điểm: $s=30$ m.",
+   "th": 10
+  },
+  "de-1-0": {
+   "ca": true,
+   "th": 10,
+   "q": "Bài 1 (10 điểm). Câu mẫu: tính quãng đường khi $v=10$ m/s, $t=3$ s.",
+   "s": "Bài 1:\n4 điểm: Viết $s=vt$.\n6 điểm: $s=30$ m."
+  }
+ }
+}

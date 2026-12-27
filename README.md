@@ -14,7 +14,8 @@ Trang tự ôn bài tập Vật lí hiện đại: chương 1 (Hạt và trườ
 
 - 102 bài tập có gợi ý, lời giải; bài tính số có ô kiểm tra đáp số
 - Công thức, cách làm và chỗ hay mất điểm theo 10 dạng bài
-- 3 đề thử tự luận tính giờ, có thang điểm từng bước
+- 3 đề thử tính giờ cho bài kiểm tra điều kiện (60 phút), có thang điểm từng bước
+- Mục cho bài thi kết thúc học phần (tự luận, đề đóng, 90 phút), chưa có nội dung
 - Lộ trình theo chặng, mỗi trạm một ngày, mở trạm là thấy bài cần làm
 - Trang đầu môn đưa ra ngay bài nên làm tiếp; tiến độ vẽ trên giản đồ không-thời gian, so với lịch 15 ngày
 - Bài trọng tâm đã nắm được nhắc làm lại sau 2 ngày, rồi 5 ngày
@@ -32,27 +33,32 @@ Vào Settings, Pages, chọn Deploy from a branch, nhánh `main`, thư mục `/ 
 
 | Tệp | Nội dung |
 |---|---|
-| `index.html`, `cac-mon.js` | Trang chọn môn và danh sách môn |
+| `index.html` | Trang chọn môn |
+| `cac-mon.js` | Danh sách môn: tên, các bài kiểm tra, hình thức, thời gian, ngày |
+| `chung/kiem-tra.js` | Bốn hình thức kiểm tra: bài tập, tự luận, thuyết trình, tiểu luận; các bước chuẩn bị mặc định |
+| `mau-mon/` | Môn mẫu để chép, không hiện ở trang chủ |
 | `chung/app.js` | Lộ trình, bài tập, công thức, đề thử, tiến độ |
 | `chung/nop.js` | Đọc bài nộp: ảnh, PDF, Word |
 | `chung/hinh.js`, `chung/chung.css` | Đầu trang có nút Học cao học cho mọi môn, hình minh hoạ, giao diện |
 | `chung/may-chu.js` | Địa chỉ máy chủ chấm |
 | `chung/tao-de-bai.js` | Tạo `de-bai.json` cho máy chủ chấm |
 | `<môn>/index.html` | Khung trang của môn |
-| `<môn>/mon.js` | Tên môn, ngày bắt đầu, ngày kiểm tra, các chặng của lộ trình |
+| `<môn>/mon.js` | Ngày bắt đầu, các chặng của lộ trình, câu hỏi lí thuyết |
 | `<môn>/c1.js`, `c2.js` | Đề, gợi ý, lời giải |
 | `<môn>/dang.js` | Các dạng bài kèm ngày học, công thức, đề thử |
 | `<môn>/de-bai.json` | Tạo tự động, không sửa tay |
 | `supabase/` | Máy chủ chấm bài và bảng đếm lượt |
 
-Sửa tệp `.js` hoặc `.css` nào thì tăng số `?v=` của tệp đó trong các `index.html`. Muốn đổi lịch, sửa `ngay` trong `dang.js` và các mốc trong `mon.js`.
+Sửa tệp `.js` hoặc `.css` nào thì tăng số `?v=` của tệp đó trong các `index.html`. Muốn đổi lịch, sửa `ngay` trong `dang.js` và các chặng trong `mon.js`; ngày kiểm tra sửa trong `cac-mon.js`.
 
 ## Thêm môn
 
-1. Chép thư mục `vat-li-hien-dai/` thành thư mục mới, thay nội dung `c1.js`, `c2.js`, `dang.js`, `mon.js` và tên môn trong `index.html`. Đặt `luu` khác các môn khác để tiến độ không lẫn nhau.
-2. Đứng trong thư mục đó chạy `node ../chung/tao-de-bai.js`.
-3. Thêm một dòng vào `cac-mon.js`.
-4. Thêm một dòng vào `MON` trong `supabase/functions/cham/index.ts` rồi triển khai lại hàm.
+1. Chép thư mục `mau-mon/` thành thư mục mới, tên chỉ gồm chữ thường không dấu, số và dấu gạch ngang.
+2. Thêm một mục vào `cac-mon.js`: tên môn và các bài kiểm tra. Mỗi bài kiểm tra chọn một `loai`: `bai-tap`, `tu-luan`, `thuyet-trinh`, `tieu-luan`.
+3. Sửa `ma` trong `mon.js`, tên môn trong `index.html`, rồi điền `noi-dung.js`. Phần nào môn không có thì bỏ trống, mục đó tự ẩn.
+4. Đứng trong thư mục môn chạy `node ../chung/tao-de-bai.js`. Máy chủ chấm tự nhận môn mới, không cần triển khai lại.
+
+Có `ngay` thì trang tự đếm ngược và xếp lộ trình; các bước làm thuyết trình, tiểu luận tự lùi ngày theo hạn.
 
 ## Chấm bài
 
