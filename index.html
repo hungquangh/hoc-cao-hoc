@@ -1,7 +1,24 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
 <title>Học cao học</title>
-<!-- Mới có một môn nên mở thẳng vào môn đó. Khi có môn thứ hai, thay bằng trang chọn môn. -->
-<script>location.replace("vat-li-hien-dai/"+location.hash)</script>
-<noscript><meta http-equiv="refresh" content="0;url=vat-li-hien-dai/"></noscript></head>
-<body><a href="vat-li-hien-dai/">Vật lí hiện đại</a></body></html>
+<meta name="description" content="Các môn ôn cao học: chọn môn để xem lộ trình, bài tập, công thức và đề thử.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lexend:wght@400;600&family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,400..700;1,400&display=swap">
+<link rel="stylesheet" href="chung/chung.css?v=3">
+<script>try{const n=localStorage.getItem("hch-nen");if(n)document.documentElement.dataset.theme=n}catch{}</script></head>
+<body>
+<script>/* link cũ dạng /#b-2-1 vẫn mở đúng bài */if(/^#(b-|de-|dang-|bai-tap|cong-thuc)/.test(location.hash))location.replace("vat-li-hien-dai/"+location.hash)</script>
+<header><div class="in"><a class="ten" href="./" style="display:block;flex:1;margin-left:-12px;padding:15px 12px">Học cao học</a><button id="nen" aria-label="Đổi nền sáng, tối" title="Đổi nền sáng, tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button></div></header>
+<div id="hero" class="dau"><div class="in"><h1 class="chon">Chọn môn<small>Mỗi môn có lộ trình theo ngày, bài tập, công thức và đề thử.</small></h1></div></div>
+<main class="in"><div class="mon" id="mon"></div><p class="soft">Các môn khác sẽ được thêm vào đây.</p></main>
+<script src="cac-mon.js?v=3"></script><script src="chung/hinh.js?v=3"></script>
+<script>
+document.querySelector('#hero .in').insertAdjacentHTML('beforeend',hinh(true));
+document.querySelector('#mon').innerHTML=CAC_MON.map(m=>{
+  let st={};try{st=JSON.parse(localStorage.getItem(m.luu+'-tien-do'))||{}}catch{}
+  const nam=Object.keys(st).filter(k=>k.startsWith('b-')&&st[k].s===2).length,n=new Date,[y,t,d]=(m.thi||'').split('-').map(Number);
+  const con=m.thi?Math.round((new Date(y,t-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5):null;
+  return `<section class="lam"><div><h2>${m.ten}</h2><p>${m.moTa}</p><p class="soft">${con==null?'':con>0?`Kiểm tra ${d}/${t}, còn ${con} ngày. `:con===0?'Kiểm tra hôm nay. ':'Đã kiểm tra. '}Đã nắm ${nam}/${m.soBai} bài.</p></div><div class="row"><a class="btn pri" href="${m.ma}/">Xem lộ trình</a></div></section>`}).join('');
+</script>
+</body></html>
