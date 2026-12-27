@@ -80,7 +80,7 @@ function ve(){
  if(hop.querySelector('[data-chac]'))return;
  const nutG=`<button class="gg">${G}Đăng nhập bằng Google</button>`,canh=trong?'<p class="bad">Google không cho đăng nhập trong Zalo, Facebook. Mở trang này bằng Chrome hoặc Safari rồi đăng nhập.</p>':'';
  hop.innerHTML=`<form method="dialog"><button class="dong" aria-label="Đóng">Đóng</button></form>${TK.uid?`<h2>${esc(ai.ten)}</h2><p class="soft">${esc(ai.email)}</p><p aria-live="polite">${TK.loiNhan()}</p>${het?canh+nutG:''}<div class="row"><button class="ra">Đăng xuất</button><button class="nho xoa">Xoá tài khoản và tiến độ</button></div>`
-  :`<h2>Lưu lộ trình của bạn</h2><p>Lộ trình, ngày kiểm tra và các bài đã nắm đi theo tài khoản, mở trên máy nào cũng có. Tiến độ đang có trên máy này sẽ được đưa vào tài khoản.</p>${canh}${nutG}<p class="soft sm">Trang chỉ nhận tên, email và ảnh đại diện từ Google. Không đăng nhập vẫn học được bình thường.</p>`}<p class="bad bao-loi" aria-live="polite">${loiGoogle&&!TK.uid?'Chưa đăng nhập được. Bạn thử lại nhé.':''}</p>`;
+  :`<h2>Lưu lộ trình của bạn</h2><p>Lộ trình, ngày kiểm tra và các bài đã nắm đi theo tài khoản, mở trên máy nào cũng có. Tiến độ đang có trên máy này sẽ được đưa vào tài khoản.</p>${canh}${nutG}<p class="soft sm">Trang chỉ nhận tên, email và ảnh đại diện từ Google. Không đăng nhập vẫn học được bình thường. <a href="${window.MON?'../':'./'}quyen-rieng-tu.html">Quyền riêng tư</a></p>`}<p class="bad bao-loi" aria-live="polite">${loiGoogle&&!TK.uid?'Chưa đăng nhập được. Bạn thử lại nhé.':''}</p>`;
  const gan=(s,f)=>{const e=$(s,hop);if(e)e.onclick=f};gan('.gg',vao);gan('.ra',ra);gan('.xoa',xoa);
 }
 nut.onclick=TK.mo;ve();
