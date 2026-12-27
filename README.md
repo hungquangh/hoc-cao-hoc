@@ -15,7 +15,9 @@ Trang tự ôn bài tập Vật lí hiện đại: chương 1 (Hạt và trườ
 - 102 bài tập có gợi ý, lời giải; bài tính số có ô kiểm tra đáp số
 - Công thức, cách làm và chỗ hay mất điểm theo 10 dạng bài
 - 3 đề thử tự luận tính giờ, có thang điểm từng bước
-- Lịch ôn 15 ngày và tiến độ trên dải quang phổ vạch, mỗi vạch là một bài
+- Trang đầu đưa ra ngay bài nên làm tiếp; tiến độ vẽ trên giản đồ không-thời gian, so với lịch 15 ngày
+- Bài trọng tâm đã nắm được nhắc làm lại sau 2 ngày, rồi 5 ngày
+- Che công thức để tự kiểm tra; nền sáng và nền tối
 
 ## Chạy trên máy
 
@@ -31,7 +33,7 @@ Trong `vat-li-hien-dai/`, trừ `supabase/` ở gốc:
 
 | Tệp | Nội dung |
 |---|---|
-| `index.html` | Khung trang và giao diện |
+| `index.html` | Khung trang và giao diện; sửa tệp `.js` nào thì tăng số `?v=` ở cuối trang |
 | `app.js` | Điều hướng, tiến độ, đề thử, kiểm tra đáp số |
 | `c1.js`, `c2.js` | Đề, gợi ý, lời giải của từng chương |
 | `dang.js` | 10 dạng bài, lịch ôn, công thức, đề thử |
