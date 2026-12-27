@@ -10,10 +10,14 @@ window.LOAI={
   ['Chốt đề tài và phạm vi',28],['Tìm và đọc tài liệu, ghi nguồn đầy đủ',21],['Viết đề cương chi tiết',17],['Viết bản nháp phần nội dung',10],
   ['Viết mở đầu và kết luận',7],['Kiểm tra trích dẫn và danh mục tài liệu tham khảo',5],['Sửa lập luận, câu chữ, số liệu',3],['Trình bày đúng mẫu của trường, xuất file',2],['Nộp bài',0]]}
 };
+/* người đang đăng nhập trên máy này và ngăn lưu của người đó; phần đăng nhập nằm ở tai-khoan.js */
+window.TK={uid:(()=>{try{return localStorage.getItem('hch-uid')||''}catch{return''}})(),dau:luu=>TK.uid?`${luu}@${TK.uid}-`:luu+'-'};
 {
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},nay=()=>{const t=new Date;return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 window.KT={
  day,
+ /* ngày tự đặt của người học đè lên ngày gốc; k.goc giữ ngày gốc */
+ apLich:()=>{for(const m of CAC_MON){let l;try{l=JSON.parse(localStorage.getItem(TK.dau(m.luu)+'tien-do'))?.lich}catch{}m.lich=l||{};for(const k of m.kiemTra){k.goc??=k.ngay;k.ngay=l?.ngay?.[k.ma]||k.goc}}},
  con:k=>k.ngay?Math.round((day(k.ngay)-nay())/864e5):null,
  /* bài kiểm tra đang nhắm tới: bài có ngày gần nhất chưa qua, không có thì bài đã qua gần nhất */
  nham:ds=>{const a=ds.filter(k=>k.ngay).sort((x,y)=>x.ngay<y.ngay?-1:1);return a.find(k=>KT.con(k)>=0)||a.at(-1)||null},
@@ -22,5 +26,6 @@ window.KT={
  /* các bước chuẩn bị kèm ngày nên xong */
  viec:k=>(k.viec||LOAI[k.loai].viec||[]).map(([ten,truoc],i)=>{let ngay='';if(k.ngay&&truoc!=null){const d=day(k.ngay);d.setDate(d.getDate()-truoc);ngay=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}return{id:`v-${k.ma}-${i+1}`,ten,ngay,k}})
 };
+KT.apLich();
 if(window.MON)Object.assign(MON,CAC_MON.find(m=>m.ma===MON.ma),MON);
 }

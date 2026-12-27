@@ -76,3 +76,13 @@ Máy chủ là Edge Function `cham` trên Supabase, dùng chung cho nhiều môn
 
 - Tiến độ lưu trong trình duyệt đang dùng, không đồng bộ giữa các máy.
 - Đề của 102 bài lấy từ giáo trình Vật lí hiện đại dùng trong học phần; quyền đối với phần đó thuộc về tác giả giáo trình. Ba đề thử là tự soạn, cấu trúc đề là giả định.
+
+## Tài khoản và lộ trình riêng
+
+Đăng nhập Google qua Supabase Auth (`chung/tai-khoan.js`), không bắt buộc. Nút đăng nhập chỉ hiện khi máy chủ đã bật Google.
+
+- Bảng `tien_do` lưu tiến độ, bước đã làm và ngày tự đặt. Mỗi người chỉ đọc được dòng của mình; ghi qua hàm `ghi_tien_do`, bản mới hơn thắng. Bản nháp và ảnh bài làm chỉ nằm trên máy người học.
+- "Đặt ngày của tôi" lưu thành mục `lich`; lịch soạn sẵn co giãn theo khoảng ngày đó.
+- Người học tự xoá được tài khoản, tiến độ xoá theo.
+
+Bật đăng nhập trong Supabase: Authentication → Sign In / Providers → Google (Client ID, Client Secret tạo ở Google Cloud; Authorized redirect URI là `https://arqcedpbszkfzvhgfyqr.supabase.co/auth/v1/callback`), và Authentication → URL Configuration (Site URL `https://hungquangh.github.io/hoc-cao-hoc/`, Redirect URLs `https://hungquangh.github.io/hoc-cao-hoc/**`). Client Secret chỉ dán vào Supabase, không đưa vào kho.
