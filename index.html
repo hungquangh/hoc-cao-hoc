@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lexend:wght@400;600&family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,400..700;1,400&display=swap">
-<link rel="stylesheet" href="chung/chung.css?v=4">
+<link rel="stylesheet" href="chung/chung.css?v=5">
 <script>try{const n=localStorage.getItem("hch-nen");if(n)document.documentElement.dataset.theme=n}catch{}</script></head>
 <body>
 <script>/* link cũ dạng /#b-2-1 vẫn mở đúng bài */if(/^#(b-|de-|dang-|bai-tap|cong-thuc)/.test(location.hash))location.replace("vat-li-hien-dai/"+location.hash)</script>
-<header><div class="in"><a class="ten" href="./" style="display:block;flex:1;margin-left:-12px;padding:15px 12px">Học cao học</a><button id="nen" aria-label="Đổi nền sáng, tối" title="Đổi nền sáng, tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button></div></header>
+<header></header>
 <div id="hero" class="dau"><div class="in"><h1 class="chon">Chọn môn<small>Mỗi môn có lộ trình theo ngày, bài tập, công thức và đề thử.</small></h1></div></div>
 <main class="in"><div class="mon" id="mon"></div><p class="soft">Các môn khác sẽ được thêm vào đây.</p></main>
-<script src="cac-mon.js?v=3"></script><script src="chung/hinh.js?v=3"></script>
+<script src="cac-mon.js?v=3"></script><script src="chung/hinh.js?v=5"></script>
 <script>
 document.querySelector('#hero .in').insertAdjacentHTML('beforeend',hinh(true));
 document.querySelector('#mon').innerHTML=CAC_MON.map(m=>{

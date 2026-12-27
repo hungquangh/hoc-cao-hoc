@@ -35,7 +35,7 @@ Vào Settings, Pages, chọn Deploy from a branch, nhánh `main`, thư mục `/ 
 | `index.html`, `cac-mon.js` | Trang chọn môn và danh sách môn |
 | `chung/app.js` | Lộ trình, bài tập, công thức, đề thử, tiến độ |
 | `chung/nop.js` | Đọc bài nộp: ảnh, PDF, Word |
-| `chung/hinh.js`, `chung/chung.css` | Hình minh hoạ, giao diện |
+| `chung/hinh.js`, `chung/chung.css` | Đầu trang có nút Học cao học cho mọi môn, hình minh hoạ, giao diện |
 | `chung/may-chu.js` | Địa chỉ máy chủ chấm |
 | `chung/tao-de-bai.js` | Tạo `de-bai.json` cho máy chủ chấm |
 | `<môn>/index.html` | Khung trang của môn |
