@@ -82,7 +82,9 @@ Máy chủ là Edge Function `cham` trên Supabase, dùng chung cho nhiều môn
 Đăng nhập Google qua Supabase Auth (`chung/tai-khoan.js`), không bắt buộc. Nút đăng nhập chỉ hiện khi máy chủ đã bật Google.
 
 - Bảng `tien_do` lưu tiến độ, bước đã làm và ngày tự đặt. Mỗi người chỉ đọc được dòng của mình; ghi qua hàm `ghi_tien_do`, bản mới hơn thắng. Bản nháp và ảnh bài làm chỉ nằm trên máy người học.
-- "Đặt ngày của tôi" lưu thành mục `lich`; lịch soạn sẵn co giãn theo khoảng ngày đó.
+- "Đặt lộ trình của tôi" lưu thành mục `lich`: `bd` ngày bắt đầu, `ngay` ngày kiểm tra, `muc` mức điểm (7, 8.5; bỏ trống là 10), `bo` các dạng bỏ qua, `nghi` các thứ nghỉ (0 là chủ nhật), `lt` thứ tự và ngày từng dạng.
+- Mức điểm chọn bài theo cờ của bài: 7 là bài trọng tâm (`c`), 8,5 thêm bài thường, 10 thêm bài khó (`s`). Môn mới có cờ là dùng được ngay.
+- Không có `lt` thì lịch soạn sẵn co giãn theo khoảng ngày; có `lt` thì bài rải theo thứ tự riêng và đề thử dồn về mấy ngày cuối.
 - Người học tự xoá được tài khoản, tiến độ xoá theo.
 
 Bật đăng nhập trong Supabase: Authentication → Sign In / Providers → Google (Client ID, Client Secret tạo ở Google Cloud; Authorized redirect URI là `https://arqcedpbszkfzvhgfyqr.supabase.co/auth/v1/callback`), và Authentication → URL Configuration (Site URL `https://hungquangh.github.io/hoc-cao-hoc/`, Redirect URLs `https://hungquangh.github.io/hoc-cao-hoc/**`). Client Secret chỉ dán vào Supabase, không đưa vào kho.

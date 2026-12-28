@@ -45,12 +45,42 @@ const diem2=x=>Math.round(x*100)/100,diemCau=c=>diem2(c.b.reduce((s,x)=>s+x[0],0
 const sd=x=>String(x).replace('.',','),deCua=d=>KIEM.find(k=>k.ma===d.kt)||KIEM.find(k=>LOAI[k.loai].thi);
 const diff=(a,b)=>Math.round((b-a)/864e5);
 const today=()=>{const t=new Date;return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+for(const d of Object.values(DANG))d.goc=d.ngay;
 for(const d of [...Object.values(DANG),...DE])d.ngay=doi(d.ngay);
 for(const k in MON.tach)MON.tach[k]=doi(MON.tach[k]);for(const c of MON.chang||[])c.tu=doi(c.tu);
 /* môn chưa xếp ngày cho dạng nào: chia đều các dạng, để dành mấy ngày cuối làm đề thử */
 if(THI&&BAI.length&&!Object.values(DANG).some(d=>d.ngay)){const T=diff(D0,THI),ds=Object.values(DANG),de=DE.filter(d=>!d.ngay&&deCua(d)===NHAM),cuoi=Math.min(de.length,Math.floor(T/4));
   ds.forEach((d,i)=>d.ngay=cong(D0,Math.floor(i*Math.max(T-cuoi,1)/ds.length)));de.slice(0,cuoi).forEach((d,i)=>d.ngay=cong(THI,i-cuoi))}
-for(const b of BAI)b.ngay=!b.core&&MON.tach?.[b.dang]||DANG[b.dang].ngay;
+/* mức điểm hướng tới quyết định lượng bài; dạng bỏ qua và bài ngoài mức thì không vào lộ trình (vẫn có trong Bài tập) */
+const MUC=[[7,'bài trọng tâm',b=>b.core],[8.5,'thêm bài thường, chưa cần bài khó',b=>b.core||!b.kho],[10,'làm hết, cả bài khó',()=>true]];
+const mucCua=m=>MUC.find(x=>x[0]===m)||MUC[2],MUC_TOI=mucCua(LICH.muc),BO=new Set(Array.isArray(LICH.bo)?LICH.bo:[]);
+const laNgay=n=>/^\d{4}-\d\d-\d\d$/.test(n)&&!isNaN(day(n)),trong=(b,m,bo)=>mucCua(m)[2](b)&&!bo.has(b.dang);
+for(const b of BAI)b.hoc=trong(b,LICH.muc,BO);
+if(!BAI.some(b=>b.hoc))for(const b of BAI)b.hoc=true;
+const HOC=BAI.filter(b=>b.hoc),NGHI=Array.isArray(LICH.nghi)?LICH.nghi:[],ngayThi=(KC||NHAM)?.ngay;
+/* các ngày học trong [a,z), trừ thứ nghỉ (0 là chủ nhật) */
+const ngayHoc=(a,z,nghi)=>{const o=[];for(let d=a;d<z;d=cong(day(d),1))if(!nghi.includes(day(d).getDay()))o.push(d);return o};
+/* những ngày cuối để làm đề thử */
+const ngayDe=(bd,thi,nghi)=>{const n=Math.min(DE.filter(d=>deCua(d).ngay===thi||deCua(d)===(KC||NHAM)).length,Math.floor(songay(bd,thi)/4));return n>0?ngayHoc(bd,thi,nghi).slice(-n):[]};
+/* chia các dạng vào khoảng ngày theo số bài chưa nắm; dạng đã ghim thì giữ ngày */
+const chiaDeu=(ds,bd,thi,nghi,nang)=>{
+  const nay=key(today()),a=nay>bd&&nay<thi?nay:bd,het=ngayDe(bd,thi,nghi)[0]||thi;let ng=ngayHoc(a,het>a?het:thi,nghi);if(!ng.length)ng=[a];
+  /* dạng đã nắm hết ở những ngày trước thì để yên chỗ cũ */
+  const tu=ds.filter(x=>!x.ghim&&(nang(x.k)||!(x.ngay>=bd&&x.ngay<a))),T=tu.reduce((t,x)=>t+nang(x.k),0)||1;let da=0;
+  for(const x of tu){x.ngay=ng[Math.min(ng.length-1,Math.floor(da/T*ng.length+1e-9))];da+=nang(x.k)}
+};
+/* lộ trình tự xếp: LICH.lt=[[dạng, ngày bắt đầu, 1 nếu tự chọn ngày], …] */
+const LT=(Array.isArray(LICH.lt)?LICH.lt:[]).filter(x=>Array.isArray(x)&&DANG[x[0]]&&laNgay(x[1])),RIENG=!!(LT.length&&THI&&ngayThi);
+if(RIENG){
+  MON.tach=null;const bd=BD||dau,de=ngayDe(bd,ngayThi,NGHI),cua=DE.filter(d=>deCua(d)===(KC||NHAM));cua.forEach((d,i)=>d.ngay=de[i-cua.length+de.length]);
+  for(const k in DANG)DANG[k].ngay=LT.find(x=>x[0]===k)?.[1]||(HOC.some(b=>b.dang===k)?LT.at(-1)[1]:undefined);
+  /* dạng kéo dài nhiều ngày thì rải bài ra, mỗi ngày ít nhất chừng 4 bài, trọng tâm trước */
+  const moc=[...new Set(HOC.map(b=>DANG[b.dang].ngay))].sort();
+  for(const k in DANG){const a=HOC.filter(b=>b.dang===k).sort((x,y)=>y.core-x.core);if(!a.length)continue;
+    const d=DANG[k].ngay,sau=moc.find(x=>x>d)||(de[0]>d?de[0]:ngayThi),ng=ngayHoc(d,sau,NGHI);if(!ng.length)ng.push(d);const n=Math.min(ng.length,Math.ceil(a.length/4));
+    a.forEach((b,i)=>b.ngay=ng[Math.floor(Math.floor(i*n/a.length)*ng.length/n)])}
+  MON.chang=[{ten:'Lộ trình của tôi',tu:key(D0)},...(de[0]?[{ten:'Thi thử và sửa bài',tu:de[0]}]:[])];
+}else for(const b of HOC)b.ngay=!b.core&&MON.tach?.[b.dang]||DANG[b.dang].ngay;
 const dm=s=>{const d=day(s);return d.getDate()+'/'+(d.getMonth()+1)};
 
 /* ---------- lưu tiến độ: máy này + tài khoản (nếu có) ---------- */
@@ -60,7 +90,7 @@ let ST=load(L+'tien-do',{}),nhap=load(L+'nhap',{});
 const st=id=>ST[id]?.s||0;
 /* ôn lại giãn cách, chỉ cho bài trọng tâm: 2 ngày sau lần nắm đầu, rồi 5 ngày sau lần nữa */
 const HEN=[0,2,5];
-const denHan=b=>{const v=ST[b.id];if(!b.core||v?.s!==2||(v.n||1)>2||!THI||today()>=THI)return false;const d=new Date(v.t);return diff(new Date(d.getFullYear(),d.getMonth(),d.getDate()),today())>=HEN[v.n||1]};
+const denHan=b=>{const v=ST[b.id];if(!b.hoc||!b.core||v?.s!==2||(v.n||1)>2||!THI||today()>=THI)return false;const d=new Date(v.t);return diff(new Date(d.getFullYear(),d.getMonth(),d.getDate()),today())>=HEN[v.n||1]};
 const set=(id,v)=>{ST[id]={...v,t:Date.now()};store(L+'tien-do',ST);TK.day(id)};
 const note=()=>{const e=$('#sync');if(!e)return;e.textContent=TK.loiNhan()+' ';if(TK.moDuoc()){const b=document.createElement('button');b.className='nho';b.textContent='Đăng nhập để giữ trên mọi máy';b.onclick=TK.mo;e.append(b)}};
 TK.khiBao=note;
@@ -161,10 +191,10 @@ Chấm trên thang ${g.th}. Chấp nhận cách giải khác nếu đúng. Chỗ
 
 /* ---------- giản đồ không-thời gian: sang phải là số bài đã nắm, lên trên là ngày; nét đứt là lịch, nét liền là bạn ---------- */
 function gianDo(){
-  const W=440,H=330,L=44,B=290,cw=370,ch=252,n=BAI.length,T=diff(D0,THI),X=b=>L+b/n*cw,Y=d=>B-d/T*ch;
+  const W=440,H=330,L=44,B=290,cw=370,ch=252,n=HOC.length,T=diff(D0,THI),X=b=>L+b/n*cw,Y=d=>B-d/T*ch;
   const luc=id=>{const t=new Date(ST[id].d||ST[id].t);return Math.max(0,diff(D0,new Date(t.getFullYear(),t.getMonth(),t.getDate())))};
-  const now=Math.max(0,Math.min(T,diff(D0,today()))),nam=BAI.filter(b=>st(b.id)===2).map(b=>luc(b.id));
-  const lich=[[0,0]];for(let d=0;d<T;d++)lich.push([BAI.filter(b=>diff(D0,day(b.ngay))<=d).length,d+1]);
+  const now=Math.max(0,Math.min(T,diff(D0,today()))),nam=HOC.filter(b=>st(b.id)===2).map(b=>luc(b.id));
+  const lich=[[0,0]];for(let d=0;d<T;d++)lich.push([HOC.filter(b=>diff(D0,day(b.ngay))<=d).length,d+1]);
   const ban=[[0,0]];for(let d=0;d<now;d++)ban.push([nam.filter(x=>x<=d).length,d+1]);ban.push([nam.length,Math.min(T,now+.5)]);
   const p=a=>a.map(([b,d])=>X(b).toFixed(1)+','+Y(d).toFixed(1)).join(' '),[bx,by]=ban.at(-1),phai=bx<n*.6;
   return `<svg class="gd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Đã nắm ${nam.length} trên ${n} bài. Đường nét đứt là lịch, đường liền là tiến độ của bạn.">
@@ -186,8 +216,8 @@ const oSo=(b,nay)=>`<a href="#${b.id}" id="n-${b.id}" class="${b.core?'tt ':''}s
 /* việc của hôm nay, theo thứ tự nên làm */
 function viec(){
   const k=key(today()),ct=(x,y)=>y.core-x.core;
-  const nay=BAI.filter(b=>b.ngay===k).sort(ct),on=BAI.filter(denHan).sort((x,y)=>ST[x.id].t-ST[y.id].t).slice(0,5);
-  const lai=BAI.filter(b=>st(b.id)===1&&b.ngay!==k),no=BAI.filter(b=>!st(b.id)&&b.ngay<k).sort(ct);
+  const nay=HOC.filter(b=>b.ngay===k).sort(ct),on=HOC.filter(denHan).sort((x,y)=>ST[x.id].t-ST[y.id].t).slice(0,5);
+  const lai=HOC.filter(b=>st(b.id)===1&&b.ngay!==k),no=HOC.filter(b=>!st(b.id)&&b.ngay<k).sort(ct);
   const chua=nay.filter(b=>st(b.id)!==2);
   return{nay,on,lai,no,hang:[...chua.filter(b=>!st(b.id)),...on,...lai,...chua.filter(b=>st(b.id)),...no]};
 }
@@ -195,25 +225,69 @@ let bo=0;
 const viecTiep=()=>VIEC.filter(w=>!st(w.id)&&(!w.k.ngay||KT.con(w.k)>=0)).sort((x,y)=>(x.ngay||'9')<(y.ngay||'9')?-1:(x.ngay||'9')>(y.ngay||'9')?1:0)[0];
 const lamBai=(b,khac)=>`<div><h2>Bài ${b.so}</h2><div class="stmt">${para(b.q)}</div>${denHan(b)?'<p class="soft">Bài này đã nắm, nay tới hạn làm lại cho nhớ lâu.</p>':''}</div><div class="row"><a class="btn pri" href="#${b.id}">Làm bài này</a>${khac?'<button class="nho" id="khac">Đổi bài khác</button>':''}</div>`;
 const lamViec=w=>`<div><h2>${w.k.ten}</h2><p class="stmt">Việc tiếp theo: ${chu1(esc(w.ten))}.</p></div><div class="row"><a class="btn pri" href="#kt-${w.k.ma}">Mở các bước</a></div>`;
-const cacKT=()=>KIEM.length?`<section><h2>Các bài kiểm tra</h2><ul class="ktra">${KIEM.map(k=>{const v=KT.viec(k),d=v.filter(w=>st(w.id)).length;return `<li><a href="#kt-${k.ma}"><b>${k.ten}</b><span>${KT.hinhThuc(k)}</span><span class="soft">${v.length?`Xong ${d}/${v.length} bước, `:''}${KT.khiNao(k)}</span></a></li>`}).join('')}</ul><button id="dat-ngay">Đặt ngày của tôi</button></section>`:'';
+const cacKT=(nut=true)=>KIEM.length?`<section><h2>Các bài kiểm tra</h2><ul class="ktra">${KIEM.map(k=>{const v=KT.viec(k),d=v.filter(w=>st(w.id)).length;return `<li><a href="#kt-${k.ma}"><b>${k.ten}</b><span>${KT.hinhThuc(k)}</span><span class="soft">${v.length?`Xong ${d}/${v.length} bước, `:''}${KT.khiNao(k)}</span></a></li>`}).join('')}</ul>${nut?'<button id="dat-ngay">Đặt lộ trình của tôi</button>':''}</section>`:'';
+/* đích đang hướng tới, so với đề thử gần nhất */
+const dich=()=>{const d=DE.map((_,i)=>ST['de-'+(i+1)]).filter(r=>r?.d!=null).sort((x,y)=>y.t-x.t)[0],thieu=d&&diem2(MUC_TOI[0]-d.d);
+  return `<div class="dich"><div>${BAI.length?`<b>Hướng tới ${sd(MUC_TOI[0])} điểm</b><p class="soft sm">${HOC.length} bài trong lộ trình.${d?` Đề thử gần nhất ${sd(d.d)} điểm, ${thieu>0?`còn thiếu ${sd(thieu)}`:'đã đạt đích'}.`:''}</p>`:'<b>Lộ trình của bạn</b>'}</div><button id="dat-ngay">Đặt lộ trình của tôi</button></div>`};
 const ganLich=()=>{const b=$('#dat-ngay');if(b)b.onclick=datNgay};
-/* ngày riêng của người học: lưu như một mục tiến độ tên "lich" nên cũng theo tài khoản */
+/* lộ trình riêng của người học: ngày, mức điểm, ngày nghỉ, thứ tự dạng. Lưu như một mục tiến độ tên "lich" nên cũng theo tài khoản */
 function datNgay(){
-  const h=document.createElement('dialog');h.className='hop';const doi=LICH.bd||Object.keys(LICH.ngay||{}).length;
-  h.innerHTML=`<h2>Đặt ngày của tôi</h2><p class="soft">Các bài sẽ chia lại cho vừa khoảng ngày bạn chọn. Bài đã nắm vẫn giữ.</p><form><label>Ngày bắt đầu ôn<input type="date" name="bd" value="${THI?dau:key(today())}"></label>${KIEM.map(k=>`<label>${k.ten}<input type="date" name="k-${k.ma}" value="${k.ngay}"></label>`).join('')}<p class="bad" aria-live="polite"></p><div class="row"><button class="pri">Lưu ngày</button><button type="button" class="huy">Huỷ</button>${doi?'<button type="button" class="nho goc">Về lịch gốc</button>':''}</div></form>`;
+  const h=document.createElement('dialog');h.className='hop rong';h.setAttribute('aria-labelledby','hop-ten');
+  const goc=LICH.bd||Object.keys(LICH.ngay||{}).length||LICH.muc||LICH.lt||BO.size||NGHI.length;
+  let sua=RIENG;const ds=Object.keys(DANG).map(k=>({k,on:!BO.has(k),ngay:DANG[k].ngay||'',ghim:!!LT.find(x=>x[0]===k)?.[2]})).sort((x,y)=>(x.ngay||'9')<(y.ngay||'9')?-1:(x.ngay||'9')>(y.ngay||'9')?1:0);
+  const co=BAI.length>0,dem=m=>BAI.filter(mucCua(m)[2]).length;
+  h.innerHTML=`<h2 id="hop-ten">Lộ trình của tôi</h2><p class="soft">Chỉ thay đổi lộ trình của bạn. Bài đã nắm vẫn giữ.</p><form>
+  <div class="doi"><label>Ngày bắt đầu ôn<input type="date" name="bd" value="${THI?dau:key(today())}"></label>${KIEM.map(k=>`<label>${k.ten}<input type="date" name="k-${k.ma}" value="${k.ngay}"></label>`).join('')}</div>
+  ${co?`<fieldset><legend>Mức điểm hướng tới</legend><div class="muc">${MUC.map(m=>`<label><input type="radio" name="muc" value="${m[0]}"${m===MUC_TOI?' checked':''}><b>${sd(m[0])} điểm</b><span>${dem(m[0])} bài: ${m[1]}</span></label>`).join('')}</div><p class="soft sm">Mức điểm chọn lượng bài nên làm, không phải lời hứa về điểm thi.</p></fieldset>
+  <fieldset><legend>Ngày nghỉ trong tuần</legend><div class="thu">${[1,2,3,4,5,6,0].map(t=>`<label><input type="checkbox" name="nghi" value="${t}"${NGHI.includes(t)?' checked':''}><span>${t?'T'+(t+1):'CN'}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Các dạng bài</legend><p class="soft sm">Bỏ chọn dạng không học, đổi thứ tự hoặc tự chọn ngày bắt đầu. Dạng nào bạn tự chọn ngày thì giữ nguyên ngày đó, các dạng còn lại tự chia theo số bài.</p><ol class="xep"></ol><button type="button" class="chia">Chia đều lại từ đầu</button></fieldset><p class="tom" aria-live="polite"></p>`:''}
+  <p class="bad" aria-live="assertive"></p><div class="row"><button class="pri">Lưu lộ trình</button><button type="button" class="huy">Huỷ</button>${goc?'<button type="button" class="nho goc">Về lộ trình gốc</button>':''}</div></form>`;
   document.body.append(h);h.onclose=()=>h.remove();h.onclick=e=>{if(e.target===h)h.close()};$('.huy',h).onclick=()=>h.close();
+  const form=$('form',h),loi=t=>{$('.bad',h).textContent=t};
+  const doc=()=>{const f=new FormData(form),ngay={};for(const k of KIEM){const v=f.get('k-'+k.ma);if(v&&v!==k.goc)ngay[k.ma]=v}
+    const kt=KC||KIEM.find(k=>LOAI[k.loai].thi&&(ngay[k.ma]||k.goc))||NHAM;return{bd:f.get('bd'),ngay,muc:+f.get('muc')||10,nghi:f.getAll('nghi').map(Number),kt,thi:kt?ngay[kt.ma]||kt.goc:''}};
+  const soBai=(k,m,chua)=>BAI.filter(b=>b.dang===k&&mucCua(m)[2](b)&&!(chua&&st(b.id)===2)).length;
+  const ve=()=>{const o=$('.xep',h);if(!o)return;const v=doc(),coNgay=v.bd&&v.thi&&v.bd<v.thi;
+    o.innerHTML=ds.map((x,i)=>`<li class="${x.on?'':'tat'}"><label class="ten"><input type="checkbox" data-on="${i}"${x.on?' checked':''}><span>${DANG[x.k].ten} <small>${soBai(x.k,v.muc)} bài</small></span></label>${coNgay?`<input type="date" data-ngay="${i}" value="${x.ngay||''}" min="${v.bd}" max="${v.thi}" aria-label="Ngày bắt đầu ${DANG[x.k].ten}"${x.on?'':' disabled'}>`:''}<span class="nut2"><button type="button" data-len="${i}" aria-label="Đưa ${DANG[x.k].ten} lên trước"${i?'':' disabled'}>↑</button><button type="button" data-xuong="${i}" aria-label="Đưa ${DANG[x.k].ten} xuống sau"${i<ds.length-1?'':' disabled'}>↓</button></span></li>`).join('');
+    tom(v,coNgay)};
+  const tom=(v,coNgay)=>{const c=ds.filter(x=>x.on).reduce((n,x)=>n+soBai(x.k,v.muc,true),0);let t=`Còn ${c} bài chưa nắm`;
+    if(coNgay){const nay=key(today()),a=nay>v.bd&&nay<v.thi?nay:v.bd,de=ngayDe(v.bd,v.thi,v.nghi)[0],n=ngayHoc(a,de>a?de:v.thi,v.nghi).length;t+=n?`, ${n} ngày học${de>a?' trước khi làm đề thử':''}: khoảng ${Math.ceil(c/n)} bài mỗi ngày`:', không còn ngày học nào'}
+    $('.tom',h).textContent=t+'.'};
+  /* chia lại những dạng chưa tự chọn ngày */
+  const xep=()=>{const v=doc();if(v.bd&&v.thi&&v.bd<v.thi&&songay(v.bd,v.thi)<=400){
+    if(sua)chiaDeu(ds.filter(x=>x.on),v.bd,v.thi,v.nghi,k=>soBai(k,v.muc,true));
+    else if(KC&&MON.batDau&&ds.some(x=>DANG[x.k].goc))for(const x of ds)x.ngay=v.bd===MON.batDau&&v.thi===KC.goc?DANG[x.k].goc:cong(day(v.bd),Math.floor(songay(MON.batDau,DANG[x.k].goc)*songay(v.bd,v.thi)/songay(MON.batDau,KC.goc)));
+    else chiaDeu(ds,v.bd,v.thi,[],()=>1)}
+    ve()};
+  if(co){ve();
+    form.addEventListener('change',e=>{const t=e.target,d=t.dataset;loi('');
+      if(d.on){ds[d.on].on=t.checked;sua=true;xep();$(`[data-on="${d.on}"]`,h).focus()}
+      else if(d.ngay){ds[d.ngay].ngay=t.value;ds[d.ngay].ghim=!!t.value;sua=true;const v=doc();tom(v,true)}
+      else{if(t.name==='nghi')sua=true;xep()}});
+    $('.xep',h).onclick=e=>{const b=e.target.closest('button');if(!b)return;const len=b.dataset.len!=null,i=+(b.dataset.len??b.dataset.xuong),j=i+(len?-1:1);[ds[i],ds[j]]=[ds[j],ds[i]];ds[i].ghim=ds[j].ghim=false;sua=true;xep();
+      const x=$(`[data-${len?'len':'xuong'}="${j}"]`,h);(x.disabled?$(`[data-${len?'xuong':'len'}="${j}"]`,h):x).focus()};
+    $('.chia',h).onclick=()=>{for(const x of ds)x.ghim=false;sua=true;xep()}}
   const luu=v=>{set('lich',v);location.hash='';location.reload()};
   const g=$('.goc',h);if(g)g.onclick=()=>luu({});
-  $('form',h).onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),bd=f.get('bd'),ngay={};for(const k of KIEM){const v=f.get('k-'+k.ma);if(v&&v!==k.goc)ngay[k.ma]=v}
+  form.noValidate=true;
+  form.onsubmit=e=>{e.preventDefault();const{bd,ngay,muc,nghi,thi}=doc();
     const moi=KIEM.map(k=>[k,ngay[k.ma]||k.goc]).filter(x=>x[1]),sai=moi.find(([k,v])=>LOAI[k.loai].thi&&bd&&v<=bd);
-    if(sai&&(!KC||sai[0]===KC))return void($('.bad',h).textContent=`${sai[0].ten} phải sau ngày bắt đầu ôn.`);
-    if(moi.some(([,v])=>bd&&songay(bd,v)>400))return void($('.bad',h).textContent='Khoảng ngày dài quá một năm. Kiểm tra lại năm.');
-    luu({...(bd&&bd!==MON.batDau?{bd}:{}),ngay})};
+    if(sai&&(!KC||sai[0]===KC))return loi(`${sai[0].ten} phải sau ngày bắt đầu ôn.`);
+    if(moi.some(([,v])=>bd&&songay(bd,v)>400))return loi('Khoảng ngày dài quá một năm. Kiểm tra lại năm.');
+    const chon=ds.filter(x=>x.on);
+    if(co&&!chon.some(x=>soBai(x.k,muc)))return loi('Chọn ít nhất một dạng bài có bài ở mức điểm này.');
+    if(co&&nghi.length===7)return loi('Chừa lại ít nhất một ngày học trong tuần.');
+    const v={...(bd&&bd!==MON.batDau?{bd}:{}),ngay};if(muc!==10)v.muc=muc;
+    const bo=ds.filter(x=>!x.on).map(x=>x.k);if(bo.length)v.bo=bo;if(nghi.length)v.nghi=nghi;
+    if(co&&sua&&thi&&bd){
+      const lech=chon.find(x=>!x.ngay||x.ngay<bd||x.ngay>=thi);if(lech)return loi(`Ngày của "${DANG[lech.k].ten}" phải từ ${dm(bd)} đến trước ${dm(thi)}.`);
+      v.lt=chon.sort((x,y)=>x.ngay<y.ngay?-1:x.ngay>y.ngay?1:0).map(x=>x.ghim?[x.k,x.ngay,1]:[x.k,x.ngay])}
+    luu(v)};
   h.showModal();
 }
 /* môn chưa có ngày kiểm tra nào: không xếp lịch, chỉ đưa việc nên làm và các dạng bài */
 function chuaNgay(){
-  const next=BAI.filter(b=>st(b.id)!==2).sort((x,y)=>y.core-x.core),w=viecTiep();
+  const next=HOC.filter(b=>st(b.id)!==2).sort((x,y)=>y.core-x.core),w=viecTiep();
   hero.hidden=false;hero.innerHTML=`<div class="in"><h1 class="mot">${MON.ten}<small>Chưa có ngày kiểm tra. Có ngày rồi lộ trình sẽ xếp theo từng ngày.</small></h1>${hinh(true)}</div>`;
   main.innerHTML=`<section class="lam">${next[0]?lamBai(next[bo%next.length],next.length>1):w?lamViec(w):'<div><h2>Chưa có nội dung ôn</h2><p class="stmt">Bài tập và đề thử sẽ được thêm sau.</p></div>'}</section><div class="lo"><div>${BAI.length?`<section><h2>Các dạng bài</h2>${banDo()}</section>`:''}</div><div>${cacKT()}<p class="soft sm" id="sync"></p></div></div>`;
   note();ganLich();const kh=$('#khac');if(kh)kh.onclick=()=>{bo++;loTrinh();$('#khac')?.focus()};
@@ -221,9 +295,9 @@ function chuaNgay(){
 function loTrinh(){
   if(!THI)return chuaNgay();
   const now=today(),con=diff(now,THI),k=key(now),v=viec(),de=DE.findIndex((d,i)=>d.ngay===k&&!ST['de-'+(i+1)]);
-  const hang=v.hang.length?v.hang:BAI.filter(b=>!st(b.id)&&b.core),next=hang[bo%hang.length],w=viecTiep();
-  const nam=BAI.filter(b=>st(b.id)===2).length,can=BAI.filter(b=>b.ngay<k).length,xong=v.nay.filter(b=>st(b.id)===2).length;
-  const tinh=!BAI.length?`Xong ${VIEC.filter(w=>st(w.id)).length}/${VIEC.length} bước chuẩn bị.`:[v.nay.length?xong===v.nay.length?`Xong cả ${xong} bài của hôm nay.`:`Hôm nay xong ${xong}/${v.nay.length} bài.`:'',con<=0?`Đã nắm ${nam}/${BAI.length} bài.`:nam>=can?'Bạn đang kịp lịch.':`Bạn đang chậm lịch ${can-nam} bài.`].filter(Boolean).join(' ');
+  const hang=v.hang.length?v.hang:HOC.filter(b=>!st(b.id)&&b.core),next=hang[bo%hang.length],w=viecTiep();
+  const nam=HOC.filter(b=>st(b.id)===2).length,can=HOC.filter(b=>b.ngay<k).length,xong=v.nay.filter(b=>st(b.id)===2).length;
+  const tinh=!BAI.length?`Xong ${VIEC.filter(w=>st(w.id)).length}/${VIEC.length} bước chuẩn bị.`:[v.nay.length?xong===v.nay.length?`Xong cả ${xong} bài của hôm nay.`:`Hôm nay xong ${xong}/${v.nay.length} bài.`:'',con<=0?`Đã nắm ${nam}/${HOC.length} bài.`:nam>=can?'Bạn đang kịp lịch.':`Bạn đang chậm lịch ${can-nam} bài.`].filter(Boolean).join(' ');
   hero.hidden=false;
   hero.innerHTML=`<div class="in"><h1>${con>0?`${con} ngày`:con===0?'Hôm nay':'Xong rồi'}<small>${con>0?`nữa là ${LOAI[NHAM.loai].han||chu1(NHAM.ten)}. ${tinh}`:con===0?`là ${LOAI[NHAM.loai].han||'ngày '+chu1(NHAM.ten)}. ${BAI.length?'Đọc lại công thức và các chỗ hay mất điểm.':''}`:`Đã qua ${LOAI[NHAM.loai].han||'ngày '+chu1(NHAM.ten)}. ${tinh}`}</small></h1>${hinh(nam>=can)}</div>`;
   const lam=con>0&&de>=0?`<div><h2>${DE[de].ten}</h2><p class="stmt">${DE[de].cau.length} bài, tính giờ như thi thật. Làm xong thì chấm và sửa hết các bước mất điểm.</p></div><div class="row"><a class="btn pri" href="#de-${de+1}">Mở đề</a></div>`
@@ -234,7 +308,7 @@ function loTrinh(){
   const ngay=Array.from({length:diff(D0,CUOI)+1},(_,i)=>key(new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()+i)));
   const tram=d=>{
     const a=BAI.filter(b=>b.ngay===d),x=a.filter(b=>st(b.id)===2).length,w=VIEC.filter(y=>y.ngay===d),is=DE.flatMap((e,i)=>e.ngay===d?[i]:[]),dx=is.filter(i=>ST['de-'+(i+1)]).length,r=is.length===1?ST['de-'+(is[0]+1)]:null,kt=KIEM.find(y=>y.ngay===d),cuoi=!!kt;
-    const g=[...new Set(a.map(b=>b.dang))],ten=a.length||is.length&&!cuoi?[...g.map(k=>DANG[k].ten+(MON.tach?.[k]?(d===MON.tach[k]?' (phần còn lại)':' (trọng tâm)'):'')),...is.map(i=>DE[i].ten+', sửa bài')].join('; '):cuoi?kt.ten:w.length?w.map(y=>y.ten).join('; '):'Làm lại các bài chưa chắc';
+    const g=[...new Set(a.map(b=>b.dang))],ten=a.length||is.length&&!cuoi?[...g.map(k=>DANG[k].ten+(MON.tach?.[k]?(d===MON.tach[k]?' (phần còn lại)':' (trọng tâm)'):'')),...is.map(i=>DE[i].ten+', sửa bài')].join('; '):cuoi?kt.ten:w.length?w.map(y=>y.ten).join('; '):RIENG&&NGHI.includes(day(d).getDay())?'Nghỉ':'Làm lại các bài chưa chắc';
     const wx=w.filter(y=>st(y.id)).length,du=a.length||is.length?x===a.length&&dx===is.length:w.length>0&&wx===w.length,ghi=a.length?`${x}/${a.length} bài`:r?.d!=null?vn(r.d)+' điểm':w.length?`${wx}/${w.length} bước`:'';
     return{html:`<li class="${d===k?'now ':''}${du?'xong ':''}${(a.length||w.length)&&d<k&&!du?'no ':''}${cuoi?'thi':''}" style="--p:${a.length?x/a.length*100:du?100:0}"><span class="nut" aria-hidden="true"></span><details data-d="${d}"${d===k?' open':''}><summary><b>${dm(d)}</b><span>${ten}</span><small>${ghi}</small></summary><div class="noi"></div></details></li>`,a,x,g,is,cuoi,w,kt};
   };
@@ -246,14 +320,14 @@ function loTrinh(){
     if(t.is.length&&!t.cuoi)return moDe(t.is);
     if(t.cuoi)return `<p>${KT.hinhThuc(t.kt)[0].toUpperCase()+KT.hinhThuc(t.kt).slice(1)}.</p><p><a class="btn" href="#kt-${t.kt.ma}">Xem bài kiểm tra</a></p>`;
     if(w)return'';
-    const con=[...BAI.filter(b=>st(b.id)===1),...v.no];return con.length?`<p class="soft sm">Bài đánh dấu cần làm lại, rồi tới bài chưa làm.</p>${list(con.slice(0,12))}${con.length>12?`<p><a href="#bai-tap">Xem cả ${con.length} bài trong Bài tập</a></p>`:''}`:'<p>Không còn bài nào cần làm lại.</p>'};
+    const con=[...HOC.filter(b=>st(b.id)===1),...v.no];return con.length?`<p class="soft sm">Bài đánh dấu cần làm lại, rồi tới bài chưa làm.</p>${list(con.slice(0,12))}${con.length>12?`<p><a href="#bai-tap">Xem cả ${con.length} bài trong Bài tập</a></p>`:''}`:'<p>Không còn bài nào cần làm lại.</p>'};
   const muc=(ten,ghi,a,het)=>a.length?`<section><h2>${ten}</h2>${ghi?`<p class="soft">${ghi}</p>`:''}${list(a.slice(0,het))}${a.length>het?`<p><a href="#bai-tap">Xem cả ${a.length} bài trong Bài tập</a></p>`:''}</section>`:'';
   const CH=MON.chang||[{ten:'Lộ trình',tu:key(D0)}];
   const chang=CH.map((c,i)=>{const ds=ngay.filter(d=>d>=c.tu&&(!CH[i+1]||d<CH[i+1].tu)&&(BAI.length&&d<=NHAM.ngay||BAI.some(b=>b.ngay===d)||DE.some(y=>y.ngay===d)||VIEC.some(y=>y.ngay===d)||KIEM.some(y=>y.ngay===d))),t=ds.map(tram),n=t.reduce((s,x)=>s+x.a.length,0),x=t.reduce((s,y)=>s+y.x,0);
     if(!ds.length)return'';
     return `<section><div class="chang"><h2>${c.ten}</h2><span class="soft sm">${dm(ds[0])} đến ${dm(ds.at(-1))}${n?`, đã nắm ${x}/${n} bài`:''}</span></div><ol class="tram">${t.map(y=>y.html).join('')}</ol></section>`}).join('');
   main.innerHTML=`<section class="lam">${lam}</section>
-  <div class="lo"><div>${chang}</div><div>${BAI.length?`<section><h2>Tiến độ</h2>${gianDo()}</section>`:''}${cacKT()}<p class="soft sm" id="sync"></p>${muc('Ôn lại hôm nay','Bài đã nắm từ mấy ngày trước. Làm lại không nhìn lời giải.',v.on,5)}${muc('Cần làm lại','',v.lai,8)}</div></div>`;
+  <div class="lo"><div>${dich()}${chang}</div><div>${BAI.length?`<section><h2>Tiến độ</h2>${gianDo()}</section>`:''}${cacKT(false)}<p class="soft sm" id="sync"></p>${muc('Ôn lại hôm nay','Bài đã nắm từ mấy ngày trước. Làm lại không nhìn lời giải.',v.on,5)}${muc('Cần làm lại','',v.lai,8)}</div></div>`;
   note();ganLich();main.querySelectorAll('.tram details').forEach(e=>{const mo=()=>{const n=$('.noi',e);if(e.open&&!n.innerHTML){n.innerHTML=noi(e.dataset.d);ganViec(n)}};e.ontoggle=mo;mo()});
   ganViec();
   const kh=$('#khac');if(kh)kh.onclick=()=>{bo++;loTrinh();$('#khac')?.focus()};
@@ -292,7 +366,7 @@ function congThuc(){
 function dang(k){main.innerHTML=nutChe()+dangHTML(k)+`<section><h2>Bài tập dạng này</h2>${list(BAI.filter(b=>b.dang===k))}</section>`;ganChe(()=>dang(k))}
 
 function bai(b){
-  const cung=[...BAI].sort((x,y)=>(x.ngay||'')<(y.ngay||'')?-1:(x.ngay||'')>(y.ngay||'')?1:0);
+  const cung=[...HOC].sort((x,y)=>(x.ngay||'')<(y.ngay||'')?-1:(x.ngay||'')>(y.ngay||'')?1:0);
   const tiep=()=>viec().hang.find(x=>x!==b)||cung[cung.indexOf(b)+1]||cung[0];
   const han=()=>denHan(b),nut=()=>han()?0:st(b.id);
   main.innerHTML=`<div class="bai"><article><div class="tren"><h1>Bài ${b.so}</h1><span class="soft" id="gio"></span></div><div class="stmt">${para(b.q)}</div>
