@@ -37,7 +37,7 @@ return(k,{id,giaTri='',doi,tex})=>{
    else di(c)}};
   di(o);return d.join('\n').replace(/\s+$/,'')};
  const luu=()=>{const v=doc();o.classList.toggle('trong',!v&&!o.querySelector('.ct-the')&&o.textContent.replace(/\u200b/g,'')==='');doi(v)};
- const nho=()=>{const s=getSelection();if(s.rangeCount&&o.contains(s.getRangeAt(0).commonAncestorContainer))cho=s.getRangeAt(0).cloneRange()};
+ const nho=()=>{const s=getSelection();if(s.rangeCount&&(b.hidden||s.isCollapsed)&&o.contains(s.getRangeAt(0).commonAncestorContainer))cho=s.getRangeAt(0).cloneRange()};
  const tro=r=>{const s=getSelection();s.removeAllRanges();s.addRange(r);cho=r.cloneRange()};
  const chen=f=>{let r=cho;if(!r||!o.contains(r.commonAncestorContainer)){r=document.createRange();r.selectNodeContents(o);r.collapse(false)}r.deleteContents();const cuoi=f.lastChild;r.insertNode(f);const m=document.createRange();if(cuoi.nodeType===3)m.setStart(cuoi,cuoi.data.length);else m.setStartAfter(cuoi);m.collapse(true);o.focus({preventScroll:true});tro(m);luu()};
 
@@ -53,7 +53,7 @@ return(k,{id,giaTri='',doi,tex})=>{
  async function mo(t=null){
   /* đang gõ dở: bấm lại thì giữ nguyên, bấm công thức khác thì chèn cái đang gõ trước */
   if(!b.hidden&&mf){if(t===dang){mf.focus();return}if(gon(mf.value)){xong();if(!b.hidden)return}}
-  if(dang)dang.classList.remove('dang');dang=t;if(t)t.classList.add('dang');loi.textContent='';b.hidden=false;
+  if(dang)dang.classList.remove('dang');dang=t;if(t){t.classList.add('dang');cho=document.createRange();cho.setStartAfter(t);cho.collapse(true)}loi.textContent='';b.hidden=false;
   $('.chen').textContent=t?'Cập nhật':'Chèn vào bài';$('.xoa-ct').hidden=!t;
   /* mỗi lần mở là một ô mới: dùng lại ô cũ thì có lúc nó tưởng vẫn đang có con trỏ */
    if(!window.MathfieldElement)$('.o-ct').textContent='Đang mở bộ gõ…';
@@ -80,7 +80,7 @@ return(k,{id,giaTri='',doi,tex})=>{
  b.addEventListener('mousedown',e=>{if(e.target.closest('.nhom button,.phim button'))e.preventDefault()});
  $('.nhom').onclick=e=>{const x=e.target.closest('button');if(x)bang(+x.dataset.n)};
  $('.phim').onclick=e=>{const x=e.target.closest('button');if(!x||!mf)return;const[i,j]=x.dataset.p.split('-');loi.textContent='';mf.insert(NHOM[i][1][j][0],{focus:true,selectionMode:'placeholder',insertionMode:'replaceSelection'});mf.focus()};
- $('.mo-ct').onmousedown=nho;$('.mo-ct').onclick=()=>mo();$('.chen').onclick=xong;$('.thoi').onclick=dong;$('.xoa-ct').onclick=bo;
+ $('.mo-ct').onmousedown=e=>{if(b.hidden)nho();else e.preventDefault()};$('.mo-ct').onclick=()=>mo();$('.chen').onclick=xong;$('.thoi').onclick=dong;$('.xoa-ct').onclick=bo;
  /* công thức đang gõ dở mà bấm Chấm bài thì đưa luôn vào bài; trả về false khi còn ô trống */
  return{get value(){return doc()},chot:()=>{if(!b.hidden&&mf&&gon(mf.value))xong();else if(!b.hidden)dong();return b.hidden}};
 };
