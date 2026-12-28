@@ -6,11 +6,16 @@ const vn=(x,d=2)=>x.toFixed(d).replace('.',',');
 
 /* ---------- công thức: $...$ và $$...$$ ---------- */
 const tex=(s,display)=>{
+  /* phân số, tích phân trong dòng chữ cũng vẽ cỡ đủ như công thức đứng riêng, tránh chỗ to chỗ nhỏ */
+  s='\\displaystyle '+s.replace(/\\[td]frac(?![a-zA-Z])/g,'\\frac');
   s=s.replace(/(\d),(\d)/g,'$1{,}$2')
      .replace(/_\{([^{}\\]*[^\x00-\x7f][^{}\\]*|pha|trong|kt|hd|td|min|max|ng|mb|sau)\}/g,'_{\\text{$1}}');
-  try{return katex.renderToString(s,{displayMode:display,throwOnError:false,strict:false})}catch{return '<code>'+esc(s)+'</code>'}
+  /* KaTeX tự ghép dấu tiếng Việt nên dấu bị lệch: giấu chữ có dấu đi rồi trả lại sau khi vẽ */
+  const chu=[];s=s.normalize('NFC').replace(/[À-ỹ]/g,c=>c.normalize('NFD')===c&&c!=='đ'&&c!=='Đ'?c:String.fromCharCode(0xA000+chu.push(c)-1));
+  try{return katex.renderToString(s,{displayMode:display,throwOnError:false,strict:false}).replace(/[\uA000-\uA48F]/g,c=>chu[c.charCodeAt(0)-0xA000]??c)}catch{return '<code>'+esc(s)+'</code>'}
 };
-const md=s=>s.split(/(\$\$[^]+?\$\$|\$[^$]+\$)/).map(p=>p.startsWith('$$')?tex(p.slice(2,-2),true):p[0]==='$'?tex(p.slice(1,-1),false):esc(p)).join('');
+/* dấu câu ngay sau công thức gắn liền vào công thức, không rơi xuống đầu dòng */
+const md=s=>s.replace(/(\$\$[^]+?\$\$)|(\$[^$]+)\$([,.;:!?)]+)/g,(m,a,b,c)=>a||`${b}\\text{${c}}$`).split(/(\$\$[^]+?\$\$|\$[^$]+\$)/).map(p=>p.startsWith('$$')?tex(p.slice(2,-2),true):p[0]==='$'?tex(p.slice(1,-1),false):esc(p)).join('');
 const para=s=>s.trim().split('\n').filter(Boolean).map(l=>l.startsWith('$$')&&l.endsWith('$$')?md(l):`<p>${md(l)}</p>`).join('');
 
 /* ---------- đọc ngân hàng bài ---------- */
@@ -99,13 +104,13 @@ function cham(box){
   box.innerHTML=`<div class="to-giay oli"><h2>${g.ca?'Nộp cả đề để chấm':'Nộp bài để chấm'}</h2><p>${maxAnh?`Ảnh bài viết tay, PDF hoặc Word (.docx), tối đa ${maxAnh} trang.`:'File Word (.docx) hoặc lời giải gõ vào.'} ${MAY_CHU?'Gemini':'Claude'} so với đáp án rồi chỉ ra bước sai, bước thiếu. Máy có thể chấm sai, hãy đối chiếu với lời giải.</p>${MAY_CHU?'<p class="soft sm">Bài nộp được gửi cho Google, và Google có thể xem, dùng để cải thiện sản phẩm. Đừng để tên, lớp hay số điện thoại trong bài.</p>':''}
   <label class="tha"><span class="btn">${maxAnh?'Chụp hoặc chọn file':'Chọn file'}</span><span class="soft sm">hoặc kéo file thả vào đây</span><input type="file" multiple id="i-${id}" aria-label="Chọn ảnh hoặc file bài làm" accept="${maxAnh?'image/*,.pdf,application/pdf,':''}.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
   <div class="trang"></div>
-  <details class="go"><summary>Gõ lời giải</summary><label for="t-${id}" class="sm">Lời giải của bạn</label><textarea id="t-${id}"></textarea></details>
+  <details class="go"><summary>Gõ lời giải</summary><div class="khung-soan"></div></details>
   <div class="row"><button class="gui pri">Chấm bài</button><button class="dung" hidden>Dừng</button></div>
   <div class="phach" hidden><div><h4>Điểm</h4><div class="diem"></div></div><div><h4 class="lp">Lời phê</h4><div class="kq" aria-live="polite"></div></div></div></div>`;
   const phach=$('.phach',box),diem=$('.diem',box);
   /* dòng đầu "Điểm: x/y" lên ô điểm, phần còn lại vào ô lời phê */
   const phe=(t,them='')=>{phach.hidden=false;const m=/^\W*Điểm:\s*([\d.,]+)\s*\/\s*(\d+(?:[.,]\d+)?)\W*?(?:\n|$)/.exec(t);diem.innerHTML=m?`${esc(m[1])}<small>/${m[2]}</small>`:'';kq.innerHTML=para(m?t.slice(m[0].length):t)+them};
-  const ta=$('textarea',box),btn=$('.gui',box),dung=$('.dung',box),kq=$('.kq',box),inp=$('input',box),tr=$('.trang',box);
+  const btn=$('.gui',box),dung=$('.dung',box),kq=$('.kq',box),inp=$('input',box),tr=$('.trang',box);
   let nop=[],ctl,dangDoc=false;                       // mỗi mục: {ten, anh:[{b,u}], chu, canh, loi}
   const soAnh=()=>nop.reduce((n,x)=>n+x.anh.length,0);
   const ve=()=>{
@@ -130,11 +135,12 @@ function cham(box){
     }
     dangDoc=false;inp.disabled=false;ve();
   };
-  ta.value=nhap[id]||'';$('.go',box).open=!!ta.value||!maxAnh;ta.oninput=()=>{nhap[id]=ta.value;store(L+'nhap',nhap)};
+  const ta=soan($('.khung-soan',box),{id,tex,giaTri:nhap[id]||'',doi:v=>{nhap[id]=v;store(L+'nhap',nhap)}});$('.go',box).open=!!nhap[id]||!maxAnh;
   if(DACHAM[id]){phe(DACHAM[id]);$('.lp',box).textContent='Lời phê lần trước'}
   const tha=$('.tha',box);for(const[k,v]of[['dragenter',1],['dragover',1],['dragleave',0],['drop',0]])tha.addEventListener(k,()=>tha.classList.toggle('keo',!!v));
   dung.onclick=()=>ctl?.abort();
   btn.onclick=async()=>{
+    if(!ta.chot())return;
     const images=nop.flatMap(x=>x.anh.map(a=>a.b)),chu=[...nop.filter(x=>x.chu).map(x=>`[Từ file Word]\n${x.chu}`),ta.value.trim()].filter(Boolean).join('\n\n');
     if(!chu&&!images.length){phe('Chọn ảnh, file hoặc gõ lời giải trước.');return}
     ctl=new AbortController();ve();dung.hidden=false;inp.disabled=true;$('.lp',box).textContent='Lời phê';phe('Đang đọc và chấm bài, thường mất chưa tới một phút…');phach.scrollIntoView({block:'nearest'});
@@ -270,7 +276,9 @@ function baiTap(){
 
 /* che công thức để tự nhớ lại trước khi mở */
 let che=load(L+'che',false);
-const dongCT=([n,t],an)=>`<div class="f"><span>${n}</span>${an?'<button class="hien">Hiện công thức</button>':''}<div class="big"${an?' hidden':''}>${tex(t,false)}</div></div>`;
+/* nhiều công thức chung một dòng (cách nhau bằng \quad): mỗi công thức một khối, hết chỗ thì cả khối xuống dòng */
+const tachCT=t=>{const r=[''];let n=0;for(const x of t.split(/(\\q?quad(?![a-zA-Z])|[{}])/)){if(n===0&&/^\\q?quad/.test(x)){r.push('');continue}n+=x==='{'?1:x==='}'?-1:0;r[r.length-1]+=x}return r.filter(x=>x.trim()).map(x=>`<span class="ct1">${tex(x,false)}</span>`).join('')};
+const dongCT=([n,t],an)=>`<div class="f"><span>${n}</span>${an?'<button class="hien">Hiện công thức</button>':''}<div class="big"${an?' hidden':''}>${tachCT(t)}</div></div>`;
 const nutChe=()=>`<div class="row"><button id="che" aria-pressed="${che}" class="ok">${che?'Hiện hết công thức':'Che công thức để tự kiểm tra'}</button></div>`;
 const ganChe=ve=>{$('#che').onclick=()=>{che=!che;store(L+'che',che);ve();$('#che').focus()};main.querySelectorAll('.hien').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()})};
 const dangHTML=k=>{const d=DANG[k];return `<section id="s-${k}" class="dg"><h2>${d.ten}</h2>${d.ct.map(c=>dongCT(c,che)).join('')}

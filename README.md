@@ -86,3 +86,9 @@ Máy chủ là Edge Function `cham` trên Supabase, dùng chung cho nhiều môn
 - Người học tự xoá được tài khoản, tiến độ xoá theo.
 
 Bật đăng nhập trong Supabase: Authentication → Sign In / Providers → Google (Client ID, Client Secret tạo ở Google Cloud; Authorized redirect URI là `https://arqcedpbszkfzvhgfyqr.supabase.co/auth/v1/callback`), và Authentication → URL Configuration (Site URL `https://hungquangh.github.io/hoc-cao-hoc/`, Redirect URLs `https://hungquangh.github.io/hoc-cao-hoc/**`). Client Secret chỉ dán vào Supabase, không đưa vào kho.
+
+## Gõ công thức
+
+`chung/soan.js` là ô "Gõ lời giải": công thức hiện ngay trong bài, bấm vào để sửa, lưu và gửi chấm dưới dạng LaTeX trong `$...$`. Bộ gõ là MathLive 0.111.4 (MIT) đặt ở `chung/mathlive/`, chỉ tải khi mở. Thêm nút kí hiệu cho môn khác: sửa bảng `NHOM`.
+
+Khi soạn nội dung cứ viết `\frac` như thường: trang tự vẽ phân số trong dòng chữ cỡ đủ.

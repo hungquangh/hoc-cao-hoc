@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lexend:wght@400;600&family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,400..700;1,400&display=swap">
-<link rel="stylesheet" href="chung/chung.css?v=9">
+<link rel="stylesheet" href="chung/chung.css?v=10">
 <script>try{const n=localStorage.getItem("hch-nen");if(n)document.documentElement.dataset.theme=n}catch{}</script></head>
 <body>
 <script>/* link cũ dạng /#b-2-1 vẫn mở đúng bài */if(/^#(b-|de-|dang-|kt-|kiem-tra|bai-tap|cong-thuc)/.test(location.hash))location.replace("vat-li-hien-dai/"+location.hash)</script>
 <header></header>
 <div id="hero" class="dau"><div class="in"><h1 class="chon">Chọn môn<small>Mỗi môn có lộ trình riêng cho từng bài kiểm tra.</small></h1></div></div>
 <main class="in"><div class="mon" id="mon"></div><p class="soft">Các môn khác sẽ được thêm vào đây.</p><p class="soft sm"><a href="quyen-rieng-tu.html">Quyền riêng tư</a></p></main>
-<script src="cac-mon.js?v=9"></script><script src="chung/kiem-tra.js?v=9"></script><script src="chung/hinh.js?v=9"></script><script src="chung/may-chu.js?v=9"></script><script src="chung/tai-khoan.js?v=9"></script>
+<script src="cac-mon.js?v=10"></script><script src="chung/kiem-tra.js?v=10"></script><script src="chung/hinh.js?v=10"></script><script src="chung/may-chu.js?v=10"></script><script src="chung/tai-khoan.js?v=10"></script>
 <script>
 document.querySelector('#hero .in').insertAdjacentHTML('beforeend',hinh(true));
 const veMon=()=>{KT.apLich();document.querySelector('#mon').innerHTML=CAC_MON.filter(m=>!m.an).map(m=>{
