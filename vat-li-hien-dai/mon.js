@@ -2,6 +2,7 @@
 window.MON={
  ma:'vat-li-hien-dai',            // trùng tên thư mục và mã môn trong ../cac-mon.js
  bai:C1+C2,
+ giang:window.GIANG,              // giảng từng bước, xem đầu tệp giang1.js; bài nào không có thì nút tự ẩn
  batDau:'2026-12-27',
  tach:{J:'2027-01-05'},           // phần không trọng tâm của dạng J học ngày này
  chang:[{ten:'Chương 1: Hạt và trường',tu:'2026-12-27'},{ten:'Chương 2: Thuyết tương đối',tu:'2027-01-01'},{ten:'Sửa bài và thi thử',tu:'2027-01-06'}],

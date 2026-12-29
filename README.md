@@ -12,7 +12,7 @@ Các trang tự ôn cho việc học cao học, mỗi môn một thư mục, dù
 
 Trang tự ôn bài tập Vật lí hiện đại: chương 1 (Hạt và trường) và chương 2 (Thuyết tương đối).
 
-- 102 bài tập có gợi ý, lời giải; bài tính số có ô kiểm tra đáp số
+- 102 bài tập có giảng từng bước, gợi ý, lời giải; bài tính số có ô kiểm tra đáp số
 - Công thức, cách làm và chỗ hay mất điểm theo 10 dạng bài
 - 3 đề thử tính giờ cho bài kiểm tra điều kiện (60 phút), có thang điểm từng bước
 - Mục cho bài thi kết thúc học phần (tự luận, đề đóng, 90 phút), chưa có nội dung
@@ -45,6 +45,7 @@ Vào Settings, Pages, chọn Deploy from a branch, nhánh `main`, thư mục `/ 
 | `<môn>/index.html` | Khung trang của môn |
 | `<môn>/mon.js` | Ngày bắt đầu, các chặng của lộ trình, câu hỏi lí thuyết |
 | `<môn>/c1.js`, `c2.js` | Đề, gợi ý, lời giải |
+| `<môn>/giang1.js`, `giang2.js` | Bài giảng từng bước |
 | `<môn>/dang.js` | Các dạng bài kèm ngày học, công thức, đề thử |
 | `<môn>/de-bai.json` | Tạo tự động, không sửa tay |
 | `supabase/` | Máy chủ chấm bài và bảng đếm lượt |
@@ -59,6 +60,21 @@ Sửa tệp `.js` hoặc `.css` nào thì tăng số `?v=` của tệp đó tron
 4. Đứng trong thư mục môn chạy `node ../chung/tao-de-bai.js`. Máy chủ chấm tự nhận môn mới, không cần triển khai lại.
 
 Có `ngay` thì trang tự đếm ngược và xếp lộ trình; các bước làm thuyết trình, tiểu luận tự lùi ngày theo hạn.
+
+## Giảng từng bước
+
+Mỗi bài tập có thể kèm một bài giảng soạn sẵn. Trang hỏi một câu, người học nghĩ, bấm Xem lời giảng mới hiện lời giảng, rồi sang bước tiếp. Trang nhớ bước đang học trên từng máy. Cách soạn, trong chuỗi `GIANG`:
+
+```
+#1.8
+? Câu hỏi cho người học nghĩ
+! Lời giảng, được nhiều dòng, công thức viết trong $...$
+? Câu hỏi bước sau
+! Lời giảng
+= Điều cần nhớ
+```
+
+Bài nào không có trong `GIANG` thì nút Giảng từng bước tự ẩn.
 
 ## Chấm bài
 

@@ -9,6 +9,15 @@ Bài mẫu: vật chuyển động đều với tốc độ $5$ m/s trong $4$ s.
 >s $s=vt=5\cdot4=20$ m.
 >a $s$|20|m
 `;
+/* Giảng từng bước, có thể bỏ:  #số-bài   "? câu hỏi cho người học nghĩ"   "! lời giảng", được nhiều dòng   "= điều cần nhớ" ở cuối */
+window.GIANG=R`
+#1.1
+? Đề cho gì, hỏi gì?
+! Cho tốc độ $v=5$ m/s và thời gian $t=4$ s, hỏi quãng đường.
+? Ba đại lượng này liên hệ với nhau thế nào?
+! Chuyển động đều nên $s=vt=5\cdot4=20$ m.
+= Viết ra đại lượng đã biết và cần tìm trước khi chọn công thức.
+`;
 /* Dạng bài: ngay là ngày học trong lộ trình, để trống nếu chưa xếp lịch */
 window.DANG={
  A:{ten:'Dạng mẫu',ngay:'',ct:[['Quãng đường',R`s=vt`]],lam:['Đổi đơn vị trước khi thay số.'],bay:['Quên ghi đơn vị.']},

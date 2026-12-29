@@ -30,6 +30,12 @@ const BAI=(MON.bai||'').split(/^#/m).slice(1).filter(t=>t.trim()).map(t=>{
   return{so,dang,core:co.includes('c'),kho:co.includes('s'),q:part.q,h:part.h,s:part.s,a,id:'b-'+so.replace('.','-')};
 });
 const byId=Object.fromEntries(BAI.map(b=>[b.id,b]));
+/* bài giảng từng bước: "? câu hỏi", "! lời giảng" (nhiều dòng), "= điều cần nhớ" */
+const GIANG=Object.fromEntries((MON.giang||'').split(/^#/m).slice(1).filter(t=>t.trim()).map(t=>{
+  const[so,...ds]=t.trim().split('\n'),g={buoc:[],nho:''};let k='';
+  for(const l of ds){const m=/^([?!=]) (.*)/.exec(l);if(m)k=m[1];const v=m?m[2]:l;
+    if(m&&k==='?')g.buoc.push({h:v,g:''});else if(k==='=')g.nho+=v+'\n';else if(k==='!')g.buoc.at(-1).g+=v+'\n'}
+  return['b-'+so.trim().replace('.','-'),g]}));
 
 /* ---------- lịch: mỗi dạng một ngày; MON.tach dời phần không trọng tâm của một dạng sang ngày khác ---------- */
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -365,14 +371,35 @@ function congThuc(){
 }
 function dang(k){main.innerHTML=nutChe()+dangHTML(k)+`<section><h2>Bài tập dạng này</h2>${list(BAI.filter(b=>b.dang===k))}</section>`;ganChe(()=>dang(k))}
 
+/* Giảng từng bước: hỏi, chờ người học nghĩ, rồi mới giảng. gd[id] là số lần đã mở: lẻ là đang hỏi, chẵn là đã giảng xong bước đó */
+const gd=load(L+'giang',{});
+function giangBai(b){
+  const g=GIANG[b.id],n=g.buoc.length,nut=$('#giang'),box=$('#g');
+  const dem=()=>Math.min(Math.max(gd[b.id]||1,1),2*n),luu=v=>{gd[b.id]=v;store(L+'giang',gd)};
+  const ten=()=>{const k=dem();nut.textContent=!box.hidden?'Ẩn bài giảng':k===2*n?'Xem lại bài giảng':k>1?`Giảng tiếp bước ${Math.ceil((k+1)/2)}/${n}`:'Giảng từng bước';nut.setAttribute('aria-expanded',!box.hidden)};
+  const ve=toi=>{
+    const k=dem(),i=Math.ceil(k/2),hoi=k%2===1,het=k===2*n;
+    box.innerHTML=`<div class="tren"><h2>Giảng từng bước</h2><span class="soft">Bước ${i}/${n}</span></div><progress max="${2*n}" value="${k}" aria-label="Đã học tới bước ${i} trong ${n} bước"></progress>
+    <ol>${g.buoc.slice(0,i).map((x,j)=>`<li tabindex="-1"><div class="cau-hoi">${para(x.h)}</div>${j===i-1&&hoi?'<p class="soft sm">Thử trả lời ra giấy trước. Sai cũng được, nghĩ rồi xem lời giảng sẽ nhớ lâu hơn.</p>':`<div class="giai-thich" tabindex="-1">${para(x.g)}</div>`}</li>`).join('')}</ol>
+    ${het?`<div class="can-nho"><h3>Điều cần nhớ</h3>${para(g.nho)}<p>Bây giờ gập bài giảng lại và tự làm từ đầu ra giấy. Làm trọn được thì bấm Đã nắm, còn vướng thì bấm Cần làm lại.</p></div>`:''}
+    <div class="row">${het?'<button class="pri" data-g="gap">Gập lại, tự làm từ đầu</button>':`<button class="pri" data-g="toi">${hoi?'Xem lời giảng':`Sang bước ${i+1}`}</button>`}${k>1?'<button data-g="dau">Học lại từ bước 1</button>':''}${het?'':'<button data-g="het">Mở hết các bước</button>'}</div>`;
+    box.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{const v=e.dataset.g;
+      if(v==='gap'){luu(1);box.hidden=true;$('#h').hidden=$('#s').hidden=true;$('#goi').textContent='Xem gợi ý';$('#giai').textContent='Xem lời giải';ten();nut.focus({preventScroll:true});scrollTo({top:0});return}
+      luu(v==='toi'?k+1:v==='dau'?1:2*n);ve(v)});
+    if(toi){const e=toi==='toi'?box.querySelector('li:last-child'+(hoi?'':' .giai-thich')):box.querySelector('li');
+      e.focus({preventScroll:true});const r=e.getBoundingClientRect(),li=e.closest('li');if(r.top<80||r.bottom>innerHeight-90)li.scrollIntoView({block:'start'})}
+    ten()};
+  nut.onclick=()=>{box.hidden=!box.hidden;if(box.hidden)ten();else ve()};ten();
+}
+
 function bai(b){
   const cung=[...HOC].sort((x,y)=>(x.ngay||'')<(y.ngay||'')?-1:(x.ngay||'')>(y.ngay||'')?1:0);
   const tiep=()=>viec().hang.find(x=>x!==b)||cung[cung.indexOf(b)+1]||cung[0];
   const han=()=>denHan(b),nut=()=>han()?0:st(b.id);
   main.innerHTML=`<div class="bai"><article><div class="tren"><h1>Bài ${b.so}</h1><span class="soft" id="gio"></span></div><div class="stmt">${para(b.q)}</div>
   ${b.a.length?`<form class="chk" id="chk">${b.a.map((x,j)=>`<label><span>${md(x.n)}</span><input id="a-${b.id}-${j}" inputmode="text" autocomplete="off" placeholder="đáp số"><span>${md(x.u)}</span></label>`).join('')}<div><button>Kiểm tra đáp số</button></div><output aria-live="polite"></output></form>`:''}
-  <div class="row"><button id="goi">Xem gợi ý</button><button id="giai">Xem lời giải</button></div>
-  <div class="hint" id="h" hidden>${para(b.h)}</div><div class="sol" id="s" hidden><h2>Lời giải</h2>${para(b.s)}</div>
+  <div class="row">${GIANG[b.id]?.buoc.length?'<button id="giang" aria-expanded="false" aria-controls="g"></button>':''}<button id="goi">Xem gợi ý</button><button id="giai">Xem lời giải</button></div>
+  <section class="giang" id="g" aria-label="Giảng từng bước" hidden></section><div class="hint" id="h" hidden>${para(b.h)}</div><div class="sol" id="s" hidden><h2>Lời giải</h2>${para(b.s)}</div>
   ${chamHTML(b.id)}</article>
   <aside><h3>${DANG[b.dang].ten}</h3><div class="so">${BAI.filter(x=>x.dang===b.dang).map(x=>oSo(x,b)).join('')}</div>
   <details><summary>Công thức của dạng này</summary>${DANG[b.dang].ct.map(c=>dongCT(c)).join('')}</details>
@@ -380,13 +407,14 @@ function bai(b){
   <div class="thanh"><span class="soft" id="nhac" aria-live="polite"></span><button class="red" id="lai">Cần làm lại</button><button class="ok" id="ok">Đã nắm</button><a class="btn" id="tiep"></a></div>`;
   const mo=(btn,box,a,c)=>btn.onclick=()=>{box.hidden=!box.hidden;btn.textContent=box.hidden?a:c};
   mo($('#goi'),$('#h'),'Xem gợi ý','Ẩn gợi ý');mo($('#giai'),$('#s'),'Xem lời giải','Ẩn lời giải');
+  if($('#giang'))giangBai(b);
   const ve=()=>{const s=nut(),t=tiep(),v=ST[b.id];$('#ok').setAttribute('aria-pressed',s===2);$('#lai').setAttribute('aria-pressed',s===1);
     $('#n-'+b.id).className=(b.core?'tt ':'')+'s'+st(b.id);$('#tiep').textContent='Bài tiếp: '+t.so;$('#tiep').href='#'+t.id;$('#tiep').classList.toggle('pri',!!s);
     $('#nhac').textContent=han()?'Tới hạn ôn lại. Bạn còn tự làm được không?':s===2?(b.core&&(v.n||1)<3?`Bài này sẽ được nhắc làm lại sau ${HEN[v.n||1]} ngày.`:'Đã nắm bài này.'):s===1?'Bài này nằm trong mục Cần làm lại.':'Bạn tự làm được bài này chưa?'};
   const mark=v=>{const c=ST[b.id];set(b.id,nut()===v?{s:0}:v===2?{s:2,n:han()?(c.n||1)+1:1,d:han()?c.d||c.t:Date.now()}:{s:1});ve()};
   $('#ok').onclick=()=>mark(2);$('#lai').onclick=()=>mark(1);ve();
   /* giờ làm bài: quá 10 phút thì nhắc xem gợi ý */
-  const t0=Date.now(),gio=()=>{const e=$('#gio');if(!e)return clearInterval(tick);const s=Math.floor((Date.now()-t0)/1000);e.textContent=(s>=600&&$('#h').hidden?'Bí quá thì xem gợi ý. ':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};gio();tick=setInterval(gio,1000);
+  const t0=Date.now(),gio=()=>{const e=$('#gio');if(!e)return clearInterval(tick);const s=Math.floor((Date.now()-t0)/1000);e.textContent=(s>=600&&$('#h').hidden&&$('#g').hidden?($('#giang')?'Bí quá thì bấm Giảng từng bước. ':'Bí quá thì xem gợi ý. '):'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};gio();tick=setInterval(gio,1000);
   const f=$('#chk');if(f){
     b.a.forEach((x,j)=>{const e=$(`#a-${b.id}-${j}`);e.value=nhap[e.id]||'';e.oninput=()=>{nhap[e.id]=e.value;store(L+'nhap',nhap)}});
     f.onsubmit=e=>{e.preventDefault();const o=$('output',f);
