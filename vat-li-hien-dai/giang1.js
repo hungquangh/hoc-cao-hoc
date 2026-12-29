@@ -500,7 +500,8 @@ $s>R$: $Q=\rho\pi R^2h$ nên $E=\dfrac{\rho R^2}{2\varepsilon_0s}$. Chiều dài
 ? Dùng công thức cổ điển hay tương đối tính?
 ! So $K$ với năng lượng nghỉ: 100 eV rất nhỏ so với 511 000 eV, nên cổ điển là đủ: $K=\dfrac{p^2}{2m_e}$, $p=\sqrt{2m_eeU}$.
 ? Thay số, chú ý đổi eV sang jun.
-! $eU=1,6\cdot10^{-17}$ J. $p=\sqrt{2\cdot9,11\cdot10^{-31}\cdot1,6\cdot10^{-17}}\approx5,40\cdot10^{-24}$ kg·m/s.
+! $eU=1,6\cdot10^{-17}$ J.
+$$p=\sqrt{2\cdot9,11\cdot10^{-31}\cdot1,6\cdot10^{-17}}\approx5,40\cdot10^{-24}\text{ kg·m/s}$$
 $\lambda=\dfrac{6,63\cdot10^{-34}}{5,40\cdot10^{-24}}\approx1,23\cdot10^{-10}$ m $=0,123$ nm.
 ? Con số này nói lên điều gì về tinh thể?
 ! Khoảng cách nguyên tử là 0,1 đến 0,3 nm, cùng cỡ với $\lambda$. Tinh thể vì thế là cách tử tự nhiên cho electron: thí nghiệm Davisson – Germer.
